@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-user me-2"></i>My Profile</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="{% static 'images/default-avatar.png' %}" alt="Profile Picture" class="img-fluid rounded-circle mb-3" style="max-width: 150px;">
+                            <h5>{{ user.get_full_name|default:user.username }}</h5>
+                            <!-- <p class="text-muted">{{ user.email }}</p> -->
+                        </div>
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Username:</strong></label>
+                                <p>{{ user.username }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Email:</strong></label>
+                                <p>{{ user.email }}</p>
+                            </div>
+                           <!--  
+                            <div class="mb-3">
+                                <label class="form-label"><strong>First Name:</strong></label>
+                                <p>{{ user.first_name|default:"Not set" }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Last Name:</strong></label>
+                                <p>{{ user.last_name|default:"Not set" }}</p>
+                            </div>
+                             -->
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Account Type:</strong></label>
+                                <p>
+                                    {% if user.is_staff %}
+                                        <span class="badge bg-success">Staff Member</span>
+                                    {% else %}
+                                        <span class="badge bg-info">Regular User</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Member Since:</strong></label>
+                                <p>{{ user.date_joined|date:"F j, Y" }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Last Login:</strong></label>
+                                <p>{{ user.last_login|date:"F j, Y g:i A"|default:"Never" }}</p>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                                <a href="{% url 'password_change' %}" class="btn btn-primary btn-sm me-md-2">
+                                    <i class="fas fa-key me-2"></i>Change Password
+                                </a>
+                                {% if user.is_staff %}
+                               <!--  <a href="{% url 'admin:index' %}" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-cog me-2"></i>Admin Panel
+                                </a> -->
+                                {% endif %}
+                                <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-home me-2"></i>Back to Home
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

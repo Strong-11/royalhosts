@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Manage Gallery</h4>
+        <a href="{% url 'upload_gallery_image' %}" class="btn read-all-news btn-sm">
+            <i class="fas fa-plus me-1"></i>New Image
+        </a>
+    </div>
+    
+    <div class="row g-4">
+        {% for image in images %}
+        <div class="col-md-4">
+            <div class="card gallery-card">
+                <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.title }}" width="300" height="300">
+                <div class="card-body">
+                    <h5 class="card-title">{{ image.title }}</h5>
+                    <p class="card-text">{{ image.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal" data-image-id="{{ image.pk }}" data-image-title="{{ image.title }}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                        <span class="text-muted small">{{ image.uploaded_at|date:"Y-m-d" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No images in the gallery yet.</p>
+            <a href="{% url 'upload_gallery_image' %}" class="btn btn-primary">Upload First Image</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete "<span id="imageTitle"></span>"?</p>
+        <p class="text-muted small">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="post" action="">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete Image</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteModal = document.getElementById('deleteModal');
+        const imageTitleSpan = document.getElementById('imageTitle');
+        const deleteForm = document.getElementById('deleteForm');
+        
+        deleteModal.addEventListener('show.bs.modal', function(event) {
+            // Button that triggered the modal
+            const button = event.relatedTarget;
+            
+            // Extract info from data-* attributes
+            const imageId = button.getAttribute('data-image-id');
+            const imageTitle = button.getAttribute('data-image-title');
+            
+            // Update the modal's content
+            imageTitleSpan.textContent = imageTitle;
+            deleteForm.action = "{% url 'delete_gallery_image' 0 %}".replace('0', imageId);
+        });
+    });
+</script>
+{% endblock %}

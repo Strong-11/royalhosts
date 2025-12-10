@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  #event-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+    url('{% static "images/mission.jpg" %}');
+    background-size: cover;
+    background-position: center;
+    object-position:top;
+    background-attachment: fixed;
+    padding: 75px 0;
+    margin-top: 0px;
+    color: white;
+    position: relative;
+  }
+  
+  /* ===============================
+  GALLERY - Enhanced Image Display
+  =============================== */
+  
+  /* Consistent image sizing with improved container */
+  .gallery-card .card-img-top-container {
+   width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center center;
+  }
+  
+  .gallery-card .card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    /* Improved mobile rendering */
+    -webkit-backface-visibility: hidden;
+    -webkit-transform: translateZ(0) scale(1.0, 1.0);
+    transform: translateZ(0);
+  }
+  
+  /* Image placeholder styling */
+  .image-placeholder {
+    width: 100%;
+    height: 400px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+  }
+  
+  /* Gallery card styling */
+  .gallery-card {
+    height: 100%;
+    transition: transform 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  
+  .gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .gallery-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .gallery-card .card-title {
+    font-weight: 600;
+    color: #13274F;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  
+  .gallery-description {
+    margin-bottom: 1rem;
+  }
+  
+  .gallery-description.collapsed {
+    max-height: 60px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .gallery-description.collapsed::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(transparent, white);
+  }
+  
+  /* Simple download button */
+  .simple-download-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #13274F;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.8);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .gallery-card:hover .simple-download-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .simple-download-btn:hover {
+    background: white;
+    transform: scale(1.1);
+  }
+  
+  .gallery-card .card-img-top {
+    transition: transform 0.3s ease;
+  }
+  
+  .gallery-card:hover .card-img-top {
+    transform: scale(1.05);
+  }
+  
+  .read-more-btn {
+    background: transparent;
+    color: #13274F;
+    border: 1px solid #13274F;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+  }
+  
+  .read-more-btn:hover {
+    background: #13274F;
+    color: white;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .gallery-card:nth-child(1) { animation-delay: 0.1s; }
+  .gallery-card:nth-child(2) { animation-delay: 0.2s; }
+  .gallery-card:nth-child(3) { animation-delay: 0.3s; }
+  .gallery-card:nth-child(4) { animation-delay: 0.4s; }
+  .gallery-card:nth-child(5) { animation-delay: 0.5s; }
+  .gallery-card:nth-child(6) { animation-delay: 0.6s; }
+  
+  @media (max-width: 768px) {
+    .gallery-card .card-img-top-container {
+      height: 350px;
+    }
+    
+    .gallery-card .card-img-top {
+      max-width: 100%;
+      height: auto;
+      min-height: 350px;
+    }
+    
+    .image-placeholder {
+      height: 350px;
+    }
+    
+    .container {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+    
+    .gallery-card .card-body {
+      padding: 1rem;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .gallery-card .card-img-top-container {
+      height: 300px;
+    }
+    
+    .gallery-card .card-img-top {
+      min-height: 300px;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    
+    .image-placeholder {
+      height: 300px;
+    }
+    
+    .simple-download-btn {
+      width: 44px;
+      height: 44px;
+      opacity: 0.9; 
+    }
+    
+    .gallery-card:hover .simple-download-btn {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .gallery-card:hover {
+        transform: none;
+      }
+      
+      .gallery-card:hover .card-img-top {
+        transform: none;
+      }
+      
+      .simple-download-btn {
+        opacity: 0.8; 
+      }
+    }
+  }
+  /* Extra small devices */
+  @media (max-width: 400px) {
+    .gallery-card .card-img-top-container {
+      height: 280px;
+    }
+    
+    .gallery-card .card-img-top {
+      min-height: 280px;
+    }
+
+    .image-placeholder {
+      height: 280px;
+    }
+  }
+  /* Fix for iOS Safari specific issues */
+  @supports (-webkit-touch-callout: none) {
+    .gallery-card .card-img-top {
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+    }
+  }
+</style>
+
+<div class="row mb-2" id="event-header">
+  <div class="col-12 text-center">
+    <h4 class="section-title text-white">Our Gallery</h4>
+    <p class="section-subtitle text-center">Explore moments from our recent events and activities</p>
+  </div>
+</div>
+
+<div class="container mt-0">
+  <h4 class="partners-title">Gallery Images</h4>
+  
+  <div class="row g-4" id="gallery-container">
+    {% for image in images %}
+    <div class="col-md-4 mb-4">
+      <div class="card gallery-card" style="animation-delay: {{ forloop.counter0|add:1 }}00ms">
+        <div class="card-img-top-container">
+          {% if image.image and image.image.url %}
+            <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.title }}" 
+                 loading="lazy" decoding="async">
+          {% else %}
+            <div class="card-img-top image-placeholder d-flex align-items-center justify-content-center">
+              <i class="fas fa-image fa-3x text-muted"></i>
+            </div>
+          {% endif %}
+          <!-- Simple download button - only appears on hover -->
+          <button class="simple-download-btn" onclick="downloadImage('{{ image.image.url }}', '{{ image.title|slugify }}')">
+            <i class="fas fa-download"></i>
+          </button>
+        </div>
+        <div class="card-body">
+          <h6 class="card-title">{{ image.title }}</h6>
+          {% if image.description %}
+          {% if image.description|length > 100 %}
+          <button class="read-more-btn" data-counter="{{ forloop.counter }}">
+            Read More
+          </button>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+      <div class="alert alert-info">
+        <h4>No images in the gallery yet</h4>
+        <p>Check back later for gallery updates.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

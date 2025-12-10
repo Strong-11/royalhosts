@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+<style>
+  #contact-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+    url('{% static "images/sarah.jpg" %}');
+    background-size: cover;
+    background-position: center center;
+    object-position:top;
+    background-attachment: fixed;
+    padding: 75px 0;
+    margin-top: 0px;
+    color: white;
+    position: relative;
+  }
+</style>
+
+<!-- Contact Header -->
+<div class="row mb-2" id="contact-section">
+  <div class="col-12 text-center">
+    <h4 class="section-title text-white">Contact Us</h4>
+    <p class="lead text-center">Feel Free to Talk with Us!!</p>
+  </div>
+</div>
+<div class="container">
+  <!-- Contact Form -->
+  <div class="contact-form-container">
+     <h6 class="partners-title">How can we help you?</h6>
+    <form method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label for="id_name"><i class="fas fa-user me-1"></i> Name</label>
+          <input type="text" name="name" class="form-control" id="id_name" placeholder="Your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="id_email"><i class="fas fa-envelope me-1"></i> Email</label>
+          <input type="email" name="email" class="form-control" id="id_email" placeholder="Your email address" required>
+        </div>
+      </div>
+      <div class="form-row">
+      <div class="form-group">
+        <label for="id_phone"><i class="fas fa-phone me-1"></i> Phone Number</label>
+        <input type="tel" name="phone" class="form-control" id="id_phone" placeholder="Your phone number">
+      </div>
+      
+      <div class="form-group">
+        <label for="id_subject"><i class="fas fa-tag me-1"></i> Subject</label>
+        <input type="text" name="subject" class="form-control" id="id_subject" placeholder="What is this regarding?" required>
+      </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="id_message"><i class="fas fa-comment me-1"></i> Message</label>
+        <textarea name="message" class="form-control" id="id_message" placeholder="How can we help you?" required></textarea>
+      </div>
+      
+      <button class="btn btn-primary btn-sm read-all-news" type="submit">
+        <i class="fas fa-paper-plane me-1"></i> Send Message
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

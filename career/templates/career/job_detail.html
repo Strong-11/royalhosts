@@ -1,0 +1,683 @@
+{% load static %}
+{% block content %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Royal Hosts - Careers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css'%}">
+  <style>
+    .job-details-card {
+      border: none;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    
+    .job-details-header {
+      background: linear-gradient(135deg, #2c3e50 0%, #2c3e50 100%);
+      color: white;
+      padding: 1.5rem;
+    }
+    
+    .job-details-body {
+      padding: 2rem;
+    }
+    
+    .job-section {
+      margin-bottom: 2rem;
+    }
+    
+    .job-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .job-section h5 {
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .responsibilities-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .responsibilities-list li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    
+    .responsibilities-list li:before {
+      content: "•";
+      color: #3498db;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    
+    .requirements-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .requirements-list li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    
+    .requirements-list li:before {
+      content: "✓";
+      color: #27ae60;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    
+    .job-meta .badge {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+    }
+    
+    .job-apply-card {
+      border: none;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    
+    .job-summary-card {
+      border: none;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    
+    .job-summary-card .card-header {
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .job-summary-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .job-summary-list li:last-child {
+      border-bottom: none;
+    }
+
+/* Messages Styles */
+.messages-container {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+}
+
+.alert-auto-dismiss {
+    animation: slideInLeft 0.3s ease, slideOutLeft 0.3s ease 4.7s forwards;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: none;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: #28a745;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+}
+
+.alert-error {
+    border-left-color: #dc3545;
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+}
+
+.alert-warning {
+    border-left-color: #ffc107;
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+}
+
+.alert-info {
+    border-left-color: #17a2b8;
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+    color: #0c5460;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    padding: 0;
+    margin-left: 10px;
+}
+
+.close-btn:hover {
+    opacity: 1;
+     background-color: #d4af37;
+}
+</style>
+</head>
+<body>
+<!-- Messages Container -->
+<div class="messages-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-auto-dismiss alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <div class="d-flex align-items-center">
+                    <i class="fas 
+                        {% if message.tags == 'success' %}fa-check-circle
+                        {% elif message.tags == 'error' %}fa-exclamation-circle
+                        {% elif message.tags == 'warning' %}fa-exclamation-triangle
+                        {% else %}fa-info-circle{% endif %}
+                        me-2"></i>
+                    <div class="flex-grow-1">
+                        <strong>
+                            {% if message.tags == 'success' %}Success!
+                            {% elif message.tags == 'error' %}Error!
+                            {% elif message.tags == 'warning' %}Warning!
+                            {% else %}Info{% endif %}
+                        </strong>
+                        {{ message }}
+                    </div>
+                    <button type="button" class="close-btn" data-bs-dismiss="alert">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+<!-- Top Navbar -->
+<div class="top-navbar" id="topNavbar">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Social Media Links (Left) -->
+      <div class="col-md-3">
+        <div class="social-icons">
+          <a href=""><i class="fab fa-facebook-f"></i></a>
+          <a href=""><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag=="  target="_blank" ><i class="fab fa-instagram"></i></a>
+          <a href=""><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <!-- Marquee Text (Center) -->
+      <div class="col-md-3">
+        <div class="marquee-container">
+          <marquee behavior="scroll" direction="left" scrollamount="2" class="marquee-text">
+            🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉
+          </marquee>
+        </div>
+      </div>
+      
+      <!-- Contact Info & Search (Right) -->
+      <div class="col-md-6 text-end">
+        <div class="contact-info d-inline-block me-3">
+          <a href="{% url 'contact' %}">
+            <i class="fas fa-envelope"></i> info@theroyalhosts.co.tz
+          </a>
+        </div>
+        <div class="contact-info d-inline-block me-3">
+          <a href="tel:+255693310234">
+            <i class="fas fa-phone"></i> +255 693 310 234
+          </a>
+        </div>
+        <div class="search-form d-inline-block mt-2">
+          <form class="d-flex">
+            <input class="form-control form-control-sm" type="search" placeholder="Search..." aria-label="Search">
+            <button class="btn" type="submit">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-spinner">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts " class="navbar-logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}"> Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}"> Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
+                
+                <!-- Staff Management Dropdowns -->
+                {% if user.is_staff %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="" id="mediaDropdown" role="button" data-bs-toggle="dropdown">
+                         Events Management
+                    </a>
+                    <ul class="dropdown-menu">
+
+                        <li><h6 class="dropdown-header">Video Feedback</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}">Upload Video</a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}">Manage Videos</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><h6 class="dropdown-header">Manage Gallery</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}">Upload Image</a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}">Manage Gallery</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><h6 class="dropdown-header">Manage Events</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
+                        <li><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
+                        
+                    </li>
+                    </ul>
+                </li>
+
+                <!-- Career Management Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown">
+                         Career Management
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><h6 class="dropdown-header">Job Applications</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_applications' %}">
+                            <i class="fas fa-tasks me-2"></i>Manage Applications
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><h6 class="dropdown-header">Admin</h6></li>
+                        {% if user.is_superuser %}
+                        <li><a class="dropdown-item" href="/admin/career/job/" target="_blank">
+                            <i class="fas fa-briefcase me-2"></i>Manage Jobs
+                        </a></li>
+                        <li><a class="dropdown-item" href="/admin/career/jobapplication/" target="_blank">
+                            <i class="fas fa-file-alt me-2"></i>All Applications
+                        </a></li>
+                        <li><a class="dropdown-item" href="/admin/" target="_blank">
+                            <i class="fas fa-cog me-2"></i>Admin Panel
+                        </a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+                {% endif %}
+                
+                {% if user.is_authenticated %}
+                    {% if user.is_staff %}
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="" id="videoDropdown" role="button" data-bs-toggle="dropdown">
+                             Manage Event
+                        </a>
+                        <ul class="dropdown-menu">
+                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
+                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
+                        </ul>
+                    </li> -->
+                    {% endif %}
+                    
+                    <!-- User Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user me-2"></i>
+                            {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li>
+                                <div class="dropdown-header">
+                                    <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                    <div class="text-muted small">{{ user.email }}</div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'profile' %}">
+                                <i class="fas fa-user me-2"></i>My Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'password_change' %}">
+                                <i class="fas fa-key me-2"></i>Change Password
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger" style="border: none; background: none; width: 100%; text-align: left;">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <!-- <li class="nav-item"><a class="nav-link" href="{% url 'auth' %}"> Blog</a></li> -->
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+  
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Job Header -->
+            <div class="card mb-4 job-details-card">
+                <div class="card-header">
+                    <h1 class="card-title h2">{{ job.title }}</h1>
+                    <div class="job-meta mb-3">
+                        <span class="badge bg-light text-dark me-2">{{ job.get_job_type_display }}</span>
+                        <span class="badge bg-light text-dark me-2">{{ job.category }}</span>
+                        <span class="text-white"><i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}</span>
+                    </div>
+                    
+                    {% if job.salary_range %}
+                    <p class="fw-bold text-warning">Salary: {{ job.salary_range }}</p>
+                    {% endif %}
+                    <p class="text-white">Application Posted: {{ job.created_at }}</p>
+                    <p class="text-white">Application Deadline: {{ job.application_deadline }}</p>
+                </div>
+                
+                <!-- Combined Job Details -->
+                <div class="job-details-body">
+                    <!-- Job Description -->
+                    <div class="job-section">
+                        <h5><i class="fas fa-file-alt me-2"></i>Job Description</h5>
+                        <div class="job-description">
+                            {{ job.description|linebreaks }}
+                        </div>
+                    </div>
+
+                    <!-- Responsibilities -->
+                    <div class="job-section">
+                        <h5><i class="fas fa-tasks me-2"></i>Key Responsibilities</h5>
+                        <ul class="responsibilities-list">
+                            {% for line in job.responsibilities.splitlines %}
+                                {% if line.strip %}
+                                    <li>{{ line.strip }}</li>
+                                {% endif %}
+                            {% empty %}
+                                <li>No specific responsibilities listed.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="job-section">
+                        <h5><i class="fas fa-check-circle me-2"></i>Requirements</h5>
+                        <ul class="requirements-list">
+                            {% for line in job.requirements.splitlines %}
+                                {% if line.strip %}
+                                    <li>{{ line.strip }}</li>
+                                {% endif %}
+                            {% empty %}
+                                <li>No specific requirements listed.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card job-apply-card mb-4">
+                <div class="card-body text-center">
+                    {% if job.is_open %}
+                        {% if has_applied %}
+                            <div class="alert alert-info">
+                                <i class="fas fa-check-circle me-2"></i>
+                                You have already applied for this position
+                            </div>
+                            <a href="{% url 'application_dashboard' %}" class="btn btn-outline-primary w-100">
+                                View Application Status
+                            </a>
+                        {% else %}
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'apply_job' job.id %}" class="btn btn-primary btn-lg w-100 mb-2">
+                                    Apply for This Job
+                                </a>
+                            {% else %}
+                                <p class="text-muted mb-3">Create an account or login to apply for this position</p>
+                                <a href="{% url 'job_seeker_register' %}?next={% url 'apply_job' job.id %}" class="btn btn-primary w-100 mb-2">
+                                    Create Account & Apply
+                                </a>
+                                <a href="{% url 'auth' %}?next={% url 'apply_job' job.id %}" class="btn btn-outline-primary w-100">
+                                    Login & Apply
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            This position is no longer accepting applications
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Job Summary -->
+            <div class="card job-summary-card">
+                <div class="card-header">
+                    <h5><i class="fas fa-info-circle me-2"></i>Job Summary</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="job-summary-list list-unstyled">
+                        <li>
+                            <strong>Category:</strong><br>
+                            {{ job.category }}
+                        </li>
+                        <li>
+                            <strong>Type:</strong><br>
+                            {{ job.get_job_type_display }}
+                        </li>
+                        <li>
+                            <strong>Location:</strong><br>
+                            {{ job.location }}
+                        </li>
+                        <li>
+                            <strong>Posted:</strong><br>
+                            {{ job.created_at }}
+                        </li>
+                        <li>
+                            <strong>Deadline:</strong><br>
+                            {{ job.application_deadline }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Footer-->
+  <footer class="footer">
+      <div class="footer">
+          <div class="clearfix"></div>
+          
+          <div class="secarea">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-md-3 animated eff-fadeInUp delay-100ms">
+                          <h5 class="footer-title"><i class="fas fa-crown me-2"></i> The Royal Hosts</h5>
+                          <p class="mb-3">Crafting excellence — Inspiring prestige in every event we manage. We specialize in creating memorable experiences that exceed expectations.</p>
+                          <div class="social-links">
+                              <a href="" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                              <a href="" class="social-icon"><i class="fab fa-twitter"></i></a>
+                              <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                              <a href="" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                          </div>
+                      </div>
+          
+                      <div class="col-md-3 animated eff-fadeInUp delay-200ms">
+                          <h5 class="footer-title">Quick Links</h5>
+                          <ul class="footer-links list-unstyled">
+                              <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+                              <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                              <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+                              <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                              <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
+                          </ul>
+                      </div>
+          
+                      <div class="col-md-3 animated eff-fadeInUp delay-300ms">
+                          <h5 class="footer-title">Our Services</h5>
+                          <ul class="footer-links list-unstyled">
+                              <li><a href="{% url 'services' %}"><i class="fas fa-briefcase"></i> Corporate Events</a></li>
+                              <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers"></i> Private Parties</a></li>
+                              <li><a href="{% url 'services' %}"><i class="fas fa-music"></i> Concerts & Shows</a></li>
+                              <li><a href="{% url 'services' %}"><i class="fas fa-trophy"></i> Sports Events</a></li>
+                              <li><a href="{% url 'services' %}"><i class="fas fa-ring"></i> Weddings</a></li>
+                          </ul>
+                      </div>
+      
+                      <div class="col-md-3 animated eff-fadeInUp delay-400ms">
+                          <h5 class="footer-title">Contact Info</h5>
+                          <div class="contact-info mb-2">
+                              <i class="fas fa-map-marker-alt"></i>
+                              <span>Mdafiri St, Sinza-Dar es Salaam, Tanzania</span>
+                          </div>
+                          <div class="contact-info mb-2">
+                              <i class="fas fa-phone"></i>
+                              <span>+255 693 310 234</span>
+                          </div>
+                          <div class="contact-info mb-2">
+                              <i class="fas fa-envelope"></i>
+                              <span>info@theroyalhosts.co.tz</span>
+                          </div>
+                          <div class="contact-info">
+                              <i class="fas fa-clock"></i>
+                              <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div><!--end class secarea-->
+          
+          <div class="clearfix"></div>
+          
+          <div class="copyrights mb-0">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-md-6">
+                          Copyright © {% now "Y" %} <a href="">The Royal Hosts</a> - All rights reserved.
+                      </div>
+                      <div class="col-md-6 text-md-end">
+                          <a href="">
+                              Terms of Service
+                          </a>
+                          |
+                          <a href="">
+                              Privacy Policy
+                          </a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" title="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Chatbot Widget -->
+  <div class="chatbot-container">
+    <div class="chatbot-button" id="chatbotButton">
+      <i class="fas fa-comments"></i>
+    </div>
+    
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chat-header">
+        <h5><i class="fas fa-robot me-2"></i> The Royal Hosts Assistant</h5>
+        <button class="close-chat" id="closeChat">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+          Hello! I'm your The Royal Hosts assistant. How can I help you today?
+        </div>
+        <!-- Messages will be added here dynamically -->
+      </div>
+      
+      <div class="typing-indicator" id="typingIndicator">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message here...">
+        <button class="send-button" id="sendMessage">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+      // Auto-dismiss messages after 5 seconds
+      document.addEventListener('DOMContentLoaded', function() {
+          const alerts = document.querySelectorAll('.alert-auto-dismiss');
+          alerts.forEach(alert => {
+              setTimeout(() => {
+                  if (alert.parentElement) {
+                      alert.style.animation = 'slideOutLeft 0.3s ease forwards';
+                      setTimeout(() => {
+                          if (alert.parentElement) {
+                              alert.parentElement.removeChild(alert);
+                          }
+                      }, 300);
+                  }
+              }, 5000);
+          });
+      });
+  </script>
+ <script src="{% static 'js/scripts.js'%}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid mt-4 px-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-12">
+      <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Event: <small>{{ event.title }}</small> </h4>
+        </div>
+        <div class="card-body p-4">
+          <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <!-- Title Field -->
+            <div class="mb-3">
+              <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input type="text" 
+                     name="{{ form.title.name }}" 
+                     class="form-control" 
+                     id="{{ form.title.id_for_label }}" 
+                     value="{{ form.title.value|default:'' }}" 
+                     required>
+              {% for error in form.title.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+            
+            <!-- Description Field -->
+            <div class="mb-3">
+              <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold">
+                Description <span class="text-danger">*</span>
+              </label>
+              <textarea name="{{ form.description.name }}" 
+                        class="form-control" 
+                        id="{{ form.description.id_for_label }}" 
+                        rows="5" 
+                        required>{{ form.description.value|default:'' }}</textarea>
+              {% for error in form.description.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+            
+            <!-- Image Field -->
+            <div class="mb-3">
+              <label for="{{ form.image.id_for_label }}" class="form-label fw-semibold">
+                Event Image
+              </label>
+              
+              {% if event.image and event.image.url %}
+              <div class="mb-3 p-3 bg-light rounded">
+                <p class="mb-2 fw-semibold">Current Image:</p>
+                <img src="{{ event.image.url }}" alt="Current event image" class="img-thumbnail" style="max-height: 200px;">
+                <div class="mt-2">
+                  <div class="form-check">
+                    <input type="checkbox" 
+                           name="{{ form.remove_image.name }}" 
+                           class="form-check-input" 
+                           id="{{ form.remove_image.id_for_label }}"
+                           {% if form.remove_image.value %}checked{% endif %}>
+                    <label class="form-check-label text-danger" for="{{ form.remove_image.id_for_label }}">
+                      Remove current image
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input type="checkbox" 
+                           name="{{ form.keep_image.name }}" 
+                           class="form-check-input" 
+                           id="{{ form.keep_image.id_for_label }}"
+                           {% if form.keep_image.value %}checked{% endif %}>
+                    <label class="form-check-label text-success" for="{{ form.keep_image.id_for_label }}">
+                      Keep current image
+                    </label>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              
+              <input type="file" 
+                     name="{{ form.image.name }}" 
+                     class="form-control" 
+                     id="{{ form.image.id_for_label }}" 
+                     accept="image/*">
+              <div class="form-text">
+                Upload a new image to replace the current one. No resizing or cropping will be applied.
+              </div>
+              {% for error in form.image.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+            
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-success px-4 py-2">
+                <i class="fas fa-save me-2"></i>Save Changes
+              </button>
+              <a href="{% url 'dashboard' %}" class="btn btn-secondary px-4 py-2">
+                <i class="fas fa-times me-2"></i>Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .card-header {
+    border-radius: 12px 12px 0 0 !important;
+    background: linear-gradient(to right, #13274F, #4A2C2A) !important;
+  }
+  
+  .form-label {
+    color: #13274F;
+    font-weight: 600;
+  }
+  
+  .form-control, .form-select, .form-textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus, .form-select:focus, .form-textarea:focus {
+    border-color: #8B5A2B;
+    box-shadow: 0 0 0 0.25rem rgba(139, 90, 43, 0.25);
+  }
+  
+  .btn-success {
+    background: linear-gradient(to right, #28a745, #20c997);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-success:hover {
+    background: linear-gradient(to right, #218838, #1e9e7c);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .btn-secondary {
+    background: linear-gradient(to right, #6c757d, #5a6268);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-secondary:hover {
+    background: linear-gradient(to right, #5a6268, #545b62);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .invalid-feedback {
+    color: #dc3545;
+    font-weight: 500;
+  }
+  
+  .img-thumbnail {
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+  }
+  
+  .form-check-input:checked {
+    background-color: #8B5A2B;
+    border-color: #8B5A2B;
+  }
+  
+  /* Custom file upload button */
+  input[type="file"]::file-selector-button {
+    background: linear-gradient(to right, #13274F, #4A2C2A);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+  }
+  
+  input[type="file"]::file-selector-button:hover {
+    background: linear-gradient(to right, #4A2C2A, #13274F);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        
+        form.classList.add('was-validated');
+      }, false);
+    });
+    
+    // Handle image selection logic
+    const removeImageCheckbox = document.getElementById('{{ form.remove_image.id_for_label }}');
+    const keepImageCheckbox = document.getElementById('{{ form.keep_image.id_for_label }}');
+    const imageInput = document.getElementById('{{ form.image.id_for_label }}');
+    
+    if (removeImageCheckbox && keepImageCheckbox) {
+      removeImageCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+          keepImageCheckbox.checked = false;
+          imageInput.disabled = true;
+        } else {
+          imageInput.disabled = false;
+        }
+      });
+      
+      keepImageCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+          removeImageCheckbox.checked = false;
+          imageInput.disabled = false;
+        }
+      });
+      
+      imageInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+          removeImageCheckbox.checked = false;
+          keepImageCheckbox.checked = false;
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

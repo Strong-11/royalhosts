@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+.vision-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/vision_bg.jpg" %}');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    padding: 80px 0;
+    margin: 60px 0;
+    color: white;
+    position: relative;
+  }
+  #about-section{
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/vision_bg.jpg" %}');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 65px 0;
+    margin-top: 0px;
+    color: white;
+    position: relative;
+    object-position:top;
+  }
+</style>
+<div class="row mt-0" id="about-section">
+  <div class="col-12 text-center">
+    <h4 class="section-title text-white">About The Royal Hosts</h4>
+    <p class="lead text-center">Crafting excellence — Inspiring prestige in every event we manage</p>
+  </div>
+</div>
+<div class="container about-section">
+  <!-- Who We Are Section -->
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <div class="about-card">
+        <div class="about-content">
+          <h4 class="partners-title">Who We Are</h4>
+          <p>The Royal Hosts is a top event management company known for providing excellent services. We specialize in planning and organizing all kinds of events — from business meetings 
+            and private parties to major public gatherings and big sports events like league championships and tournaments.</p>
+          <p>With years of experience and a dedicated team, we ensure every event is executed flawlessly, paying attention to the smallest details to create memorable experiences.</p>
+        </div>
+        
+        <div class="about-image">
+          <img src="{% static 'images/who.jpg' %}" alt="Royal Host Team">
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="icon-container">
+        <div class="icon-circle">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Our Team</h3>
+        <p>Our professionals team committed to excellence, and takes care of everything</p>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>Ushering & Protocol Services</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>Event Planning & Coordination</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>VIP Handling At Airports and Lounge</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>Security & Medical Support</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>Certified First Aid Personnel</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle text-warning me-2"></i>
+            <span>Guest Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Vision Section -->
+  <section class="vision-section">
+    <div class="container vision-content">
+      <div class="row align-items-center flex-lg-row-reverse">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="about-card">
+            <div class="about-image">
+              <img src="{% static 'images/vision.jpg' %}" alt="Royal Host Vision">
+            </div>
+            <div class="about-content">
+              <h3 style="color: black;">Our Vision</h3>
+              <p style="color: black;">We aim to be the top event management company in Tanzania, East Africa, and beyond, delivering world-class services that consistently exceed our clients’ expectations.</p>
+              <p style="color: black;">As of now, we are proudly working collaboratively with <strong>Kigali Protocol</strong>  based in Kigali, Rwanda — expanding our reach and setting new standards of excellence across the region.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="icon-container">
+            <div class="icon-circle">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3>Looking Forward</h3>
+            <p>We envision a future where every event is an extraordinary experience</p>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-star text-warning me-2"></i>
+                <span class="text-white">Industry Leadership</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-star text-warning me-2"></i>
+                <span class="text-white">Continuous Innovation</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-star text-warning me-2"></i>
+                <span class="text-white">Regional Expansion</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-star text-warning me-2"></i>
+                <span class="text-white">Excellence Standard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Mission Section -->
+  <div class="row align-items-center mt-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <div class="about-card">
+        <div class="about-image">
+          <img src="{% static 'images/our_clientele.jpg' %}" alt="Royal Host Mission">
+        </div>
+        <div class="about-content">
+          <h3>Our Mission</h3>
+          <p>Our goal is to provide excellent event management services, ensuring that every event whether business, personal, or public is perfectly planned and flawlessly executed with care, precision, and attention to every detail.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="icon-container">
+        <div class="icon-circle">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <h3>Our Commitment</h3>
+        <p>We are dedicated to turning your vision into an exceptional reality</p>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check text-success me-2"></i>
+            <span>Client Satisfaction</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check text-success me-2"></i>
+            <span>Quality Execution</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check text-success me-2"></i>
+            <span>Creative Solutions</span>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check text-success me-2"></i>
+            <span>Timely Delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

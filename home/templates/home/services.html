@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+<style>
+  #services-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+    url('{% static "images/services.jpg" %}');
+    background-size: cover;
+    background-position: center center;
+    object-position:top;
+    background-attachment: fixed;
+    padding: 75px 0;
+    margin-top: 0px;
+    color: white;
+    position: relative;
+  }
+
+  .service-details {
+    flex: 1;
+    min-width: 300px;
+    padding-left: 20px;
+  }
+  
+  .service-details h4 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 22px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+  }
+  
+  .service-details h4 i {
+    margin-right: 10px;
+    color: #D4AF37;
+  }
+  
+  .service-details ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 15px;
+  }
+  
+  .service-details ul li {
+    padding: 10px 0 10px 25px;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .service-details ul li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: #D4AF37;
+    font-weight: bold;
+  }
+  
+  @media (max-width: 768px) {
+    .service-image, .service-details {
+      padding: 0 0 20px 0;
+    }
+    
+    .service-content {
+      flex-direction: column;
+    }
+  }
+</style>
+<!-- Services Header -->
+<div class="row mb-2" id="services-header">
+  <div class="col-12 text-center">
+    <h4 class="section-title text-white">Our Services</h4>
+    <p class="lead text-center">We offer comprehensive event planning and hosting for corporate and private events.</p>
+  </div>
+</div>
+<div class="container">
+  <!-- Event Planning & Coordination -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/event_plan.jpg' %}" alt="Event Planning & Coordination">
+      </div>
+      <div class="service-details">
+        <h4><i class="fas fa-calendar-alt"></i> Event Planning & Coordination</h4>
+        <ul>
+          <li>Ushering & protocol services</li>
+          <li>VIP handling at airports and lounges</li>
+          <li>Certified first aid personnel</li>
+          <li>Security & medical support</li>
+          <li>Guest management, logistics coordination</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Services -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/corporate.jpg' %}" alt="Corporate Services">
+      </div>
+      <div class="service-details">
+        <h4><i class="fa-solid fa-business-time"></i> Corporate Services</h4>
+        <ul>
+          <li>Conferences, seminars & workshops</li>
+          <li>Annual General Meetings (AGMs)</li>
+          <li>Corporate retreats & team-building</li>
+          <li>Product launches & expos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Services -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/special.jpg' %}" alt="Corporate Services">
+      </div>
+      <div class="service-details">
+        <h4><i class="fa-solid fa-child-reaching"></i> Special Occassions & Public Events</h4>
+        <ul>
+          <li>Sports events (league championships & tournaments)</li>
+          <li>Cultural festivals & religious celebrations</li>
+          <li>Anniversaries & commemorative events</li>
+          <li>Charity fundraisers & social responsibility events </li>
+          <li>Government & state functions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Corporate Services -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/social.jpg' %}" alt="Corporate Services">
+      </div>
+      <div class="service-details">
+        <h4>Social & Personal Event Planning</h4>
+        <ul>
+          <li>Weddings (Complete wedding planning & management)</li>
+          <li>Funerals & sympathy services</li>
+          <li>Birthday parties & anniversaries </li>
+          <li>Graduation ceremonies </li>
+          <li>Private parties & social celebtarions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Corporate Services -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/launch.jpg' %}" alt="Corporate Services">
+      </div>
+      <div class="service-details">
+        <h4><i class="fas fa-cut"></i> Launch Events</h4>
+        <ul>
+          <li>Product or service launches</li>
+          <li>Branding or rebranding launches</li>
+          <li>Store/Office openings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Corporate Services -->
+  <div class="service-section">
+    <div class="service-content">
+      <div class="service-image">
+        <img src="{% static 'images/other_events.jpg' %}" alt="Corporate Services">
+      </div>
+      <div class="service-details">
+        <h4><i class="fa-solid fa-list"></i> Other Event Types</h4>
+        <ul>
+          <li>Team-building events </li>
+          <li>Networking opportunities</li>
+          <li>Awards ceremonies & gala dinners</li>
+          <li>Exhibitions & trade fairs</li>
+          <li>Cultural & art shows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
