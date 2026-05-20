@@ -66,3 +66,12 @@ def contact(request):
 
 def contact_success(request):
     return render(request, 'contact_success.html')
+
+
+def royal_shield_view(request):
+    """View for Royal Shield Security page"""
+    context = {
+        'title': 'Royal Shield Security - The Royal Hosts',
+        'meta_description': 'Premium security solutions for hotels, institutions, and organizations. 24/7 protection with elite security personnel and advanced technology.',
+    }
+    return render(request, 'home/royal_shield.html', context)

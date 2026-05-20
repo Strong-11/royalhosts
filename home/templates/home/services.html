@@ -2,82 +2,42 @@
 {% block content %}
 {% load static %}
 <style>
-  #services-header {
+    #services-header {
+    text-align: center;
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-    url('{% static "images/services.jpg" %}');
+            url('{% static "images/services.jpg" %}');
     background-size: cover;
-    background-position: center center;
-    object-position:top;
+    background-position: center;
+    color: white;
+    border-radius: 10px;
     background-attachment: fixed;
     padding: 75px 0;
     margin-top: 0px;
     color: white;
-    position: relative;
-  }
-
-  .service-details {
-    flex: 1;
-    min-width: 300px;
-    padding-left: 20px;
-  }
-  
-  .service-details h4 {
-    color: #333;
-    margin-bottom: 15px;
-    font-size: 22px;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 10px;
-  }
-  
-  .service-details h4 i {
-    margin-right: 10px;
-    color: #D4AF37;
-  }
-  
-  .service-details ul {
-    list-style-type: none;
-    padding-left: 0;
-    margin-top: 15px;
-  }
-  
-  .service-details ul li {
-    padding: 10px 0 10px 25px;
-    position: relative;
-    border-bottom: 1px solid #f0f0f0;
-  }
-  
-  .service-details ul li:before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    color: #D4AF37;
-    font-weight: bold;
-  }
-  
-  @media (max-width: 768px) {
-    .service-image, .service-details {
-      padding: 0 0 20px 0;
-    }
-    
-    .service-content {
-      flex-direction: column;
-    }
+    opacity: 0;
+    top:0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
   }
 </style>
+
 <!-- Services Header -->
-<div class="row mb-2" id="services-header">
+<div class="row" id="services-header">
   <div class="col-12 text-center">
     <h4 class="section-title text-white">Our Services</h4>
-    <p class="lead text-center">We offer comprehensive event planning and hosting for corporate and private events.</p>
+    <p class="lead text-center">Comprehensive event planning and hosting solutions for corporate and private events</p>
   </div>
 </div>
-<div class="container">
+
   <!-- Event Planning & Coordination -->
-  <div class="service-section">
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/event_plan.jpg' %}" alt="Event Planning & Coordination">
+      <div class="service-image" id="img-event-plan">
+        <img src="{% static 'images/ad3.jpg' %}" 
+             alt="Event Planning & Coordination" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
         <h4><i class="fas fa-calendar-alt"></i> Event Planning & Coordination</h4>
@@ -93,10 +53,14 @@
   </div>
 
   <!-- Corporate Services -->
-  <div class="service-section">
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/corporate.jpg' %}" alt="Corporate Services">
+      <div class="service-image" id="img-corporate">
+        <img src="{% static 'images/ser1_.jpg' %}" 
+             alt="Corporate Services" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
         <h4><i class="fa-solid fa-business-time"></i> Corporate Services</h4>
@@ -110,47 +74,61 @@
     </div>
   </div>
 
-  <!-- Corporate Services -->
-  <div class="service-section">
+  <!-- Special Occasions & Public Events -->
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/special.jpg' %}" alt="Corporate Services">
+      <div class="service-image" id="img-special">
+        <img src="{% static 'images/ser2_.jpg' %}" 
+             alt="Special Occasions" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
-        <h4><i class="fa-solid fa-child-reaching"></i> Special Occassions & Public Events</h4>
+        <h4><i class="fa-solid fa-child-reaching"></i> Special Occasions & Public Events</h4>
         <ul>
           <li>Sports events (league championships & tournaments)</li>
           <li>Cultural festivals & religious celebrations</li>
           <li>Anniversaries & commemorative events</li>
-          <li>Charity fundraisers & social responsibility events </li>
+          <li>Charity fundraisers & social responsibility events</li>
           <li>Government & state functions</li>
         </ul>
       </div>
     </div>
   </div>
-  <!-- Corporate Services -->
-  <div class="service-section">
+
+  <!-- Social & Personal Event Planning -->
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/social.jpg' %}" alt="Corporate Services">
+      <div class="service-image" id="img-social">
+        <img src="{% static 'images/ser3_.jpg' %}" 
+             alt="Social Events" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
-        <h4>Social & Personal Event Planning</h4>
+        <h4><i class="fa-solid fa-business-time"></i>Social & Personal Event Planning</h4>
         <ul>
           <li>Weddings (Complete wedding planning & management)</li>
           <li>Funerals & sympathy services</li>
-          <li>Birthday parties & anniversaries </li>
-          <li>Graduation ceremonies </li>
-          <li>Private parties & social celebtarions</li>
+          <li>Birthday parties & anniversaries</li>
+          <li>Graduation ceremonies</li>
+          <li>Private parties & social celebrations</li>
         </ul>
       </div>
     </div>
   </div>
-  <!-- Corporate Services -->
-  <div class="service-section">
+
+  <!-- Launch Events -->
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/launch.jpg' %}" alt="Corporate Services">
+      <div class="service-image" id="img-launch">
+        <img src="{% static 'images/ser4_.jpg' %}" 
+             alt="Launch Events" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
         <h4><i class="fas fa-cut"></i> Launch Events</h4>
@@ -162,16 +140,21 @@
       </div>
     </div>
   </div>
-  <!-- Corporate Services -->
-  <div class="service-section">
+
+  <!-- Other Event Types -->
+  <div class="service-section" data-animate>
     <div class="service-content">
-      <div class="service-image">
-        <img src="{% static 'images/other_events.jpg' %}" alt="Corporate Services">
+      <div class="service-image" id="img-other">
+        <img src="{% static 'images/ser7_.jpg' %}" 
+             alt="Other Events" 
+             loading="lazy"
+             onload="adjustImageFit(this)"
+             onerror="handleImageError(this)">
       </div>
       <div class="service-details">
         <h4><i class="fa-solid fa-list"></i> Other Event Types</h4>
         <ul>
-          <li>Team-building events </li>
+          <li>Team-building events</li>
           <li>Networking opportunities</li>
           <li>Awards ceremonies & gala dinners</li>
           <li>Exhibitions & trade fairs</li>
@@ -181,5 +164,152 @@
     </div>
   </div>
 
-</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all service sections
+    document.querySelectorAll('.service-section[data-animate]').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Handle header animation
+    const header = document.getElementById('services-header');
+    if (header) {
+        header.style.opacity = '1';
+        header.style.transform = 'translateY(0)';
+    }
+
+    // Function to check image resolution and adjust display
+    function checkImageResolution(img) {
+        const naturalWidth = img.naturalWidth;
+        const naturalHeight = img.naturalHeight;
+        const container = img.closest('.service-image');
+        
+        // Calculate aspect ratio
+        const aspectRatio = naturalWidth / naturalHeight;
+        
+        // Add data attribute for aspect ratio
+        container.setAttribute('data-aspect-ratio', aspectRatio.toFixed(2));
+        
+        // Check if image is low resolution
+        if (naturalWidth < 800 || naturalHeight < 600) {
+            container.setAttribute('data-low-res', 'true');
+            
+            // For very low res images, add a subtle blur effect to smooth pixels
+            if (naturalWidth < 400) {
+                img.style.filter = 'blur(0.5px) brightness(1.05)';
+            }
+        } else {
+            container.removeAttribute('data-low-res');
+            img.style.filter = 'none';
+        }
+        
+        // Determine best fit based on aspect ratio
+        if (aspectRatio > 1.5) {
+            // Very wide image - use cover
+            img.style.objectFit = 'cover';
+            container.classList.add('cover-fit');
+        } else if (aspectRatio < 0.75) {
+
+            img.style.objectFit = 'contain';
+            container.style.backgroundColor = '#f0f0f0';
+        } else {
+          
+            img.style.objectFit = 'contain';
+            container.style.backgroundColor = '#f8f9fa';
+        }
+        
+        // Log image info for debugging
+        console.log(`Image: ${img.alt}, Resolution: ${naturalWidth}x${naturalHeight}, Aspect: ${aspectRatio.toFixed(2)}`);
+    }
+    
+    // Function to handle image load
+    window.adjustImageFit = function(img) {
+        if (img.complete && img.naturalHeight !== 0) {
+            checkImageResolution(img);
+        }
+    };
+    
+    // Function to handle image error
+    window.handleImageError = function(img) {
+        console.error(`Failed to load image: ${img.alt}`);
+        const container = img.closest('.service-image');
+        container.style.backgroundColor = '#e0e0e0';
+        container.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 20px; text-align: center; color: #666;">
+                <i class="fas fa-image" style="font-size: 48px; margin-bottom: 10px; opacity: 0.5;"></i>
+                <p style="margin: 0;">Image not available</p>
+                <small style="font-size: 12px;">${img.alt}</small>
+            </div>
+        `;
+    };
+    
+    // Apply to all images
+    function optimizeImages() {
+        const images = document.querySelectorAll('.service-image img');
+        images.forEach(img => {
+            img.loading = 'lazy';
+            
+            // If image already loaded
+            if (img.complete) {
+                checkImageResolution(img);
+            }
+        });
+    }
+
+    optimizeImages();
+
+    // Handle responsive adjustments
+    function handleResponsive() {
+        const serviceSections = document.querySelectorAll('.service-section');
+        const isMobile = window.innerWidth <= 768;
+        
+        serviceSections.forEach(section => {
+            if (isMobile) {
+                section.querySelectorAll('ul li').forEach(li => {
+                    li.style.padding = '8px 0 8px 22px';
+                });
+            }
+        });
+    }
+
+    window.addEventListener('resize', handleResponsive);
+    handleResponsive();
+});
+</script>
+
+<!-- Optional: Add CSS for better image quality -->
+<style>
+  /* Improve image rendering quality */
+  .service-image img {
+    -webkit-backface-visibility: hidden;
+    -ms-transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+  }
+  
+  /* High resolution screens */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .service-image img {
+      image-rendering: auto;
+    }
+  }
+</style>
 {% endblock %}

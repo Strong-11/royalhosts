@@ -3,156 +3,134 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>The Royal Hosts</title>
+  <title>The Royal Hosts - Premier Event Management</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  
-  <!-- Google Translate Script -->
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'en,sw',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
   <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-  
   <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/style.css'%}">
-  <style>
-    .news-section {
-      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-      url('{% static "images/news_bg.jpg" %}');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: white;
-    }
-    .feedback-section {
-      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-      url('{% static "images/partnerbg.jpg" %}');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      padding: 60px 0;
-      color: white;
-    }
-    .partners-section {
-      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5)), 
-      url('{% static "images/partner_bg.jpg" %}');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      padding: 50px 0;
-      margin-top: 50px;
-      position: relative;
-    }
-    .user-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--cream);
-      margin-right: 8px;
-    }
-    .dropdown-menu {
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+  /* News Section */
+  .news-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/news_bg.jpg" %}');
+    background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 60px 0;
+  }
+
+  /* Feedback Section */
+  .feedback-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/partnerbg.jpg" %}');
+    background-size: cover; background-position: center; background-attachment: fixed; padding: 60px 0; color: white;
+  }
+
+  /* Partners Section - Carousel */
+  .partners-section {
+    background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)), url('{% static "images/partner_bg.jpg" %}');
+    background-size: cover; background-position: center; background-attachment: fixed; padding: 60px 0;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--cream);
+    margin-right: 8px;
+  }
+  .dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+  }
+  .dropdown-item {
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+  }
+  .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: var(--dark-blue);
+  }
+  .dropdown-divider {
+    margin: 8px 0;
+  }
+
+  /* Messages Styles */
+  .messages-container {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+      max-width: 400px;
+  }
+
+  .alert-auto-dismiss {
+      animation: slideInLeft 0.3s ease, slideOutLeft 0.3s ease 4.7s forwards;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       border: none;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      border-radius: 8px;
-    }
-    .dropdown-item {
-      padding: 8px 16px;
-      transition: all 0.3s ease;
-    }
-    .dropdown-item:hover {
-      background-color: #f8f9fa;
-      color: var(--dark-blue);
-    }
-    .dropdown-divider {
-      margin: 8px 0;
-    }
+      border-left: 4px solid;
+  }
 
-/* Messages Styles */
-.messages-container {
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    z-index: 9999;
-    max-width: 400px;
-}
+  .alert-success {
+      border-left-color: #28a745;
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+  }
 
-.alert-auto-dismiss {
-    animation: slideInLeft 0.3s ease, slideOutLeft 0.3s ease 4.7s forwards;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    border: none;
-    border-left: 4px solid;
-}
+  .alert-error {
+      border-left-color: #dc3545;
+      background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+      color: #721c24;
+  }
 
-.alert-success {
-    border-left-color: #28a745;
-    background: linear-gradient(135deg, #d4edda, #c3e6cb);
-    color: #155724;
-}
+  .alert-warning {
+      border-left-color: #ffc107;
+      background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+      color: #856404;
+  }
 
-.alert-error {
-    border-left-color: #dc3545;
-    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-    color: #721c24;
-}
+  .alert-info {
+      border-left-color: #17a2b8;
+      background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+      color: #0c5460;
+  }
 
-.alert-warning {
-    border-left-color: #ffc107;
-    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-    color: #856404;
-}
+  @keyframes slideInLeft {
+      from {
+          transform: translateX(-100%);
+          opacity: 0;
+      }
+      to {
+          transform: translateX(0);
+          opacity: 1;
+      }
+  }
 
-.alert-info {
-    border-left-color: #17a2b8;
-    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
-    color: #0c5460;
-}
+  @keyframes slideOutLeft {
+      from {
+          transform: translateX(0);
+          opacity: 1;
+      }
+      to {
+          transform: translateX(-100%);
+          opacity: 0;
+      }
+  }
 
-@keyframes slideInLeft {
-    from {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
+  .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      padding: 0;
+      margin-left: 10px;
+  }
 
-@keyframes slideOutLeft {
-    from {
-        transform: translateX(0);
-        opacity: 1;
-    }
-    to {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-}
-
-.close-btn {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-    padding: 0;
-    margin-left: 10px;
-}
-
-.close-btn:hover {
-    opacity: 1;
-     background-color: #d4af37;
-}
+  .close-btn:hover {
+      opacity: 1;
+      background-color: #d4af37;
+  }
 </style>
 </head>
 <body>
@@ -186,95 +164,47 @@
 
 <!-- Messages Container -->
 <div class="messages-container">
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-auto-dismiss alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                <div class="d-flex align-items-center">
-                    <i class="fas 
-                        {% if message.tags == 'success' %}fa-check-circle
-                        {% elif message.tags == 'error' %}fa-exclamation-circle
-                        {% elif message.tags == 'warning' %}fa-exclamation-triangle
-                        {% else %}fa-info-circle{% endif %}
-                        me-2"></i>
-                    <div class="flex-grow-1">
-                        <strong>
-                            {% if message.tags == 'success' %}Success!
-                            {% elif message.tags == 'error' %}Error!
-                            {% elif message.tags == 'warning' %}Warning!
-                            {% else %}Info{% endif %}
-                        </strong>
-                        {{ message }}
-                    </div>
-                    <button type="button" class="close-btn" data-bs-dismiss="alert">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-        {% endfor %}
-    {% endif %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-auto-dismiss alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        <div class="d-flex align-items-center">
+          <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-info-circle{% endif %} me-2"></i>
+          <div class="flex-grow-1"><strong>{% if message.tags == 'success' %}Success!{% else %}Info{% endif %}</strong> {{ message }}</div>
+          <button type="button" class="close-btn" data-bs-dismiss="alert"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
 </div>
-
-<!-- Skip Translation Button -->
-<button class="skip-translation" id="skipTranslation" onclick="restoreOriginalLanguage()">
-    <i class="fas fa-times"></i> Show Original
-</button>
 
 <!-- Top Navbar -->
 <div class="top-navbar" id="topNavbar">
   <div class="container">
     <div class="row align-items-center">
-      <!-- Social Media Links (Left) -->
-      <div class="col-md-3">
+      <div class="col-md-3 left-top">
         <div class="social-icons">
-          <a href=""><i class="fab fa-facebook-f"></i></a>
-          <a href="https://wa.me/+255693310234?" target="_blank"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag=="  target="_blank" ><i class="fab fa-instagram"></i></a>
-          <a href=""><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/+255693310234" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/the_royal_hosts_tz" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
-      
-      <!-- Marquee Text (Center) -->
       <div class="col-md-3">
         <div class="marquee-container">
-          <marquee behavior="scroll" direction="left" scrollamount="2" class="marquee-text">
-            🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉
-          </marquee>
+          <span class="marquee-text">🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉</span>
         </div>
       </div>
-      
-      <!-- Contact Info & Search (Right) -->
-      <div class="col-md-6 text-end">
-        <div class="contact-info d-inline-block me-3">
-          <a href="{% url 'contact' %}">
-            <i class="fas fa-envelope"></i> info@theroyalhosts.co.tz
-          </a>
-        </div>
-        <div class="contact-info d-inline-block me-3">
-          <a href="tel:+255693310234">
-            <i class="fas fa-phone"></i> +255 693 310 234
-          </a>
-        </div>
-        <div class="search-form d-inline-block mt-2">
-          <form class="d-flex">
-            <input class="form-control form-control-sm" type="search" placeholder="Search..." aria-label="Search">
-            <button class="btn" type="submit">
-              <i class="fas fa-search"></i>
-            </button>
-          </form>
-        </div>
+      <div class="col-md-6 text-end right-top">
+        <div class="contact-info d-inline-block me-3"><a href="{% url 'contact' %}"><i class="fas fa-envelope"></i> info@theroyalhosts.co.tz</a></div>
+        <div class="contact-info d-inline-block"><a href="tel:+255693310234"><i class="fas fa-phone"></i> +255 693 310 234</a></div>
       </div>
     </div>
   </div>
 </div>
 
-  <!-- Loading Spinner -->
-  <div id="loading-spinner">
-    <div class="spinner-border" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
-  </div>
-  
-  <!-- Main Navbar -->
+<!-- Loading Spinner -->
+<div id="loading-spinner"><div class="spinner-border text-warning" role="status"></div></div>
+ <!-- Main Navbar -->
   <nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar">
     <div class="container">
         <a class="navbar-brand" href="{% url 'home' %}">
@@ -291,6 +221,7 @@
                 <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'royal_shield' %}">Royal Shield Security</a></li>
                 
                 <!-- Staff Management Dropdowns -->
                 {% if user.is_staff %}
@@ -394,593 +325,265 @@
         </div>
     </div>
 </nav>
-  
-  <!-- main contents here-->
-  <div class="container mt-4">
-    {% block content %}
-    
-    {% endblock %}
-  </div>
-  
-  <!-- News & Updates Section  -->
-  <section class="news-section section-fade fade-up" id="newsSection">
-      <h4 class="partners-title text-white">News & Updates</h4>
-      {% if events %}
-      <div class="row">
-          <!-- Main News Content (Left Side) -->
-          <div class="col-lg-8">
-              <div class="card main-news-card mb-4">
-                  <div class="row g-0">
-                      <div class="col-md-6">
-                          {% if events.0.image and events.0.image.url %}
-                              <img src="{{ events.0.image.url }}" class="img-fluid main-news-img" alt="{{ events.0.title }}">
-                          {% else %}
-                              <div class="main-news-placeholder">
-                                  <i class="fas fa-image fa-3x text-muted"></i>
-                                  <p>No Image Available</p>
-                              </div>
-                          {% endif %}
-                      </div>
-                      <div class="col-md-6">
-                          <div class="card-body p-4">
-                              <h5 class="card-title">{{ events.0.title }}</h5>
-                              <p class="card-text">{{ events.0.description|truncatewords:30 }}</p>
-                              <p class="text-muted"><small>Uploaded: {{ events.0.date|date:"Y-m-d H:i" }}</small></p>
-                              <a href="{% url 'events' %}" class="btn read-all-news">Read More</a>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </div>  
-          <!-- News Sidebar (Right Side) -->
-          <div class="col-lg-4">
-              <div class="news-sidebar">
-                  <h4 class="sidebar-title">Recent Updates</h4>
-                  
-                  {% for event in events|slice:"1:4" %}
-                  <div class="news-item">
-                    <a href="{% url 'events' %}" class="news-item-link">
-                      {% if event.image and event.image.url %}
-                          <img src="{{ event.image.url }}" alt="{{ event.title }}" height="50" width="50">
-                      {% else %}
-                          <div class="news-item-placeholder">
-                              <i class="fas fa-image"></i>
-                          </div>
-                      {% endif %}
-                      <h6 class="news-title">{{ event.title }}</h6>
-                      <p class="news-date"><small>Uploaded: {{ event.date|date:"Y-m-d" }}</small></p>
-                    </a>
-                  </div>
-                  {% endfor %}
-                  
-                  <div class="text-center mt-3">
-                      <a href="{% url 'events' %}" class="text-decoration-none">
-                        View All Updates <i class="fas fa-arrow-right ms-1"></i>
-                      </a>
-                  </div>
-              </div>
-          </div>
 
-      </div>
-      {% else %}
-      <p class="text-center">No new events yet.</p>
-      {% endif %}
-  </section>
-  
-  <!-- Our Clientele Section -->
-  <section class="clientele-section section-fade fade-left">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-5 mb-5 mb-lg-0">
-          <div class="clientele-image-container">
-            <img src="{% static 'images/client-2.jpg' %}" alt="Our Clientele" class="clientele-img rounded shadow">
-            <div class="experience-badge">
-              <span class="years">10+</span>
-              <span class="text">Months of Excellence</span>
+<!-- Main Content -->
+<div class="container mt-4">
+  {% block content %}{% endblock %}
+</div>
+
+<!-- News & Updates Section -->
+{% if request.resolver_match.url_name == 'home' %}
+<section class="news-section" id="newsSection">
+  <div class="container">
+    <h4 class="partners-title text-white">News & Updates</h4>
+    {% if events %}
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card main-news-card mb-4">
+          <div class="row g-0">
+            <div class="col-md-6">
+              {% if events.0.image and events.0.image.url %}
+                <img src="{{ events.0.image.url }}" class="img-fluid main-news-img" alt="{{ events.0.title }}">
+              {% else %}
+                <div class="main-news-placeholder p-5 text-center"><i class="fas fa-image fa-3x"></i><p>No Image</p></div>
+              {% endif %}
             </div>
-          </div>
-        </div>
-        
-        <!-- Content on right -->
-        <div class="col-lg-7">
-          <h4 class="section-title">OUR CLIENTELE</h4>
-          <p class="section-intro">We proudly serve a diverse range of prestigious clients across various sectors, delivering exceptional event management services tailored to each organization's unique needs.</p>
-          
-          <div class="clientele-list">
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-running category-icon"></i>
-                <h4 class="category-title">Sports Events</h4>
-              </div>
-              <p class="category-description">League championships & tournaments</p>
-            </div>
-            
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-university category-icon"></i>
-                <h4 class="category-title">Banks and Financial Institutions</h4>
-              </div>
-            </div>
-            
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-globe-americas category-icon"></i>
-                <h4 class="category-title">Multinational Companies</h4>
-              </div>
-            </div>
-            
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-landmark category-icon"></i>
-                <h4 class="category-title">Government Organizations & NGOs</h4>
-              </div>
-            </div>
-            
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-graduation-cap category-icon"></i>
-                <h4 class="category-title">Educational Institutions</h4>
-              </div>
-            </div>
-            
-            <div class="clientele-category">
-              <div class="category-header">
-                <i class="fas fa-building category-icon"></i>
-                <h4 class="category-title">Private & Public Sector Businesses</h4>
+            <div class="col-md-6">
+              <div class="card-body p-4">
+                <h5 class="card-title">{{ events.0.title }}</h5>
+                <p class="card-text">{{ events.0.description|truncatewords:30 }}</p>
+                <p class="text-muted"><small>{{ events.0.date|date:"Y-m-d H:i" }}</small></p>
+                <a href="{% url 'events' %}" class="btn read-all-news">Read More</a>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <!-- Customer Feedback Section -->
-  <section class="feedback-section section-fade fade-right">
-    <div class="container">
-      <h4 class="partners-title text-white mt-0">Customer's Feedback</h4>
-      <div class="row">
-        <!-- Text Feedback Column (Left) -->
-        <div class="col-lg-6">
-          <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-indicators">
-              <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="0" class="active"></button>
-              <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="1"></button>
-              <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="2"></button>
-            </div>
-            
-            <div class="carousel-inner">
-              <!-- Feedback Item 1 -->
-              <div class="carousel-item active">
-                <div class="feedback-card">
-                  <img src="{% static 'images/customer_2.jpg' %}" alt="Customer" class="customer-img">
-                  <p class="feedback-text">The Royal Hosts exceeded all our expectations for our corporate event. Their attention to detail and professional service made our conference a tremendous success. We'll definitely be working with them again.</p>
-                  <h4 class="customer-name">Sarah Johnson</h4>
-                  <p class="customer-position">Marketing Director, NBC Tanzania</p>
-                </div>
-              </div>
-              
-              <!-- Feedback Item 2 -->
-              <div class="carousel-item">
-                <div class="feedback-card">
-                  <img src="{% static 'images/customer_1.jpg' %}" alt="Customer" class="customer-img">
-                  <p class="feedback-text">The team at The Royal Hosts transformed our vision into reality for our product launch. Their creativity and execution were flawless. The event ran smoothly from start to finish thanks to their expert coordination.</p>
-                  <h4 class="customer-name">Michael Roberts</h4>
-                  <p class="customer-position">CEO, Vertex Technologies</p>
-                </div>
-              </div>
-              
-              <!-- Feedback Item 3 -->
-              <div class="carousel-item">
-                <div class="feedback-card">
-                  <img src="{% static 'images/sarah.jpg' %}" alt="Customer" class="customer-img">
-                  <p class="feedback-text">We've partnered with The Royal Hosts for three annual conferences now, and they consistently deliver exceptional service. Their team is responsive, creative, and truly cares about making each event special.</p>
-                  <h4 class="customer-name">Amina Said</h4>
-                  <p class="customer-position">Events Manager, TPSF</p>
-                </div>
-              </div>
-            </div>
-            
-            <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-        </div>
-        <!-- Video Feedback Column (Right) -->
-        <div class="col-lg-6">
-            <h6 class="video-feedback-title text-center mb-2 mt-0">Video Testimonials</h6>
-            <div class="video-feedback-container">
-                {% if video_feedbacks %}
-                    <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
-                        <div class="carousel-indicators">
-                            {% for video in video_feedbacks %}
-                                {% if video.is_active %} 
-                                <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="{{ forloop.counter0 }}" 
-                                        {% if forloop.first %}class="active"{% endif %}></button>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
-                        
-                        <div class="carousel-inner">
-                            {% for video in video_feedbacks %}
-                                {% if video.is_active %} 
-                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
-                                    <div class="video-feedback-card">
-                                        <div class="video-container">
-                                            {% if video.video_file %}
-                                                <video controls {% if video.thumbnail and video.thumbnail.url %}poster="{{ video.thumbnail.url }}"{% endif %}>
-                                                    <source src="{{ video.video_file.url }}" type="video/mp4">
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                            {% else %}
-                                                <div class="no-video-placeholder">
-                                                    <i class="fas fa-video-slash fa-3x"></i>
-                                                    <p>Video processing...</p>
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                        <div class="video-details p-3">
-                                            <h6 class="video-title">{{ video.title }}</h6>
-                                            <p class="video-customer">{{ video.customer_name }}, {{ video.customer_position }}</p>
-                                            
-                                        </div>
-                                    </div>
-                                </div>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
-                        
-                        {% if video_feedbacks.count > 1 %}
-                        <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                        {% endif %}
-                    </div>
-                {% else %}
-                    <div class="no-videos text-center py-5">
-                        <i class="fas fa-video fa-3x mb-3"></i>
-                        <p>No video testimonials available yet.</p>
-                        {% if user.is_staff %}
-                            <a href="{% url 'upload_video_feedback' %}" class="btn btn-primary mt-2">
-                                <i class="fas fa-upload me-1"></i> Upload Video Feedback
-                            </a>
-                        {% endif %}
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <!-- Why We're Your Best Choice Section -->
-  <section class="why-choose-section  section-fade fade-zoom mt-0">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <h4 class="section-title mt-0">WHY WE'RE YOUR BEST CHOICE</h4>
-          <p class="highlight-text">Expert VIP guest management, guided by exceptional etiquette and respect for diverse cultures</p>
-          
-          <div class="features-list">
-            <div class="feature-item">
-              <i class="fas fa-language feature-icon"></i>
-              <div class="feature-content">
-                <h4>Multilingual Team</h4>
-                <p>Our officers speak Arabic, English, French, Swahili, & Spanish, ensuring smooth communication with diverse guests</p>
-              </div>
-            </div>
-            
-            <div class="feature-item">
-              <i class="fas fa-award feature-icon"></i>
-              <div class="feature-content">
-                <h4>Proven Track Record</h4>
-                <p>Proven track record in managing high-profile events with precision and professionalism, in partnership with government, international, and corporate leaders — a testament to our reliability and excellence.</p>
-              </div>
-            </div>
-            
-            <div class="feature-item">
-              <i class="fas fa-graduation-cap feature-icon"></i>
-              <div class="feature-content">
-                <h4>Expert Training</h4>
-                <p>Our ushers and protocol officers are trained by experts from the UN Headquarters and the Centre for Foreign Relations in Dar es salaam, ensuring top-tier professionalism and service.</p>
-              </div>
-            </div>
-            
-            <div class="feature-item">
-              <i class="fas fa-users feature-icon"></i>
-              <div class="feature-content">
-                <h4>Dedicated Team</h4>
-                <p>We operate with a well-structured team of 100 trained officers and 40 dedicated volunteers, ensuring smooth service delivery for VIP protocols, high-level events, and client satisfaction.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Images on right -->
-        <div class="col-lg-5">
-          <div class="image-stack">
-            <img src="{% static 'images/our_clientele.jpg' %}" alt="VIP Event Management" class="img-stack-main rounded shadow">
-            <img src="{% static 'images/services.jpg' %}" alt="Team Training" class="img-stack-secondary rounded shadow">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Gallery Section -->
-<section class="gallery-section section-fade fade-rotate">
-    <div class="container">
-        <div class="text-center mb-2">
-            <h4 class="partners-title">Our Gallery</h4>
-            <p class="section-subtitle text-center">Explore moments from our recent events and activities</p>
-        </div>
-        
-        <div class="row g-4">
-            {% for image in gallery_images %}
-            <div class="col-md-4">
-                <div class="gallery-item">
-                    <div class="gallery-img-container">
-                        {% if image.image and image.image.url %}
-                            <img src="{{ image.image.url }}" class="img-fluid gallery-img" alt="{{ image.title }}">
-                        {% else %}
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-image fa-2x"></i>
-                                <p>No Image</p>
-                            </div>
-                        {% endif %}
-                        <div class="gallery-overlay">
-                            <div class="gallery-info">
-                                <h5>{{ image.title }}</h5>
-                                <p>{{ image.description|truncatewords:10 }}</p>
-                                {% if image.image and image.image.url %}
-                                    <a href="{{ image.image.url }}" class="btn btn-light btn-sm" data-lightbox="gallery" data-title="{{ image.title }}">
-                                        <i class="fas fa-expand"></i> View
-                                    </a>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center">
-                <p class="text-muted">Gallery images will appear here.</p>
-            </div>
-            {% endfor %}
-        </div>
-        
-        <div class="text-end mt-4">
-            <a href="{% url 'gallery' %}" class="btn read-all-news">
-                <i class="fas fa-images me-2"></i> View Full Gallery
+      <div class="col-lg-4">
+        <div class="news-sidebar">
+          <h4 class="sidebar-title">Recent Updates</h4>
+          {% for event in events|slice:"1:4" %}
+          <div class="news-item">
+            <a href="{% url 'events' %}" class="text-decoration-none">
+              <h6 class="news-title">{{ event.title }}</h6>
+              <p class="news-date"><small>{{ event.date|date:"Y-m-d" }}</small></p>
             </a>
-        </div>
-    </div>
-</section>
-  <!-- Partners Section -->
-<section class="partners-section section-fade fade-up">
-    <div class="container">
-        <h4 class="partners-title">Our Clients</h4>
-        
-        <!-- First Row -->
-        <div class="partners-row-container mb-4">
-            <div class="partners-row">
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/government.png'%}" alt="Government Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/caf.png'%}" alt="CAF Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/crdb.jpg'%}" alt="CRDB Bank Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/parliament.jpg'%}" alt="Parliament Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/tpsf.jpg'%}" alt="TPSF Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/nbc.jpg'%}" alt="NBC Bank Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/water.jpg'%}" alt="Maji Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/eacargo.png'%}" alt="EACARGO Logo" class="partner-logo">
-                    </div>
-                </div>
-                
-              <div class="partner-item">
-                  <div class="partner-logo-container">
-                      <img src="{% static 'images/bongo.jpg'%}" alt="Bongo Star Search Logo" class="partner-logo">
-                  </div>
-              </div>
-            </div>
-            </div>
-        </div>
-        
-        <!-- Second Row -->
-        <div class="partners-row-container">
-            <div class="partners-row">
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/mwananchi.png'%}" alt="Mwananchi Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/niffer.png'%}" alt="Niffer Brand Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/clouds.png'%}" alt="Clouds Media Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/manara.jpg'%}" alt="Manara TV Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/chartered.jpg'%}" alt="Chartered Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/tic.png'%}" alt="TIC Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/vertex.png'%}" alt="Vertex Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/young.jpg'%}" alt="Young Africans S. C Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/mufti.jpg'%}" alt="EACARGO Logo" class="partner-logo">
-                    </div>
-                </div>
-                <div class="partner-item">
-                    <div class="partner-logo-container">
-                        <img src="{% static 'images/tira.jpg'%}" alt="TIRA Logo" class="partner-logo">
-                    </div>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
-</section>
-  <!--Footer-->
-  <footer class="footer">
-      <div class="footer">
-          <div class="clearfix"></div>
-          
-          <div class="secarea">
-              <div class="container">
-                  <div class="row">
-                      <div class="col-md-3 animated eff-fadeInUp delay-100ms">
-                          <h5 class="footer-title"><i class="fas fa-crown me-2"></i> The Royal Hosts</h5>
-                          <p class="mb-3">Crafting excellence — Inspiring prestige in every event we manage. We specialize in creating memorable experiences that exceed expectations.</p>
-                          <div class="social-links">
-                              <a href="" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                              <a href="https://wa.me/+255693310234?" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-                              <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-                              <a href="" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                          </div>
-                      </div>
-          
-                      <div class="col-md-3 animated eff-fadeInUp delay-200ms">
-                          <h5 class="footer-title">Quick Links</h5>
-                          <ul class="footer-links list-unstyled">
-                              <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell"></i> Services</a></li>
-                              <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
-                              <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt"></i> Events</a></li>
-                              <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
-                          </ul>
-                      </div>
-          
-                      <div class="col-md-3 animated eff-fadeInUp delay-300ms">
-                          <h5 class="footer-title">Our Services</h5>
-                          <ul class="footer-links list-unstyled">
-                              <li><a href="{% url 'services' %}"><i class="fas fa-briefcase"></i> Corporate Events</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers"></i> Private Parties</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-music"></i> Concerts & Shows</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-trophy"></i> Sports Events</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-ring"></i> Weddings</a></li>
-                          </ul>
-                      </div>
-      
-                      <div class="col-md-3 animated eff-fadeInUp delay-400ms">
-                          <h5 class="footer-title">Contact Info</h5>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-map-marker-alt"></i>
-                              <span>Mdafiri St, Sinza-Dar es Salaam, Tanzania</span>
-                          </div>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-phone"></i>
-                              <span>+255 693 310 234</span>
-                          </div>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-envelope"></i>
-                              <span>info@theroyalhosts.co.tz</span>
-                          </div>
-                          <div class="contact-info">
-                              <i class="fas fa-clock"></i>
-                              <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
-                          </div>
-                      </div>
-                  </div>
-              </div>
           </div>
-          
-          <div class="clearfix"></div>
-          
-          <div class="copyrights mb-0">
-              <div class="container">
-                  <div class="row">
-                      <div class="col-md-6">
-                          Copyright © {% now "Y" %} <a href="">The Royal Hosts</a> - All rights reserved.
-                      </div>
-                      <div class="col-md-6 text-md-end">
-                          <a href="">
-                              Terms of Service
-                          </a>
-                          |
-                          <a href="">
-                              Privacy Policy
-                          </a>
-                      </div>
-                  </div>
-              </div>
-          </div>
+          {% endfor %}
+          <div class="text-center mt-3"><a href="{% url 'events' %}" class="text-decoration-none">View All Updates <i class="fas fa-arrow-right ms-1"></i></a></div>
+        </div>
       </div>
-  </footer>
-
-  <!-- WhatsApp Chat Button -->
-  <div class="whatsapp-chat-container" id="whatsappChatContainer">
-      <button class="whatsapp-chat-button" id="whatsappChatButton">
-          <i class="fab fa-whatsapp"></i>
-          <span class="whatsapp-tooltip">WhatsApp</span>
-      </button>
+    </div>
+    {% else %}
+    <p class="text-center">No new events yet.</p>
+    {% endif %}
   </div>
+</section>
 
-  <!-- Back to Top Button -->
-  <button id="back-to-top" title="Back to Top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
+<!-- Our Clientele Section -->
+<section class="clientele-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <div class="clientele-image-container position-relative">
+          <img src="{% static 'images/client-2.jpg' %}" alt="Our Clientele" class="clientele-img rounded shadow">
+          <div class="experience-badge"><span class="years d-block fs-1 fw-bold">1+</span><span class="text">Year of Excellence</span></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <h4 class="section-title">OUR CLIENTELE</h4>
+        <p class="section-intro text-center mb-4">We proudly serve a diverse range of prestigious clients across various sectors, delivering exceptional event management services tailored to each organization's unique needs.</p>
+        <div class="clientele-list">
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-running category-icon"></i><h4 class="category-title mb-0">Sports Events</h4></div><p class="category-description mt-2">League championships & tournaments</p></div>
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-university category-icon"></i><h4 class="category-title mb-0">Banks and Financial Institutions</h4></div></div>
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-globe-americas category-icon"></i><h4 class="category-title mb-0">Multinational Companies</h4></div></div>
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-landmark category-icon"></i><h4 class="category-title mb-0">Government Organizations & NGOs</h4></div></div>
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-graduation-cap category-icon"></i><h4 class="category-title mb-0">Educational Institutions</h4></div></div>
+          <div class="clientele-category"><div class="category-header"><i class="fas fa-building category-icon"></i><h4 class="category-title mb-0">Private & Public Sector Businesses</h4></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-  <!-- Chatbot Widget -->
+<!-- Customer Feedback Section -->
+<section class="feedback-section">
+  <div class="container">
+    <h4 class="partners-title text-white mt-0">Customer's Feedback</h4>
+    <div class="row">
+      <div class="col-lg-6">
+        <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="2"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="feedback-card"><img src="{% static 'images/customer_2.jpg' %}" alt="Customer" class="customer-img"><p class="feedback-text">The Royal Hosts exceeded all our expectations for our corporate event. Their attention to detail and professional service made our conference a tremendous success.</p><h4 class="customer-name">Sarah Johnson</h4><p class="customer-position">Marketing Director, NBC Tanzania</p></div></div>
+            <div class="carousel-item"><div class="feedback-card"><img src="{% static 'images/customer_1.jpg' %}" alt="Customer" class="customer-img"><p class="feedback-text">The team at The Royal Hosts transformed our vision into reality for our product launch. Their creativity and execution were flawless.</p><h4 class="customer-name">Michael Roberts</h4><p class="customer-position">CEO, Vertex Technologies</p></div></div>
+            <div class="carousel-item"><div class="feedback-card"><img src="{% static 'images/sarah.jpg' %}" alt="Customer" class="customer-img"><p class="feedback-text">We've partnered with The Royal Hosts for three annual conferences now, and they consistently deliver exceptional service.</p><h4 class="customer-name">Amina Said</h4><p class="customer-position">Events Manager, TPSF</p></div></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h6 class="text-center mb-3">Video Testimonials</h6>
+        <div class="video-feedback-container">
+          {% if video_feedbacks %}
+            <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                {% for video in video_feedbacks %}
+                  {% if video.is_active %}
+                  <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="video-feedback-card">
+                      <div class="video-container">
+                        {% if video.video_file %}
+                          <video controls {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
+                            <source src="{{ video.video_file.url }}" type="video/mp4">
+                          </video>
+                        {% endif %}
+                      </div>
+                      <div class="video-details p-3"><h6>{{ video.title }}</h6><p>{{ video.customer_name }}</p></div>
+                    </div>
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <div class="text-center py-5"><i class="fas fa-video fa-3x mb-3"></i><p>No video testimonials available yet.</p></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if request.resolver_match.url_name == 'home' %}
+<!-- Why Choose Section -->
+<section class="why-choose-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h4 class="section-title">WHY WE'RE YOUR BEST CHOICE</h4>
+        <p class="highlight-text">Expert VIP guest management, guided by exceptional etiquette and respect for diverse cultures</p>
+        <div class="features-list">
+          <div class="feature-item"><i class="fas fa-language feature-icon"></i><div class="feature-content"><h4>Multilingual Team</h4><p>Our officers speak Arabic, English, French, Swahili, & Spanish, ensuring smooth communication with diverse guests</p></div></div>
+          <div class="feature-item"><i class="fas fa-award feature-icon"></i><div class="feature-content"><h4>Proven Track Record</h4><p>Proven track record in managing high-profile events with precision and professionalism</p></div></div>
+          <div class="feature-item"><i class="fas fa-graduation-cap feature-icon"></i><div class="feature-content"><h4>Expert Training</h4><p>Our ushers and protocol officers are trained by experts from the UN Headquarters</p></div></div>
+          <div class="feature-item"><i class="fas fa-users feature-icon"></i><div class="feature-content"><h4>Dedicated Team</h4><p>We operate with a well-structured team of 100 trained officers and 40 dedicated volunteers</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="image-stack">
+          <img src="{% static 'images/our_clientele.jpg' %}" alt="VIP Event Management" class="img-stack-main rounded shadow">
+          <img src="{% static 'images/services.jpg' %}" alt="Team Training" class="img-stack-secondary rounded shadow">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="text-center mb-4"><h4 class="partners-title">Our Gallery</h4><p>Explore moments from our recent events and activities</p></div>
+    <div class="row g-4">
+      {% for image in gallery_images|slice:":6" %}
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <div class="gallery-img-container">
+            {% if image.image and image.image.url %}
+              <img src="{{ image.image.url }}" class="gallery-img" alt="{{ image.title }}">
+            {% endif %}
+            <div class="gallery-overlay">
+              <div class="gallery-info"><h5>{{ image.title }}</h5><a href="{{ image.image.url }}" class="btn btn-light btn-sm" data-lightbox="gallery">View</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center"><p>Gallery images will appear here.</p></div>
+      {% endfor %}
+    </div>
+    <div class="text-end mt-4"><a href="{% url 'gallery' %}" class="btn read-all-news"><i class="fas fa-images me-2"></i>View Full Gallery</a></div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Partners Section with Carousel (Right to Left, 4 per slide) -->
+<section class="partners-section">
+  <div class="container">
+    <h4 class="partners-title">Our Trusted Clients</h4>
+    <div class="partner-carousel-container">
+      <button class="carousel-nav-btn btn-prev" id="partnerPrevBtn"><i class="fas fa-chevron-left"></i></button>
+      <div class="partner-track" id="partnerTrack"></div>
+      <button class="carousel-nav-btn btn-next" id="partnerNextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="carousel-dots" id="partnerDots"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3">
+        <h5 class="footer-title"><i class="fas fa-crown me-2"></i>The Royal Hosts</h5>
+        <p>Crafting excellence — Inspiring prestige in every event we manage.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/+255693310234" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="{% url 'home' %}"><i class="fas fa-home me-2"></i>Home</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell me-2"></i>Services</a></li>
+          <li><a href="{% url 'about' %}"><i class="fas fa-info-circle me-2"></i>About Us</a></li>
+          <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt me-2"></i>Events</a></li>
+          <li><a href="{% url 'contact' %}"><i class="fas fa-phone me-2"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="{% url 'services' %}"><i class="fas fa-briefcase me-2"></i>Corporate Events</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers me-2"></i>Private Parties</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-music me-2"></i>Concerts & Shows</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-trophy me-2"></i>Sports Events</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-ring me-2"></i>Weddings</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Contact Info</h5>
+        <div class="contact-info mb-2"><i class="fas fa-map-marker-alt me-2"></i>Mdafiri St, Sinza-Dar es Salaam</div>
+        <div class="contact-info mb-2"><i class="fas fa-phone me-2"></i>+255 693 310 234</div>
+        <div class="contact-info mb-2"><i class="fas fa-envelope me-2"></i>info@theroyalhosts.co.tz</div>
+        <div class="contact-info"><i class="fas fa-clock me-2"></i>Mon - Fri: 8:00 AM - 6:00 PM</div>
+      </div>
+    </div>
+    <div class="copyrights mt-4 pt-3 border-top border-secondary">
+      <div class="row">
+        <div class="col-md-6">© {% now "Y" %} The Royal Hosts - All rights reserved.</div>
+        <div class="col-md-6 text-md-end"><a href="#" class="text-decoration-none text-gold">Developed with </a> <a href="#" class="text-decoration-none text-gold">❤️ by Samson</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Chat Button -->
+<div class="whatsapp-chat-container"><button class="whatsapp-chat-button" id="whatsappChatButton"><i class="fab fa-whatsapp fa-2x"></i></button></div>
+
+<!-- Back to Top Button -->
+<button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Chatbot Widget -->
   <div class="chatbot-container">
     <div class="chatbot-button" id="chatbotButton">
       <i class="fas fa-comments"></i>
@@ -1015,34 +618,141 @@
       </div>
     </div>
   </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/scripts.js' %}"></script>
+<script>
+// Partner Carousel Data
+const partnersData = [
+  { name: "Government of Tanzania", img: "{% static 'images/government.png' %}" },
+  { name: "CAF", img: "{% static 'images/caf.png' %}" },
+  { name: "CRDB Bank", img: "{% static 'images/crdb.jpg' %}" },
+  { name: "Parliament of Tanzania", img: "{% static 'images/parliament.jpg' %}" },
+  { name: "TPSF", img: "{% static 'images/tpsf.jpg' %}" },
+  { name: "NBC Bank", img: "{% static 'images/nbc.jpg' %}" },
+  { name: "Maji", img: "{% static 'images/water.jpg' %}" },
+  { name: "EACARGO", img: "{% static 'images/eacargo.png' %}" },
+  { name: "Bongo Star Search", img: "{% static 'images/bongo.jpg' %}" },
+  { name: "Mwananchi", img: "{% static 'images/mwananchi.png' %}" },
+  { name: "Niffer Brand", img: "{% static 'images/niffer.png' %}" },
+  { name: "Clouds Media", img: "{% static 'images/clouds.png' %}" },
+  { name: "Manara TV", img: "{% static 'images/manara.jpg' %}" },
+  { name: "Chartered", img: "{% static 'images/chartered.jpg' %}" },
+  { name: "TIC", img: "{% static 'images/tic.png' %}" },
+  { name: "Vertex", img: "{% static 'images/vertex.png' %}" },
+  { name: "Young Africans", img: "{% static 'images/young.jpg' %}" },
+  { name: "Mufti Group", img: "{% static 'images/mufti.jpg' %}" },
+  { name: "TIRA", img: "{% static 'images/tira.jpg' %}" }
+];
 
-  <script>
-    // Auto-dismiss messages after 5 seconds
-    document.addEventListener('DOMContentLoaded', function() {
-        const alerts = document.querySelectorAll('.alert-auto-dismiss');
-        alerts.forEach(alert => {
-            setTimeout(() => {
-                if (alert.parentElement) {
-                    alert.style.animation = 'slideOutLeft 0.3s ease forwards';
-                    setTimeout(() => {
-                        if (alert.parentElement) {
-                            alert.parentElement.removeChild(alert);
-                        }
-                    }, 300);
-                }
-            }, 5000);
-        });
+function getItemsPerSlide() {
+  if (window.innerWidth < 640) return 2;
+  if (window.innerWidth < 992) return 3;
+  return 4;
+}
+
+function buildSlides(partners, itemsPerSlide) {
+  const slides = [];
+  for (let i = 0; i < partners.length; i += itemsPerSlide) {
+    slides.push(partners.slice(i, i + itemsPerSlide));
+  }
+  return slides;
+}
+
+let track = document.getElementById('partnerTrack');
+let dotsContainer = document.getElementById('partnerDots');
+let prevBtn = document.getElementById('partnerPrevBtn');
+let nextBtn = document.getElementById('partnerNextBtn');
+let slidesData = [];
+let currentIndex = 0;
+let autoInterval = null;
+
+function renderCarousel() {
+  if (!track) return;
+  track.innerHTML = '';
+  slidesData.forEach(slideGroup => {
+    const slideDiv = document.createElement('div');
+    slideDiv.className = 'partner-slide';
+    slideGroup.forEach(partner => {
+      const card = document.createElement('div');
+      card.className = 'partner-item-card';
+      card.innerHTML = `<div class="partner-logo-wrapper"><img src="${partner.img}" alt="${partner.name}" class="partner-logo-img" onerror="this.src='https://placehold.co/200x100/13274F/white?text=${encodeURIComponent(partner.name)}'"></div><div class="partner-name">${partner.name}</div>`;
+      slideDiv.appendChild(card);
     });
+    track.appendChild(slideDiv);
+  });
+  updateTrackPosition();
+  updateDots();
+}
 
-    // Run these functions when page loads
-    window.onload = function() {
-        hideGoogleTranslateBanner();
-        setInterval(hideGoogleTranslateBanner, 100);
-        setInterval(checkTranslation, 500);
-    };
+function updateTrackPosition() {
+  if (track) track.style.transform = `translateX(-${currentIndex * 100}%)`;
+}
 
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{% static 'js/scripts.js'%}"></script>
+function updateDots() {
+  if (!dotsContainer) return;
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < slidesData.length; i++) {
+    const dot = document.createElement('span');
+    dot.classList.add('dot');
+    if (i === currentIndex) dot.classList.add('active');
+    dot.addEventListener('click', () => { currentIndex = i; updateTrackPosition(); updateDots(); restartAutoSlide(); });
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function nextSlide() { if (slidesData.length) { currentIndex = (currentIndex + 1) % slidesData.length; updateTrackPosition(); updateDots(); } }
+function prevSlide() { if (slidesData.length) { currentIndex = (currentIndex - 1 + slidesData.length) % slidesData.length; updateTrackPosition(); updateDots(); } }
+function startAutoSlide() { if (autoInterval) clearInterval(autoInterval); if (slidesData.length > 1) autoInterval = setInterval(nextSlide, 5000); }
+function stopAutoSlide() { if (autoInterval) { clearInterval(autoInterval); autoInterval = null; } }
+function restartAutoSlide() { stopAutoSlide(); startAutoSlide(); }
+
+if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); restartAutoSlide(); });
+if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); restartAutoSlide(); });
+
+const container = document.querySelector('.partner-carousel-container');
+if (container) { container.addEventListener('mouseenter', stopAutoSlide); container.addEventListener('mouseleave', startAutoSlide); }
+
+slidesData = buildSlides(partnersData, getItemsPerSlide());
+renderCarousel();
+startAutoSlide();
+
+window.addEventListener('resize', () => {
+  setTimeout(() => {
+    slidesData = buildSlides(partnersData, getItemsPerSlide());
+    currentIndex = 0;
+    renderCarousel();
+    restartAutoSlide();
+  }, 200);
+});
+
+// Loading spinner
+window.addEventListener('load', function() {
+  const spinner = document.getElementById('loading-spinner');
+  if (spinner) { setTimeout(() => { spinner.style.opacity = '0'; setTimeout(() => { spinner.style.display = 'none'; }, 500); }, 500); }
+});
+
+// Back to top
+const backBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => { if (window.pageYOffset > 300) backBtn.classList.add('show'); else backBtn.classList.remove('show'); });
+backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Auto-dismiss messages
+document.querySelectorAll('.alert-auto-dismiss').forEach(alert => { setTimeout(() => { if (alert.parentElement) alert.remove(); }, 5000); });
+
+// Top navbar hide on scroll
+let lastScroll = 0;
+const topNav = document.getElementById('topNavbar');
+const mainNav = document.getElementById('main-navbar');
+window.addEventListener('scroll', () => {
+  let st = window.pageYOffset;
+  if (st > lastScroll && st > 100) { if (topNav) topNav.classList.add('hide'); if (mainNav) mainNav.classList.add('top-navbar-hidden'); }
+  else { if (topNav) topNav.classList.remove('hide'); if (mainNav) mainNav.classList.remove('top-navbar-hidden'); }
+  lastScroll = st;
+});
+
+// WhatsApp button
+document.getElementById('whatsappChatButton')?.addEventListener('click', () => window.open('https://wa.me/255693310234?text=Hello%20The%20Royal%20Hosts', '_blank'));
+
+</script>
 </body>
 </html>

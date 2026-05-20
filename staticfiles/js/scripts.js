@@ -211,7 +211,7 @@
       
       // Contact
       if (lowerMessage.includes('contact') || lowerMessage.includes('phone') || lowerMessage.includes('email') || lowerMessage.includes('how can i reach you?')) {
-        return "You can reach us at +255 693 310 234 or email theroyalhosts@gmail.com.<br> Our office is located at Mdafiri St, Sinza-Dar es Salaam, Tanzania.";
+        return "You can reach us at +255 693 310 234 or email info@theroyalhosts.co.tz. Our office is located at Mdafiri St, Sinza-Dar es Salaam, Tanzania.";
       }
       
       // Pricing
@@ -225,7 +225,7 @@
       }
       
       // Default response
-      return "Thank you for your message. For more specific information, please contact our team directly at +255 693 310 234 or email theroyalhosts@gmail.com. We're here to help make your event exceptional!";
+      return "Thank you for your message. For more specific information, please contact our team directly at +255 693 310 234 or email info@theroyalhosts.co.tz. We're here to help make your event exceptional!";
     }
     
     // Auto-open chat after 60 seconds if not interacted with
@@ -711,4 +711,153 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     let toggleInterval = setInterval(toggleWhatsAppButton, 5000);
+});
+
+
+
+// ROYAL SHEILD SCRIPTS
+
+// Show security modal on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    const modal = new bootstrap.Modal(document.getElementById('securityAlertModal'));
+    setTimeout(() => modal.show(), 2000);
+  });
+
+  // Emergency button animation
+  const emergencyBtn = document.querySelector('.emergency-alert .btn-security');
+  if (emergencyBtn) {
+    setInterval(() => {
+      emergencyBtn.classList.toggle('btn-security');
+      emergencyBtn.classList.toggle('btn-outline-security');
+    }, 1000);
+  }
+
+  // Video Section Functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const backgroundVideo = document.querySelector('.background-video');
+  const featureVideo = document.getElementById('featureVideo');
+  const opacityControl = document.getElementById('videoOpacity');
+  const playbackControl = document.getElementById('playbackSpeed');
+  const playPauseBtn = document.querySelector('.play-pause');
+  const progressBar = document.querySelector('.progress-bar');
+  const videoProgress = document.querySelector('.video-progress');
+  const volumeBtn = document.querySelector('.volume');
+  const fullscreenBtn = document.querySelector('.fullscreen');
+  
+  // Animated counters
+  const clientsCount = document.getElementById('clientsCount');
+  const eventsSecured = document.getElementById('eventsSecured');
+  const responseTime = document.getElementById('responseTime');
+  
+  // Video opacity control
+  if (opacityControl && backgroundVideo) {
+    opacityControl.addEventListener('input', function() {
+      backgroundVideo.style.opacity = this.value;
+    });
+  }
+  
+  // Playback speed control
+  if (playbackControl && featureVideo) {
+    playbackControl.addEventListener('change', function() {
+      featureVideo.playbackRate = parseFloat(this.value);
+    });
+  }
+  
+  // Custom video controls
+  if (featureVideo && playPauseBtn) {
+    // Play/Pause
+    playPauseBtn.addEventListener('click', function() {
+      if (featureVideo.paused) {
+        featureVideo.play();
+        this.innerHTML = '<i class="fas fa-pause"></i>';
+      } else {
+        featureVideo.pause();
+        this.innerHTML = '<i class="fas fa-play"></i>';
+      }
+    });
+    
+    // Update play/pause button based on video state
+    featureVideo.addEventListener('play', function() {
+      playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    });
+    
+    featureVideo.addEventListener('pause', function() {
+      playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+    });
+    
+    // Update progress bar
+    featureVideo.addEventListener('timeupdate', function() {
+      const progress = (featureVideo.currentTime / featureVideo.duration) * 100;
+      progressBar.style.width = `${progress}%`;
+    });
+    
+    // Click on progress bar to seek
+    videoProgress.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      featureVideo.currentTime = pos * featureVideo.duration;
+    });
+    
+    // Volume control
+    volumeBtn.addEventListener('click', function() {
+      if (featureVideo.volume > 0) {
+        featureVideo.volume = 0;
+        this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      } else {
+        featureVideo.volume = 1;
+        this.innerHTML = '<i class="fas fa-volume-up"></i>';
+      }
+    });
+    
+    // Fullscreen
+    fullscreenBtn.addEventListener('click', function() {
+      if (!document.fullscreenElement) {
+        featureVideo.requestFullscreen().catch(err => {
+          console.log(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+        this.innerHTML = '<i class="fas fa-compress"></i>';
+      } else {
+        document.exitFullscreen();
+        this.innerHTML = '<i class="fas fa-expand"></i>';
+      }
+    });
+  }
+  
+  // Animated counter for stats
+  function animateCounter(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      element.innerHTML = Math.floor(progress * (end - start) + start);
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+  
+  // Trigger counters when section is in view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(clientsCount, 0, 150, 2000);
+        animateCounter(eventsSecured, 0, 500, 2000);
+        animateCounter(responseTime, 0, 8, 1500);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  observer.observe(document.querySelector('.video-stats-card'));
+  
+  // Button actions
+  document.getElementById('watchDemo')?.addEventListener('click', function() {
+    featureVideo.play();
+    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+  });
+  
+  document.getElementById('scheduleDemo')?.addEventListener('click', function() {
+    window.location.href = '{% url "contact" %}';
+  });
 });
