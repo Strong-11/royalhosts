@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.http import Http404
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth import login
 from django.contrib import messages
@@ -67,7 +68,9 @@ def career_home(request):
     return render(request, 'career/career_home.html', context)
 
 def job_detail(request, job_id):
-    job = get_object_or_404(Job, id=job_id, is_active=True)
+    job = get_object_or_404(Job, id=job_id)
+    if not job.should_display():
+        raise Http404
     has_applied = False
     
     if request.user.is_authenticated:
@@ -183,6 +186,8 @@ def manage_applications(request):
         'accepted_count': accepted_count,
         'rejected_count': rejected_count,
         'interview_count': interview_count,
+        'status_choices': JobApplication.APPLICATION_STATUS,
+        'status_filter': status_filter,
     }
     return render(request, 'career/manage_applications.html', context)
 

@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Optional: Staggered animation for cards within sections
     const animateCards = () => {
-        const cards = document.querySelectorAll('.card, .clientele-category, .feature-item');
+        const cards = document.querySelectorAll('.clientele-category, .feature-item');
         
         const cardObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
@@ -378,7 +378,8 @@ window.onload = function() {
     const eventCard = button.closest('.event-card');
     const eventImage = eventCard.querySelector('.card-img-top');
     const eventTitle = eventCard.querySelector('.card-title').textContent;
-    const eventDescription = eventCard.querySelector('.card-text').textContent;
+    const eventDescriptionEl = eventCard.querySelector('.event-description-content');
+    const eventDescription = eventDescriptionEl ? eventDescriptionEl.innerHTML : '';
     const eventDate = eventCard.querySelector('.event-date').textContent;
     
     // Clear and recreate the image container
@@ -401,7 +402,7 @@ window.onload = function() {
     }
     
     detailEventTitle.textContent = eventTitle;
-    detailEventDescription.textContent = eventDescription;
+    detailEventDescription.innerHTML = eventDescription;
     detailEventDate.textContent = eventDate;
     
     // Show detail view and refresh button
@@ -831,5 +832,95 @@ document.addEventListener('DOMContentLoaded', function() {
   
   document.getElementById('scheduleDemo')?.addEventListener('click', function() {
     window.location.href = '{% url "contact" %}';
+  });
+});
+
+// Global prestige scroll reveals — all sections, all pages
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const skipWithin = new Set();
+  document.querySelectorAll(
+    'nav, .chatbot-container, .whatsapp-chat-container, #loading-spinner, .mobile-menu-overlay, .job-notification-simple'
+  ).forEach(function (el) {
+    skipWithin.add(el);
+  });
+
+  function shouldSkip(el) {
+    for (const parent of skipWithin) {
+      if (parent.contains(el)) return true;
+    }
+    return el.classList.contains('no-prestige-reveal');
+  }
+
+  const revealSelectors = [
+    'section',
+    '.page-hero',
+    'footer',
+    '.page-hero + .container',
+    'body > .container.mt-4',
+  ];
+
+  const seen = new Set();
+  const targets = [];
+
+  revealSelectors.forEach(function (selector) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      if (shouldSkip(el) || seen.has(el)) return;
+      seen.add(el);
+      targets.push(el);
+    });
+  });
+
+  targets.sort(function (a, b) {
+    return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+  });
+
+  targets.forEach(function (el) {
+    el.classList.add('prestige-reveal');
+
+    var childSelectors = [
+      '.service-card',
+      '.event-portfolio-card',
+      '.gallery-page-card',
+      '.news-card-prestige',
+      '.event-card',
+      '.partner-item-card',
+      '.stat-item',
+      '.testimonial-card-prestige',
+      '.about-card',
+      '.contact-form-container',
+    ].join(',');
+
+    el.querySelectorAll(childSelectors).forEach(function (child, childIndex) {
+      if (child.closest('nav')) return;
+      child.classList.add('prestige-reveal-child');
+      child.style.setProperty('--prestige-child-delay', (0.06 + childIndex * 0.08) + 's');
+    });
+  });
+
+  var revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  targets.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+
+  // Hero / first block visible on load
+  requestAnimationFrame(function () {
+    targets.slice(0, 2).forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('is-visible');
+      }
+    });
   });
 });

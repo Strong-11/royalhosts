@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('', views.events_list, name='events'),
+    path('detail/<int:event_id>/', views.event_detail, name='event_detail'),
     path('upload/', views.upload_event, name='upload_event'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('edit/<int:event_id>/', views.edit_event, name='edit_event'),

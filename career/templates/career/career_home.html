@@ -1,773 +1,169 @@
+{% extends "base.html" %}
 {% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/career.css' %}">
+{% endblock %}
+
+{% block content_wrapper_class %}{% endblock %}
+
 {% block content %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>The Royal Hosts - Careers</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/style.css'%}">
-  <style>
-    :root {
-      --primary-color: #1a56db;
-      --primary-light: #3f83f8;
-      --primary-dark: #1e429f;
-      --secondary-color: #f3f4f6;
-      --accent-color: #f59e0b;
-      --text-dark: #1f2937;
-      --text-light: #6b7280;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      --border-radius: 12px;
-    }
-    
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      color: var(--text-dark);
-      line-height: 1.6;
-      background-color: #f9fafb;
-    }
-    
-    /* Hero Section */
-    .hero-section {
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 4rem 0;
-      border-radius: 0 0 var(--border-radius) var(--border-radius);
-      margin-bottom: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .hero-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-    
-    .hero-title {
-      font-weight: 800;
-      margin-bottom: 1rem;
-      font-size: 2.5rem;
-    }
-    
-    .hero-subtitle {
-      font-size: 1.25rem;
-      margin-bottom: 2rem;
-      opacity: 0.9;
-    }
-    
-    .hero-image {
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.3s ease;
-    }
-    
-    .hero-image:hover {
-      transform: translateY(-5px);
-    }
-    
-    /* Buttons */
-    .btn-primary {
-      background-color: var(--primary-color);
-      border-color: var(--primary-color);
-      font-weight: 600;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-primary:hover {
-      background-color: var(--primary-dark);
-      border-color: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-    
-    .btn-outline-primary {
-      color: var(--primary-color);
-      border-color: var(--primary-color);
-      font-weight: 600;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-outline-primary:hover {
-      background-color: var(--primary-color);
-      border-color: var(--primary-color);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-    
-    /* Search and Filters */
-    .search-card {
-      background: white;
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow);
-      border: none;
-      margin-bottom: 2rem;
-      overflow: hidden;
-    }
-    
-    .search-card .card-body {
-      padding: 1.5rem;
-    }
-    
-    .form-control, .form-select {
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      border: 1px solid #e5e7eb;
-      transition: all 0.3s ease;
-    }
-    
-    .form-control:focus, .form-select:focus {
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-    }
-    
-    /* Job Listings */
-    .job-card {
-      border: none;
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow);
-      transition: all 0.3s ease;
-      margin-bottom: 1.5rem;
-      overflow: hidden;
-    }
-    
-    .job-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-    }
-    
-    .job-card .card-body {
-      padding: 1.5rem;
-    }
-    
-    .job-title {
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 0.5rem;
-      font-size: 1.25rem;
-    }
-    
-    .job-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    
-    .job-title a:hover {
-      color: var(--primary-color);
-    }
-    
-    .job-meta {
-      margin-bottom: 1rem;
-    }
-    
-    .badge {
-      font-weight: 500;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    
-    .badge.bg-secondary {
-      background-color: var(--primary-color) !important;
-    }
-    
-    .badge.bg-light {
-      background-color: #f3f4f6 !important;
-      color: var(--text-dark) !important;
-    }
-    
-    .job-description {
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-    }
-    
-    /* Pagination */
-    .pagination {
-      margin-top: 2rem;
-    }
-    
-    .page-link {
-      border: none;
-      color: var(--text-dark);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      margin: 0 0.25rem;
-      transition: all 0.2s ease;
-    }
-    
-    .page-link:hover {
-      background-color: var(--secondary-color);
-      color: var(--primary-color);
-    }
-    
-    .page-item.active .page-link {
-      background-color: var(--primary-color);
-      border-color: var(--primary-color);
-    }
-    
-    /* Empty State */
-    .empty-state {
-      padding: 3rem 1rem;
-      text-align: center;
-    }
-    
-    .empty-state i {
-      color: #d1d5db;
-      margin-bottom: 1.5rem;
-    }
-    
-    /* Responsive Adjustments */
-    @media (max-width: 768px) {
-      .hero-section {
-        padding: 2.5rem 0;
-        text-align: center;
-      }
-      
-      .hero-title {
-        font-size: 2rem;
-      }
-      
-      .hero-buttons {
-        justify-content: center;
-      }
-      
-      .job-card .text-end {
-        text-align: left !important;
-        margin-top: 1rem;
-      }
-      
-      .job-card .text-end .btn {
-        display: block;
-        width: 100%;
-        margin-bottom: 0.5rem;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .hero-title {
-        font-size: 1.75rem;
-      }
-      
-      .search-card .card-body {
-        padding: 1rem;
-      }
-      
-      .job-card .card-body {
-        padding: 1rem;
-      }
-    }
-/* Button Styles for Career Page */
-.btn-sm {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    border-radius: 8px;
-    min-width: 120px;
-    text-align: center;
-}
-
-.job-card .text-end .btn {
-    min-width: 120px;
-    margin-bottom: 0.5rem;
-    display: inline-block;
-}
-
-.btn-primary.btn-sm,
-.btn-outline-primary.btn-sm {
-    min-width: 120px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-@media (max-width: 768px) {
-    .job-card .text-end .btn {
-        display: block;
-        width: 100%;
-        min-width: auto;
-        margin-bottom: 0.5rem;
-    }
-}
-</style>
-</head>
-<body>
-<!-- Top Navbar -->
-<div class="top-navbar" id="topNavbar">
+<section class="page-hero career-hero">
   <div class="container">
-    <div class="row align-items-center">
-      <!-- Social Media Links (Left) -->
-      <div class="col-md-3">
-        <div class="social-icons">
-          <a href=""><i class="fab fa-facebook-f"></i></a>
-          <a href="https://wa.me/+255693310234?" target="_blank"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag=="  target="_blank" ><i class="fab fa-instagram"></i></a>
-          <a href=""><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
-      
-      <!-- Marquee Text (Center) -->
-      <div class="col-md-3">
-        <div class="marquee-container">
-          <marquee behavior="scroll" direction="left" scrollamount="2" class="marquee-text">
-            🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉
-          </marquee>
-        </div>
-      </div>
-      
-      <!-- Contact Info & Search (Right) -->
-      <div class="col-md-6 text-end">
-        <div class="contact-info d-inline-block me-3">
-          <a href="{% url 'contact' %}">
-            <i class="fas fa-envelope"></i> info@theroyalhosts.co.tz
-          </a>
-        </div>
-        <div class="contact-info d-inline-block me-3">
-          <a href="tel:+255693310234">
-            <i class="fas fa-phone"></i> +255 693 310 234
-          </a>
-        </div>
-        <div class="search-form d-inline-block mt-2">
-          <form class="d-flex">
-            <input class="form-control form-control-sm" type="search" placeholder="Search..." aria-label="Search">
-            <button class="btn" type="submit">
-              <i class="fas fa-search"></i>
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-  <!-- Loading Spinner -->
-  <div id="loading-spinner">
-    <div class="spinner-border" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
-  </div>
-  
-  <!-- Main Navbar -->
-  <nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'home' %}">
-            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts " class="navbar-logo">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}"> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}"> Services</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'royal_shield' %}">Royal Shield Security</a></li>
-                
-                <!-- Staff Management Dropdowns -->
-                {% if user.is_staff %}
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="mediaDropdown" role="button" data-bs-toggle="dropdown">
-                         Events Management
-                    </a>
-                    <ul class="dropdown-menu">
-
-                        <li><h6 class="dropdown-header">Video Feedback</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}">Upload Video</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}">Manage Videos</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Gallery</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}">Upload Image</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}">Manage Gallery</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Events</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                        <li><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        
-                    </li>
-                    </ul>
-                </li>
-
-                <!-- Career Management Dropdown -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown">
-                         Career Management
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><h6 class="dropdown-header">Job Applications</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_applications' %}">
-                            <i class="fas fa-tasks me-2"></i>Manage Applications
-                        </a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Admin</h6></li>
-                        {% if user.is_superuser %}
-                        <li><a class="dropdown-item" href="/admin/career/job/" target="_blank">
-                            <i class="fas fa-briefcase me-2"></i>Manage Jobs
-                        </a></li>
-                        <li><a class="dropdown-item" href="/admin/career/jobapplication/" target="_blank">
-                            <i class="fas fa-file-alt me-2"></i>All Applications
-                        </a></li>
-                        <li><a class="dropdown-item" href="/admin/" target="_blank">
-                            <i class="fas fa-cog me-2"></i>Admin Panel
-                        </a></li>
-                        {% endif %}
-                    </ul>
-                </li>
-                {% endif %}
-                
-                {% if user.is_authenticated %}
-                    {% if user.is_staff %}
-                    <!-- <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="" id="videoDropdown" role="button" data-bs-toggle="dropdown">
-                             Manage Event
-                        </a>
-                        <ul class="dropdown-menu">
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        </ul>
-                    </li> -->
-                    {% endif %}
-                    
-                    <!-- User Profile Dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user me-2"></i>
-                            {{ user.username }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                            <li>
-                                <div class="dropdown-header">
-                                    <strong>{{ user.get_full_name|default:user.username }}</strong>
-                                    <div class="text-muted small">{{ user.email }}</div>
-                                </div>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{% url 'profile' %}">
-                                <i class="fas fa-user me-2"></i>My Profile
-                            </a></li>
-                            <li><a class="dropdown-item" href="{% url 'password_change' %}">
-                                <i class="fas fa-key me-2"></i>Change Password
-                            </a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="post" action="{% url 'logout' %}" class="d-inline">
-                                    {% csrf_token %}
-                                    <button type="submit" class="dropdown-item text-danger" style="border: none; background: none; width: 100%; text-align: left;">
-                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                {% else %}
-                    <!-- <li class="nav-item"><a class="nav-link" href="{% url 'auth' %}"> Blog</a></li> -->
-                {% endif %}
-            </ul>
-        </div>
-    </div>
-</nav>
-  
-<div class="container-fluid px-0">
-  <!-- Hero Section -->
-  <div class="hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 hero-content">
-          <h2 class="hero-title">Join Our Team</h2>
-          <p class="hero-subtitle">Build your career with The Royal Hosts - where excellence meets opportunity.</p>
-          <div class="d-flex gap-2 flex-wrap hero-buttons">
-            <!-- <a href="#job-listings" class="btn btn-light btn-lg">View Open Positions</a> -->
-            {% if not user.is_authenticated %}
-            <a href="{% url 'job_seeker_register' %}" class="btn btn-light btn-lg">Create Account</a>
-            {% endif %}
-          </div>
-        </div>
-        <div class="col-lg-6 mt-4 mt-lg-0">
-          <img src="{% static 'images/logo.png' %}" alt="Career at The Royal Hosts" class="img-fluid rounded hero-image">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container mt-4">
-    <!-- Search and Filters -->
-    <div class="card search-card">
-      <div class="card-body">
-        <h5 class="card-title mb-3">Find Your Perfect Role</h5>
-        <form method="get" class="row g-3">
-          <div class="col-md-3">
-            <label class="form-label small text-muted">Job Title or Keywords</label>
-            {{ form.query }}
-          </div>
-          <div class="col-md-2">
-            <label class="form-label small text-muted">Category</label>
-            {{ form.category }}
-          </div>
-          <div class="col-md-2">
-            <label class="form-label small text-muted">Job Type</label>
-            {{ form.job_type }}
-          </div>
-          <div class="col-md-2">
-            <label class="form-label small text-muted">Location</label>
-            {{ form.location }}
-          </div>
-          <div class="col-md-3 d-flex flex-column">
-            <button type="submit" class="btn btn-primary btn-sm mb-2">Search Jobs</button>
-            <a href="{% url 'career_home' %}" class="btn btn-outline-secondary btn-sm">Reset Filters</a>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Job Listings -->
-        <!-- Job Listings -->
-    <div id="job-listings">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold">Open Positions <span class="badge bg-primary rounded-pill">{{ total_jobs }}</span></h4>
-        {% if user.is_authenticated %}
-        <a href="{% url 'application_dashboard' %}" class="btn btn-outline-primary">
-          <i class="fas fa-tachometer-alt me-1"></i>My Applications
-        </a>
-        {% endif %}
-      </div>
-
-      {% if jobs %}
-        {% for job in jobs %}
-        <div class="card job-card {% if not job.is_active %}border-warning{% endif %}">
-          <div class="card-body">
-            <div class="row align-items-center">
-              <div class="col-md-8">
-                <h5 class="job-title">
-                  <a href="{% url 'job_detail' job.id %}">{{ job.title }}</a>
-                  {% if not job.is_active %}
-                  <span class="badge bg-warning ms-2">Recently Closed</span>
-                  {% endif %}
-                </h5>
-                <div class="job-meta">
-                  <span class="badge bg-secondary">{{ job.get_job_type_display }}</span>
-                  <span class="badge bg-light"><i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}</span>
-                  <span class="badge bg-light"><i class="fas fa-clock me-1"></i>
-                    {% if job.is_active %}
-                      Apply by {{ job.application_deadline }}
-                    {% else %}
-                      Closed {{ job.closed_date|date:"M d, Y" }}
-                    {% endif %}
-                  </span>
-                </div>
-                <p class="job-description">{{ job.description|truncatewords:30 }}</p>
-              </div>
-              <div class="col-md-4 text-end">
-                {% if job.is_active %}
-                  {% if user.is_authenticated %}
-                    <a href="{% url 'apply_job' job.id %}" class="btn btn-primary btn-sm">Apply Now</a>
-                  {% else %}
-                    <a href="{% url 'job_seeker_register' %}" class="btn btn-primary btn-sm">Apply Now</a>
-                  {% endif %}
-                {% else %}
-                  <button class="btn btn-secondary btn-sm" disabled>Position Closed</button>
-                {% endif %}
-                <a href="{% url 'job_detail' job.id %}" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
-
-        <!-- Pagination -->
-        {% if jobs.has_other_pages %}
-        <nav aria-label="Job pagination">
-          <ul class="pagination justify-content-center">
-            {% if jobs.has_previous %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ jobs.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
-                <i class="fas fa-chevron-left me-1"></i> Previous
-              </a>
-            </li>
-            {% endif %}
-            
-            {% for i in jobs.paginator.page_range %}
-            <li class="page-item {% if jobs.number == i %}active{% endif %}">
-              <a class="page-link" href="?page={{ i }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ i }}</a>
-            </li>
-            {% endfor %}
-            
-            {% if jobs.has_next %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ jobs.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
-                Next <i class="fas fa-chevron-right ms-1"></i>
-              </a>
-            </li>
-            {% endif %}
-          </ul>
-        </nav>
-        {% endif %}
-      {% else %}
-        <div class="empty-state">
-          <i class="fas fa-search fa-3x mb-3"></i>
-          <h3>No open positions found</h3>
-          <p class="text-muted">There are currently no open positions. Please check back later for new opportunities.</p>
-        </div>
+    <div class="section-label">Join Our Team</div>
+    <h2 class="section-heading">Build Your Career With Us</h2>
+    <p>Excellence meets opportunity at The Royal Hosts — grow with Tanzania's premier event management company.</p>
+    <div class="career-hero-actions">
+      <a href="#job-listings" class="btn-gold"><i class="fas fa-briefcase me-2"></i>View Open Positions</a>
+      {% if not user.is_authenticated %}
+      <a href="{% url 'job_seeker_register' %}" class="btn-outline-white"><i class="fas fa-user-plus me-2"></i>Create Account</a>
+      {% elif user.is_authenticated %}
+      <a href="{% url 'application_dashboard' %}" class="btn-outline-white"><i class="fas fa-tachometer-alt me-2"></i>My Applications</a>
       {% endif %}
     </div>
   </div>
-</div>
-  <!--Footer-->
-  <footer class="footer">
-      <div class="footer">
-          <div class="clearfix"></div>
-          
-          <div class="secarea">
-              <div class="container">
-                  <div class="row">
-                      <div class="col-md-3 animated eff-fadeInUp delay-100ms">
-                          <h5 class="footer-title"><i class="fas fa-crown me-2"></i> The Royal Hosts</h5>
-                          <p class="mb-3">Crafting excellence — Inspiring prestige in every event we manage. We specialize in creating memorable experiences that exceed expectations.</p>
-                          <div class="social-links">
-                              <a href="" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                              <a href="https://wa.me/+255693310234?" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-                              <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-                              <a href="" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                          </div>
-                      </div>
-          
-                      <div class="col-md-3 animated eff-fadeInUp delay-200ms">
-                          <h5 class="footer-title">Quick Links</h5>
-                          <ul class="footer-links list-unstyled">
-                              <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell"></i> Services</a></li>
-                              <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
-                              <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt"></i> Events</a></li>
-                              <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
-                          </ul>
-                      </div>
-          
-                      <div class="col-md-3 animated eff-fadeInUp delay-300ms">
-                          <h5 class="footer-title">Our Services</h5>
-                          <ul class="footer-links list-unstyled">
-                              <li><a href="{% url 'services' %}"><i class="fas fa-briefcase"></i> Corporate Events</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers"></i> Private Parties</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-music"></i> Concerts & Shows</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-trophy"></i> Sports Events</a></li>
-                              <li><a href="{% url 'services' %}"><i class="fas fa-ring"></i> Weddings</a></li>
-                          </ul>
-                      </div>
-      
-                      <div class="col-md-3 animated eff-fadeInUp delay-400ms">
-                          <h5 class="footer-title">Contact Info</h5>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-map-marker-alt"></i>
-                              <span>Mdafiri St, Sinza-Dar es Salaam, Tanzania</span>
-                          </div>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-phone"></i>
-                              <span>+255 693 310 234</span>
-                          </div>
-                          <div class="contact-info mb-2">
-                              <i class="fas fa-envelope"></i>
-                              <span>info@theroyalhosts.co.tz</span>
-                          </div>
-                          <div class="contact-info">
-                              <i class="fas fa-clock"></i>
-                              <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </div><!--end class secarea-->
-          
-          <div class="clearfix"></div>
-          
-          <div class="copyrights mb-0">
-              <div class="container">
-                  <div class="row">
-                      <div class="col-md-6">
-                          Copyright © {% now "Y" %} <a href="">The Royal Hosts</a> - All rights reserved.
-                      </div>
-                      <div class="col-md-6 text-md-end">
-                          <a href="">
-                              Terms of Service
-                          </a>
-                          |
-                          <a href="">
-                              Privacy Policy
-                          </a>
-                      </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </footer>
+</section>
 
-   <!-- WhatsApp Chat Button -->
-  <div class="whatsapp-chat-container" id="whatsappChatContainer">
-      <button class="whatsapp-chat-button" id="whatsappChatButton">
-          <i class="fab fa-whatsapp"></i>
-          <span class="whatsapp-tooltip">Chat with us on WhatsApp!</span>
-      </button>
-  </div>
-
-  <!-- Back to Top Button -->
-  <button id="back-to-top" title="Back to Top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <!-- Chatbot Widget -->
-  <div class="chatbot-container">
-    <div class="chatbot-button" id="chatbotButton">
-      <i class="fas fa-comments"></i>
-    </div>
-    
-    <div class="chatbot-window" id="chatbotWindow">
-      <div class="chat-header">
-        <h5><i class="fas fa-robot me-2"></i> The Royal Hosts Assistant</h5>
-        <button class="close-chat" id="closeChat">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      
-      <div class="chat-messages" id="chatMessages">
-        <div class="message bot-message">
-          Hello! I'm your The Royal Hosts assistant. How can I help you today?
+<section class="career-perks">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="career-perk">
+          <i class="fas fa-star d-block"></i>
+          <h5>Prestige Brand</h5>
+          <p>Work with a trusted name in corporate events, hospitality, and protocol management.</p>
         </div>
-        <!-- Messages will be added here dynamically -->
       </div>
-      
-      <div class="typing-indicator" id="typingIndicator">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="col-md-4">
+        <div class="career-perk">
+          <i class="fas fa-users d-block"></i>
+          <h5>Growth Culture</h5>
+          <p>Develop your skills alongside experienced professionals in a dynamic environment.</p>
+        </div>
       </div>
-      
-      <div class="chat-input">
-        <input type="text" id="userInput" placeholder="Type your message here...">
-        <button class="send-button" id="sendMessage">
-          <i class="fas fa-paper-plane"></i>
-        </button>
+      <div class="col-md-4">
+        <div class="career-perk">
+          <i class="fas fa-handshake d-block"></i>
+          <h5>Meaningful Impact</h5>
+          <p>Help deliver world-class experiences for clients across Tanzania and beyond.</p>
+        </div>
       </div>
     </div>
   </div>
- <script src="{% static 'js/scripts.js'%}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</section>
+
+<section class="career-section" id="job-listings">
+  <div class="container">
+    <div class="career-search-card">
+      <h5><i class="fas fa-search me-2"></i>Find Your Perfect Role</h5>
+      <form method="get" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Job Title or Keywords</label>
+          {{ form.query }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Category</label>
+          {{ form.category }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Job Type</label>
+          {{ form.job_type }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Location</label>
+          {{ form.location }}
+        </div>
+        <div class="col-md-3 d-flex flex-column justify-content-end gap-2">
+          <button type="submit" class="btn-gold w-100">Search Jobs</button>
+          <a href="{% url 'career_home' %}" class="btn btn-outline-secondary w-100">Reset Filters</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="career-list-header">
+      <h3>Open Positions <span class="career-count-badge">{{ total_jobs }}</span></h3>
+      {% if user.is_authenticated %}
+      <a href="{% url 'application_dashboard' %}" class="btn btn-outline-dark btn-sm">
+        <i class="fas fa-tachometer-alt me-1"></i>My Applications
+      </a>
+      {% endif %}
+    </div>
+
+    {% if jobs %}
+      {% for job in jobs %}
+      <div class="career-job-card {% if not job.is_active %}is-closed{% endif %}">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h4 class="career-job-title">
+              <a href="{% url 'job_detail' job.id %}">{{ job.title }}</a>
+              {% if not job.is_active %}
+              <span class="career-badge career-badge--warning ms-1">Recently Closed</span>
+              {% endif %}
+            </h4>
+            <div class="career-job-meta">
+              <span class="career-badge career-badge--gold">{{ job.get_job_type_display }}</span>
+              <span class="career-badge"><i class="fas fa-map-marker-alt"></i>{{ job.location }}</span>
+              <span class="career-badge">
+                <i class="fas fa-clock"></i>
+                {% if job.is_active %}
+                  Apply by {{ job.application_deadline }}
+                {% else %}
+                  Closed {{ job.closed_date|date:"M d, Y" }}
+                {% endif %}
+              </span>
+            </div>
+            <p class="career-job-desc">{{ job.description|truncatewords:30 }}</p>
+          </div>
+          <div class="col-lg-4">
+            <div class="career-job-actions">
+              {% if job.is_active %}
+                {% if user.is_authenticated %}
+                  <a href="{% url 'apply_job' job.id %}" class="btn-gold">Apply Now</a>
+                {% else %}
+                  <a href="{% url 'job_seeker_register' %}" class="btn-gold">Apply Now</a>
+                {% endif %}
+              {% else %}
+                <button class="btn btn-secondary" disabled>Position Closed</button>
+              {% endif %}
+              <a href="{% url 'job_detail' job.id %}" class="btn btn-outline-dark">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% if jobs.has_other_pages %}
+      <nav aria-label="Job pagination" class="career-pagination">
+        <ul class="pagination justify-content-center">
+          {% if jobs.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ jobs.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+              <i class="fas fa-chevron-left me-1"></i>Previous
+            </a>
+          </li>
+          {% endif %}
+          {% for i in jobs.paginator.page_range %}
+          <li class="page-item {% if jobs.number == i %}active{% endif %}">
+            <a class="page-link" href="?page={{ i }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ i }}</a>
+          </li>
+          {% endfor %}
+          {% if jobs.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ jobs.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+              Next<i class="fas fa-chevron-right ms-1"></i>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    {% else %}
+      <div class="career-empty">
+        <i class="fas fa-search d-block"></i>
+        <h3>No Open Positions Found</h3>
+        <p class="text-muted">There are currently no positions matching your search. Please check back later for new opportunities.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

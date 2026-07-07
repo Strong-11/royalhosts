@@ -29,6 +29,7 @@
                     <th>#</th>
                     <th>Image</th>
                     <th>Title</th>
+                    <th>Location</th>
                     <th>Description</th>
                     <th>Uploaded By</th>
                     <th>Date</th>
@@ -52,7 +53,8 @@
                         {% endif %}
                     </td>
                     <td>{{ event.title }}</td>
-                    <td>{{ event.description|truncatechars:50 }}</td>
+                    <td>{{ event.location|default:"—" }}</td>
+                    <td>{{ event.description|striptags|truncatechars:50 }}</td>
                     <td>{{ event.uploaded_by.username }}</td>
                     <td>{{ event.date|date:"M d, Y H:i" }}</td>
                     <td>
@@ -78,7 +80,7 @@
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="7" class="text-center py-4">
+                    <td colspan="8" class="text-center py-4">
                         <i class="fas fa-calendar-alt fa-2x text-muted mb-2"></i>
                         <p class="text-muted">No events found.</p>
                     </td>

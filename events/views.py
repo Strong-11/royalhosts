@@ -26,6 +26,10 @@ def events_list(request):
     events = paginator.get_page(page_number)
     return render(request, 'events/events.html', {'events': events})
 
+def event_detail(request, event_id):
+    event = get_object_or_404(Event, pk=event_id)
+    return render(request, 'events/event_detail.html', {'event': event})
+
 @login_required
 def upload_event(request):
     if not request.user.is_staff:

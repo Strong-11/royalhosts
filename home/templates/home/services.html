@@ -1,34 +1,18 @@
 {% extends "base.html" %}
+{% block content_wrapper_class %}{% endblock %}
 {% block content %}
 {% load static %}
-<style>
-    #services-header {
-    text-align: center;
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-            url('{% static "images/services.jpg" %}');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    border-radius: 10px;
-    background-attachment: fixed;
-    padding: 75px 0;
-    margin-top: 0px;
-    color: white;
-    opacity: 0;
-    top:0;
-    transform: translateY(30px);
-    animation: fadeInUp 0.8s ease forwards;
-  }
-</style>
 
-<!-- Services Header -->
-<div class="row" id="services-header">
-  <div class="col-12 text-center">
-    <h4 class="section-title text-white">Our Services</h4>
-    <p class="lead text-center">Comprehensive event planning and hosting solutions for corporate and private events</p>
+<!-- Page Hero -->
+<section class="page-hero page-hero--services">
+  <div class="container">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-heading">Our Services</h2>
+    <p>Comprehensive event planning and hosting solutions for corporate and private events</p>
   </div>
-</div>
+</section>
 
+<div class="container pb-5">
   <!-- Event Planning & Coordination -->
   <div class="service-section" data-animate>
     <div class="service-content">
@@ -163,6 +147,8 @@
       </div>
     </div>
   </div>
+
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

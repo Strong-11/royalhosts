@@ -35,11 +35,28 @@
                 Description <span class="text-danger">*</span>
               </label>
               <textarea name="{{ form.description.name }}" 
-                        class="form-control" 
+                        class="form-control rich-text-editor" 
                         id="{{ form.description.id_for_label }}" 
-                        rows="5" 
-                        required>{{ form.description.value|default:'' }}</textarea>
+                        rows="8">{{ form.description.value|default:'' }}</textarea>
+              <div class="form-text">Use the toolbar to format text — bold, colors, lists, alignment, and more.</div>
               {% for error in form.description.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <!-- Location Field -->
+            <div class="mb-3">
+              <label for="{{ form.location.id_for_label }}" class="form-label fw-semibold">
+                Event Location
+              </label>
+              <input type="text"
+                     name="{{ form.location.name }}"
+                     class="form-control"
+                     id="{{ form.location.id_for_label }}"
+                     value="{{ form.location.value|default:'' }}"
+                     placeholder="e.g. Dar es Salaam, Tanzania">
+              <div class="form-text">City, venue, or country where the event took place</div>
+              {% for error in form.location.errors %}
               <div class="invalid-feedback d-block">{{ error }}</div>
               {% endfor %}
             </div>
@@ -240,4 +257,7 @@
     }
   });
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
+<script src="{% static 'js/event-rich-editor.js' %}"></script>
 {% endblock %}

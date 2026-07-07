@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content_wrapper_class %}{% endblock %}
+{% block content %}
+{% load static %}
+
+<section class="event-detail-page">
+  <div class="event-detail-hero">
+    <div class="event-detail-hero-media">
+      {% if event.image and event.image.url %}
+        <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-detail-hero-img">
+      {% else %}
+        <div class="event-detail-hero-placeholder">
+          <i class="fas fa-image fa-4x"></i>
+          <p>No image available</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="event-detail-body">
+      <div class="event-detail-meta">
+        {% if event.location %}
+        <span class="event-detail-location"><i class="fas fa-map-marker-alt"></i> {{ event.location }}</span>
+        {% endif %}
+        <span class="event-detail-date"><i class="far fa-calendar-alt"></i> {{ event.date|date:"F d, Y" }}</span>
+      </div>
+
+      <h1 class="event-detail-title">{{ event.title }}</h1>
+
+      <div class="event-detail-description event-description-content">
+        {{ event.description|safe }}
+      </div>
+
+      <div class="event-detail-actions">
+        <a href="{% url 'events' %}" class="btn-dark-navy">
+          <i class="fas fa-arrow-left me-2"></i>Back to All Events
+        </a>
+      </div>
+  </div>
+</section>
+{% endblock %}

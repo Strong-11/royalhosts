@@ -96,7 +96,14 @@
       
       <div class="form-group">
         <label for="id_description">Description</label>
-        <textarea name="description" class="form-control" id="id_description" required></textarea>
+        <textarea name="description" class="form-control rich-text-editor" id="id_description"></textarea>
+        <small class="text-muted">Use the toolbar to format text — bold, colors, lists, alignment, and more.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="id_location">Event Location</label>
+        <input type="text" name="location" class="form-control" id="id_location" placeholder="e.g. Dar es Salaam, Tanzania">
+        <small class="text-muted">City, venue, or country where the event took place</small>
       </div>
       
       <div class="form-group">
@@ -194,5 +201,8 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
+<script src="{% static 'js/event-rich-editor.js' %}"></script>
 
 {% endblock %}

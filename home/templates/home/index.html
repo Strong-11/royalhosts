@@ -1,41 +1,45 @@
 {% extends "base.html" %}
-{% block content %}
-{% load static %} 
-<!-- Carousel Section -->
-{% if events %}
-<div class="carousel-section">
-  <div class="row g-0">
-    <div class="col-lg-8">
-      <div id="royalCarousel" class="carousel slide" data-bs-ride="carousel">
+{% load static %}
+
+{% block content_wrapper_class %}{% endblock %}
+
+{% block hero %}
+<!-- Hero: Events carousel + Featured promotions -->
+<section class="carousel-section hero-section--home">
+  {% if events %}
+  <div class="container-fluid carousel-section__inner">
+    <div class="row g-0 carousel-section__row">
+      <div class="col-lg-8 carousel-section__events">
+        <div id="royalCarousel" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators">
           {% for event in events %}
-          <button type="button" data-bs-target="#royalCarousel" data-bs-slide-to="{{ forloop.counter0 }}" 
-                  {% if forloop.first %}class="active"{% endif %} aria-current="true" 
+          <button type="button" data-bs-target="#royalCarousel" data-bs-slide-to="{{ forloop.counter0 }}"
+                  {% if forloop.first %}class="active" aria-current="true"{% endif %}
                   aria-label="Slide {{ forloop.counter }}"></button>
           {% endfor %}
         </div>
-        
+
         <div class="carousel-inner">
           {% for event in events %}
           <div class="carousel-item {% if forloop.first %}active{% endif %}">
             <div class="carousel-image-wrapper">
               {% if event.image and event.image.url %}
-                <img src="{{ event.image.url }}" class="carousel-image" alt="{{ event.title }}">
+                <img src="{{ event.image.url }}" class="carousel-image" alt="{{ event.title }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
               {% else %}
-                <div class="carousel-image-placeholder">
-                  <i class="fas fa-image fa-3x text-muted"></i>
-                  <p class="mt-2">No Image Available</p>
+                <div class="carousel-image-placeholder d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                  <i class="fas fa-image fa-3x"></i>
+                  <p class="mt-2 mb-0">No Image Available</p>
                 </div>
               {% endif %}
             </div>
-            <div class="carousel-caption">
-              <h5>{{ event.title }}</h5>
-              <p>{{ event.description|truncatechars:150 }}</p>
+            <div class="carousel-caption carousel-event-caption">
+              <h2>{{ event.title }}</h2>
+              <p>{{ event.description|striptags|truncatechars:160 }}</p>
             </div>
           </div>
           {% endfor %}
         </div>
-        
+
         <button class="carousel-control-prev" type="button" data-bs-target="#royalCarousel" data-bs-slide="prev">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
           <span class="visually-hidden">Previous</span>
@@ -46,27 +50,23 @@
         </button>
       </div>
     </div>
-    
-    <!-- Advertisement Column - Hidden on Mobile -->
-    <div class="col-lg-4 d-none d-lg-block">
+
+    <div class="col-lg-4 d-none d-lg-block carousel-section__ads">
       <div class="advertisement-section">
         <h4 class="mb-3 text-center">Featured Promotions</h4>
         <div class="ad-container">
-          <!-- Static Ad 1 -->
           <div class="ad-item ad-slide-1">
             <div class="ad-image-container">
-              <img src="{% static 'images/ad1.jpg' %}" alt="Special Offer" class="ad-image">
+              <img src="{% static 'images/ad1.JPG' %}" alt="Special Offer" class="ad-image">
               <div class="ad-overlay">
                 <p class="mb-1">Limited Time Offer</p>
                 <small>Book now and get 15% off</small>
               </div>
             </div>
           </div>
-          
-          <!-- Static Ad 2 -->
           <div class="ad-item ad-slide-2">
             <div class="ad-image-container">
-              <img src="{% static 'images/ad5.jpg' %}" alt="Upcoming Event" class="ad-image">
+              <img src="{% static 'images/ad5.JPG' %}" alt="Upcoming Event" class="ad-image">
               <div class="ad-overlay">
                 <p class="mb-1">Feel Free to reach us!!</p>
                 <small>Join us everyday</small>
@@ -77,321 +77,126 @@
       </div>
     </div>
   </div>
-</div>
-{% else %}
-<div class="no-events">
-  <p class="lead mb-0">No events yet</p>
-  <p class="mt-2">Check back soon for upcoming events!</p>
-</div>
-{% endif %}
-
-<!-- About Section with Two Columns -->
-<div class="row mb-5">
-  <div class="col-lg-7 mb-4 mb-lg-0">
-    <h4 class="mb-4 partners-title">Who We Are?</h4>
-    <p class="lead">The Royal Hosts is a premier event management company renowned for delivering exceptional services.</p>
-    <p>The Royal Hosts is a top event management company known for providing excellent services. We specialize in planning and organizing all kinds of events — from business meetings and private parties to major public gatherings and big sports events like league championships and tournaments. With years of experience and a dedicated team, we ensure every event is executed flawlessly, paying attention to the smallest details to create memorable experiences.</p>
-    <a class="btn btn-primary btn-lsm mt-3 read-all-news" href="{% url 'about' %}">
-      <i class="fas fa-info-circle me-2"></i>Read More
-    </a>
   </div>
-  <!-- Image Column -->
-  <div class="col-lg-5">
-    <div class="about-image-container">
-      <img src="{% static 'images/whobg.jpg' %}" alt="Royal Host Event Management" class="img-fluid rounded shadow" style="height:400px;width:100%;object-fit:cover;">
-      <div class="overlay-text">
-        <h6 class="text-white">Excellence in Every Event</h6>
+  {% else %}
+  <div class="no-events text-center py-5">
+    <p class="lead mb-0">No events yet</p>
+    <p class="mt-2 text-muted">Check back soon for upcoming events!</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block content %}
+<!-- Services Section -->
+<section class="services-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-heading">Our Services</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+          <h5>Protocol Management</h5>
+          <p>VIP handling, ushering, and diplomatic protocol services for high-profile events.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-building"></i></div>
+          <h5>Corporate Events</h5>
+          <p>Conferences, AGMs, product launches, and corporate retreats executed flawlessly.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-plane-arrival"></i></div>
+          <h5>VIP Handling</h5>
+          <p>Airport meet-and-greet, lounge services, and exclusive guest management.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <h5>Ushering Services</h5>
+          <p>Professional, multilingual ushers trained to the highest international standards.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+          <h5>Event Planning</h5>
+          <p>End-to-end planning and coordination for events of any scale and complexity.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-trophy"></i></div>
+          <h5>Sports Events</h5>
+          <p>League championships, tournaments, and major sporting occasion management.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-microphone"></i></div>
+          <h5>Conferences &amp; AGMs</h5>
+          <p>Seminars, workshops, and annual general meetings with full logistical support.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h5>Security &amp; Medical</h5>
+          <p>Certified first aid personnel, security coordination, and medical support.</p>
+        </div>
       </div>
     </div>
+    <div class="text-center mt-5">
+      <a href="{% url 'services' %}" class="btn-dark-navy">View All Services</a>
+    </div>
   </div>
-</div>
+</section>
 
-<style>
-  .carousel-section {
-    margin-bottom: 3rem;
-  }
-  
-  .advertisement-section {
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    padding: 1.5rem;
-    height: 94%;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .ad-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    position: relative;
-    height: 400px;
-  }
-  
-  .ad-item {
-    border-radius: 6px;
-    overflow: hidden;
-    transition: all 0.5s ease;
-    position: absolute;
-    width: 100%;
-    left: 0;
-    height: 180px;
-  }
-  
-  /* First ad - starts at top */
-  .ad-slide-1 {
-    top: 0;
-    animation: slideExchangeTop 10s ease-in-out infinite;
-  }
-  
-  /* Second ad - starts at bottom */
-  .ad-slide-2 {
-    bottom: 0;
-    animation: slideExchangeBottom 10s ease-in-out infinite;
-  }
-  
-  .ad-item:hover {
-    transform: scale(1.02);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    animation-play-state: paused;
-  }
-  
-  @keyframes slideExchangeTop {
-    0%, 40% {
-      transform: translateY(0);
-      z-index: 2;
-    }
-    50%, 90% {
-      transform: translateY(220px);
-      z-index: 1;
-    }
-    100% {
-      transform: translateY(0);
-      z-index: 2;
-    }
-  }
-  
-  @keyframes slideExchangeBottom {
-    0%, 40% {
-      transform: translateY(0);
-      z-index: 1;
-    }
-    50%, 90% {
-      transform: translateY(-220px);
-      z-index: 2;
-    }
-    100% {
-      transform: translateY(0);
-      z-index: 1;
-    }
-  }
-  
-  .ad-image-container {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 6px;
-  }
-  
-  .ad-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-  }
-  
-  .ad-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 0.75rem;
-    text-align: center;
-  }
-  
-  /* ===============================
-  Consistent Carousel Sizing =============================== */
-  
-  #royalCarousel {
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    margin: 0 auto 30px;
-    max-width: 100%;
-  }
-
-  /* Fixed container for consistent sizing */
-  .carousel-image-wrapper {
-    width: 100%;
-    height: 500px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f8f9fa; 
-  }
-
-  /* Consistent image sizing */
-  .carousel-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; 
-    object-position: center center; 
-    display: block;
-  }
-
-  /* Placeholder for missing images */
-  .carousel-image-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #e9ecef;
-    color: #6c757d;
-  }
-
-  .carousel-caption {
-    bottom: 1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1200px;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)) !important;
-    padding: 20px !important;
-    border-radius: 8px;
-  }
-
-  .carousel-image {
-    transition: transform 0.5s ease;
-  }
-
-  .carousel-item:hover .carousel-image {
-    animation: zoomInOut 1.5s ease forwards;
-  }
-
-  @keyframes zoomInOut {
-    0% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.1);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  /* Responsive adjustments */
-  @media (max-width: 1200px) {
-    .carousel-image-wrapper {
-      height: 450px;
-    }
-    .ad-container {
-      height: 380px;
-    }
-    @keyframes slideExchangeTop {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(200px); }
-      100% { transform: translateY(0); }
-    }
-    @keyframes slideExchangeBottom {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(-200px); }
-      100% { transform: translateY(0); }
-    }
-  }
-
-  @media (max-width: 992px) {
-    .carousel-image-wrapper {
-      height: 400px;
-    }
-    .ad-container {
-      height: 360px;
-    }
-    @keyframes slideExchangeTop {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(180px); }
-      100% { transform: translateY(0); }
-    }
-    @keyframes slideExchangeBottom {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(-180px); }
-      100% { transform: translateY(0); }
-    }
-  }
-
-  @media (max-width: 768px) {
-    .carousel-image-wrapper {
-      height: 350px;
-    }
-    .ad-container {
-      height: 320px;
-    }
-    .ad-item {
-      height: 150px;
-    }
-    @keyframes slideExchangeTop {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(170px); }
-      100% { transform: translateY(0); }
-    }
-    @keyframes slideExchangeBottom {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(-170px); }
-      100% { transform: translateY(0); }
-    }
-  }
-
-  @media (max-width: 576px) {
-    .carousel-image-wrapper {
-      height: 300px;
-    }
-    .ad-container {
-      height: 280px;
-    }
-    .ad-item {
-      height: 130px;
-    }
-    @keyframes slideExchangeTop {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(150px); }
-      100% { transform: translateY(0); }
-    }
-    @keyframes slideExchangeBottom {
-      0%, 40% { transform: translateY(0); }
-      50%, 90% { transform: translateY(-150px); }
-      100% { transform: translateY(0); }
-    }
-  }
-
-  .about-image-container {
-    position: relative;
-  }
-  
-  .overlay-text {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 10px 15px;
-    border-radius: 4px;
-  }
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const adItems = document.querySelectorAll('.ad-item');
-  adItems.forEach(ad => {
-    ad.addEventListener('click', function() {
-      console.log('Ad clicked:', this.querySelector('.ad-overlay p').textContent);
-    });
-  });
-});
-</script>
+<!-- Events Done Section -->
+<section class="events-done-section">
+  <div class="container">
+    <div class="events-done-header">
+      <div>
+        <div class="section-label">Our Work</div>
+        <h2 class="section-heading section-heading-light">Events Done</h2>
+      </div>
+      <a href="{% url 'events' %}" class="btn-outline-gold">View All Events</a>
+    </div>
+    <div class="row g-3">
+      {% for event in events|slice:":5" %}
+      <div class="col-6 col-md-4 col-lg{% if forloop.counter == 5 %} d-none d-md-block{% endif %}">
+        <a href="{% url 'event_detail' event.id %}" class="text-decoration-none">
+          <div class="event-portfolio-card">
+            {% if event.image and event.image.url %}
+              <img src="{{ event.image.url }}" alt="{{ event.title }}">
+            {% else %}
+              <img src="{% static 'images/customer_2.jpg' %}" alt="{{ event.title }}">
+            {% endif %}
+            <div class="event-portfolio-overlay">
+              <h5>{{ event.title }}</h5>
+              {% if event.location %}
+              <div class="event-location"><i class="fas fa-map-marker-alt"></i> {{ event.location }}</div>
+              {% endif %}
+              <div class="event-portfolio-links">
+                <span>Explore More <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <p class="text-white-50">No events to display yet. Check back soon!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 {% endblock %}

@@ -1,1019 +1,272 @@
+{% extends "base.html" %}
 {% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/career.css' %}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+{% endblock %}
+
+{% block content_wrapper_class %}{% endblock %}
+
 {% block content %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>The Royal Hosts - Careers</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/style.css'%}">
-  
-  <!-- PDF.js from CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
-  
-  <style>
-.hover-shadow {
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-.hover-shadow:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-.document-preview {
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 15px;
-    background: #f8f9fa;
-    margin-bottom: 15px;
-}
-.document-icon {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-.document-viewer {
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 15px;
-    background: white;
-    margin-bottom: 15px;
-    max-height: 400px;
-    overflow-y: auto;
-}
-.pdf-viewer-container {
-    width: 100%;
-    height: 100%;
-    border: 1px solid #ddd;
-    position: relative;
-}
-.pdf-viewer {
-    width: 100%;
-    height: 100%;
-}
-.pdf-controls {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255,255,255,0.9);
-    padding: 5px 10px;
-    border-radius: 20px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-.text-viewer {
-    width: 100%;
-    height: 350px;
-    border: 1px solid #ddd;
-}
-.image-viewer {
-    max-width: 100%;
-    max-height: 350px;
-    display: block;
-    margin: 0 auto;
-}
-.unsupported-file {
-    text-align: center;
-    padding: 50px 20px;
-    color: #6c757d;
-}
-.document-actions {
-    margin-top: 10px;
-    text-align: center;
-}
-.loading-pdf {
-    text-align: center;
-    padding: 50px 20px;
-    color: #6c757d;
-}
-.pdf-page-info {
-    font-size: 0.9em;
-    color: #666;
-}
-
-/* Messages Styles */
-.messages-container {
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    z-index: 9999;
-    max-width: 400px;
-}
-
-.alert-auto-dismiss {
-    animation: slideInLeft 0.3s ease, slideOutLeft 0.3s ease 4.7s forwards;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    border: none;
-    border-left: 4px solid;
-}
-
-.alert-success {
-    border-left-color: #28a745;
-    background: linear-gradient(135deg, #d4edda, #c3e6cb);
-    color: #155724;
-}
-
-.alert-error {
-    border-left-color: #dc3545;
-    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-    color: #721c24;
-}
-
-.alert-warning {
-    border-left-color: #ffc107;
-    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-    color: #856404;
-}
-
-.alert-info {
-    border-left-color: #17a2b8;
-    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
-    color: #0c5460;
-}
-
-@keyframes slideInLeft {
-    from {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
-
-@keyframes slideOutLeft {
-    from {
-        transform: translateX(0);
-        opacity: 1;
-    }
-    to {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-}
-
-.close-btn {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-    padding: 0;
-    margin-left: 10px;
-}
-
-.close-btn:hover {
-    opacity: 1;
-     background-color: #d4af37;
-}
-</style>
-</head>
-<body>
-<!-- Messages Container -->
-<div class="messages-container">
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-auto-dismiss alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                <div class="d-flex align-items-center">
-                    <i class="fas 
-                        {% if message.tags == 'success' %}fa-check-circle
-                        {% elif message.tags == 'error' %}fa-exclamation-circle
-                        {% elif message.tags == 'warning' %}fa-exclamation-triangle
-                        {% else %}fa-info-circle{% endif %}
-                        me-2"></i>
-                    <div class="flex-grow-1">
-                        <strong>
-                            {% if message.tags == 'success' %}Success!
-                            {% elif message.tags == 'error' %}Error!
-                            {% elif message.tags == 'warning' %}Warning!
-                            {% else %}Info{% endif %}
-                        </strong>
-                        {{ message }}
-                    </div>
-                    <button type="button" class="close-btn" data-bs-dismiss="alert">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-        {% endfor %}
-    {% endif %}
-</div>
-<!-- Top Navbar -->
-<div class="top-navbar" id="topNavbar">
+<section class="page-hero career-hero career-hero--compact">
   <div class="container">
-    <div class="row align-items-center">
-      <!-- Social Media Links (Left) -->
-      <div class="col-md-3">
-        <div class="social-icons">
-          <a href=""><i class="fab fa-facebook-f"></i></a>
-          <a href=""><i class="fab fa-twitter"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag=="  target="_blank" ><i class="fab fa-instagram"></i></a>
-          <a href=""><i class="fab fa-linkedin-in"></i></a>
-        </div>
+    <div class="section-label">Staff Portal</div>
+    <h2 class="section-heading">Manage Applications</h2>
+    <p>Review, update, and respond to job applications</p>
+  </div>
+</section>
+
+<div class="container pb-5 career-section">
+  <div class="career-admin-header">
+    <h3>Job Applications Dashboard</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'career_home' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-arrow-left me-1"></i>Back to Careers
+      </a>
+      {% if user.is_superuser %}
+      <a href="/admin/career/job/" class="btn btn-outline-dark btn-sm" target="_blank">
+        <i class="fas fa-briefcase me-1"></i>Manage Jobs
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="career-admin-stat-grid">
+    <a href="{% url 'manage_applications' %}" class="career-admin-stat total">
+      <h4>{{ total_applications }}</h4>
+      <small>Total</small>
+    </a>
+    <a href="{% url 'manage_applications' %}?status=pending" class="career-admin-stat pending">
+      <h4>{{ pending_count }}</h4>
+      <small>Pending</small>
+    </a>
+    <a href="{% url 'manage_applications' %}?status=shortlisted" class="career-admin-stat shortlisted">
+      <h4>{{ shortlisted_count }}</h4>
+      <small>Shortlisted</small>
+    </a>
+    <a href="{% url 'manage_applications' %}?status=interview" class="career-admin-stat interview">
+      <h4>{{ interview_count }}</h4>
+      <small>Interview</small>
+    </a>
+    <a href="{% url 'manage_applications' %}?status=accepted" class="career-admin-stat accepted">
+      <h4>{{ accepted_count }}</h4>
+      <small>Accepted</small>
+    </a>
+    <a href="{% url 'manage_applications' %}?status=rejected" class="career-admin-stat rejected">
+      <h4>{{ rejected_count }}</h4>
+      <small>Rejected</small>
+    </a>
+  </div>
+
+  <div class="career-filter-card">
+    <div class="row align-items-center g-3">
+      <div class="col-md-6">
+        <form method="get" class="row g-2">
+          <div class="col-md-8">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+              <option value="">All Applications</option>
+              {% for status_value, status_label in status_choices %}
+              <option value="{{ status_value }}" {% if status_filter == status_value %}selected{% endif %}>{{ status_label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'manage_applications' %}" class="btn btn-outline-secondary w-100">Reset</a>
+          </div>
+        </form>
       </div>
-      
-      <!-- Marquee Text (Center) -->
-      <div class="col-md-3">
-        <div class="marquee-container">
-          <marquee behavior="scroll" direction="left" scrollamount="2" class="marquee-text">
-            🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉
-          </marquee>
-        </div>
+      <div class="col-md-6 text-md-end">
+        <small class="text-muted">Showing {{ applications.count }} application{{ applications.count|pluralize }}</small>
       </div>
-      
-      <!-- Contact Info & Search (Right) -->
-      <div class="col-md-6 text-end">
-        <div class="contact-info d-inline-block me-3">
-          <a href="{% url 'contact' %}">
-            <i class="fas fa-envelope"></i> info@theroyalhosts.co.tz
-          </a>
+    </div>
+  </div>
+
+  {% if applications %}
+  <div class="table-responsive career-admin-table">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Applicant</th>
+          <th>Position</th>
+          <th>Applied</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for application in applications %}
+        <tr>
+          <td>
+            <strong>{{ application.applicant.get_full_name|default:application.applicant.username }}</strong><br>
+            <small class="text-muted">{{ application.applicant.email }}</small>
+          </td>
+          <td>
+            <strong>{{ application.job.title }}</strong><br>
+            <small class="text-muted">{{ application.job.location }}</small>
+          </td>
+          <td>{{ application.applied_date|date:"M d, Y" }}</td>
+          <td>
+            <span class="career-status-badge {{ application.status }}">{{ application.get_status_display }}</span>
+          </td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
+                <i class="fas fa-eye"></i> Review
+              </button>
+              <a href="{{ application.resume.url }}" class="btn btn-outline-secondary" target="_blank" title="Resume">
+                <i class="fas fa-file-pdf"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% for application in applications %}
+  <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header career-modal-header">
+          <h5 class="modal-title">Application Review — {{ application.job.title }}</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="contact-info d-inline-block me-3">
-          <a href="tel:+255693310234">
-            <i class="fas fa-phone"></i> +255 693 310 234
-          </a>
-        </div>
-        <div class="search-form d-inline-block mt-2">
-          <form class="d-flex">
-            <input class="form-control form-control-sm" type="search" placeholder="Search..." aria-label="Search">
-            <button class="btn" type="submit">
-              <i class="fas fa-search"></i>
-            </button>
+        <div class="modal-body">
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold">Applicant</h6>
+              <div class="career-sidebar-card p-3">
+                <p class="mb-1"><strong>Name:</strong> {{ application.applicant.get_full_name|default:application.applicant.username }}</p>
+                <p class="mb-1"><strong>Email:</strong> {{ application.applicant.email }}</p>
+                <p class="mb-0"><strong>Applied:</strong> {{ application.applied_date|date:"M d, Y H:i" }}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold">Position</h6>
+              <div class="career-sidebar-card p-3">
+                <p class="mb-1"><strong>Title:</strong> {{ application.job.title }}</p>
+                <p class="mb-1"><strong>Location:</strong> {{ application.job.location }}</p>
+                <p class="mb-0"><strong>Type:</strong> {{ application.job.get_job_type_display }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold">Cover Letter</h6>
+              <div class="career-document-viewer">
+                {% if application.cover_letter.name|lower|slice:'-4:' == '.pdf' %}
+                <div class="career-pdf-container">
+                  <canvas id="pdf-canvas-cover-{{ application.id }}" class="career-pdf-canvas"></canvas>
+                  <div class="career-pdf-controls">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="prevPage('cover-{{ application.id }}')"><i class="fas fa-chevron-left"></i></button>
+                    <span>Page <span id="page-num-cover-{{ application.id }}">1</span> / <span id="page-count-cover-{{ application.id }}">?</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="nextPage('cover-{{ application.id }}')"><i class="fas fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                {% else %}
+                <div class="career-unsupported-file">
+                  <i class="fas fa-file fa-2x mb-2"></i>
+                  <p class="mb-0">Preview not available — download to view</p>
+                </div>
+                {% endif %}
+              </div>
+              <a href="{{ application.cover_letter.url }}" class="btn-gold btn-sm" target="_blank" download><i class="fas fa-download me-1"></i>Download</a>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold">Resume/CV</h6>
+              <div class="career-document-viewer">
+                {% if application.resume.name|lower|slice:'-4:' == '.pdf' %}
+                <div class="career-pdf-container">
+                  <canvas id="pdf-canvas-resume-{{ application.id }}" class="career-pdf-canvas"></canvas>
+                  <div class="career-pdf-controls">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="prevPage('resume-{{ application.id }}')"><i class="fas fa-chevron-left"></i></button>
+                    <span>Page <span id="page-num-resume-{{ application.id }}">1</span> / <span id="page-count-resume-{{ application.id }}">?</span></span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="nextPage('resume-{{ application.id }}')"><i class="fas fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                {% else %}
+                <div class="career-unsupported-file">
+                  <i class="fas fa-file fa-2x mb-2"></i>
+                  <p class="mb-0">Preview not available — download to view</p>
+                </div>
+                {% endif %}
+              </div>
+              <a href="{{ application.resume.url }}" class="btn-gold btn-sm" target="_blank" download><i class="fas fa-download me-1"></i>Download</a>
+            </div>
+          </div>
+
+          {% if application.additional_documents %}
+          <div class="mt-4">
+            <h6 class="fw-bold">Additional Documents</h6>
+            <a href="{{ application.additional_documents.url }}" class="btn btn-outline-dark btn-sm" target="_blank" download>
+              <i class="fas fa-download me-1"></i>Download Additional Documents
+            </a>
+          </div>
+          {% endif %}
+
+          <hr class="my-4">
+
+          <h6 class="fw-bold mb-3">Update Application</h6>
+          <form method="post" action="{% url 'update_application_status' application.id %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select" required>
+                  {% for status_value, status_label in status_choices %}
+                  <option value="{{ status_value }}" {% if application.status == status_value %}selected{% endif %}>{{ status_label }}</option>
+                  {% endfor %}
+                </select>
+                <label class="form-label mt-3">Internal Notes</label>
+                <textarea name="notes" class="form-control" rows="3" placeholder="Internal notes (not visible to applicant)">{{ application.notes }}</textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Feedback to Applicant</label>
+                <textarea name="feedback" class="form-control" rows="6" placeholder="Feedback visible to the applicant">{{ application.feedback }}</textarea>
+              </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button type="submit" class="btn-gold"><i class="fas fa-save me-1"></i>Update Application</button>
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
           </form>
         </div>
       </div>
     </div>
   </div>
-</div>
+  {% endfor %}
 
-  <!-- Loading Spinner -->
-  <div id="loading-spinner">
-    <div class="spinner-border" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
+  {% else %}
+  <div class="career-empty">
+    <i class="fas fa-search d-block"></i>
+    <h3>No Applications Found</h3>
+    <p class="text-muted">No applications match your current filter.</p>
   </div>
-  
-  <!-- Main Navbar -->
-  <nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'home' %}">
-            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts " class="navbar-logo">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}"> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}"> Services</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
-                
-                <!-- Staff Management Dropdowns -->
-                {% if user.is_staff %}
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="mediaDropdown" role="button" data-bs-toggle="dropdown">
-                         Events Management
-                    </a>
-                    <ul class="dropdown-menu">
-
-                        <li><h6 class="dropdown-header">Video Feedback</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}">Upload Video</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}">Manage Videos</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Gallery</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}">Upload Image</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}">Manage Gallery</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Events</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                        <li><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        
-                    </li>
-                    </ul>
-                </li>
-
-                <!-- Career Management Dropdown -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown">
-                         Career Management
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><h6 class="dropdown-header">Job Applications</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_applications' %}">
-                            <i class="fas fa-tasks me-2"></i>Manage Applications
-                        </a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Admin</h6></li>
-                        {% if user.is_superuser %}
-                        <li><a class="dropdown-item" href="/admin/career/job/" target="_blank">
-                            <i class="fas fa-briefcase me-2"></i>Manage Jobs
-                        </a></li>
-                        <li><a class="dropdown-item" href="/admin/career/jobapplication/" target="_blank">
-                            <i class="fas fa-file-alt me-2"></i>All Applications
-                        </a></li>
-                        <li><a class="dropdown-item" href="/admin/" target="_blank">
-                            <i class="fas fa-cog me-2"></i>Admin Panel
-                        </a></li>
-                        {% endif %}
-                    </ul>
-                </li>
-                {% endif %}
-                
-                {% if user.is_authenticated %}
-                    {% if user.is_staff %}
-                    <!-- <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="" id="videoDropdown" role="button" data-bs-toggle="dropdown">
-                             Manage Event
-                        </a>
-                        <ul class="dropdown-menu">
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        </ul>
-                    </li> -->
-                    {% endif %}
-                    
-                    <!-- User Profile Dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user me-2"></i>
-                            {{ user.username }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                            <li>
-                                <div class="dropdown-header">
-                                    <strong>{{ user.get_full_name|default:user.username }}</strong>
-                                    <div class="text-muted small">{{ user.email }}</div>
-                                </div>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{% url 'profile' %}">
-                                <i class="fas fa-user me-2"></i>My Profile
-                            </a></li>
-                            <li><a class="dropdown-item" href="{% url 'password_change' %}">
-                                <i class="fas fa-key me-2"></i>Change Password
-                            </a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="post" action="{% url 'logout' %}" class="d-inline">
-                                    {% csrf_token %}
-                                    <button type="submit" class="dropdown-item text-danger" style="border: none; background: none; width: 100%; text-align: left;">
-                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                {% else %}
-                    <!-- <li class="nav-item"><a class="nav-link" href="{% url 'auth' %}"> Blog</a></li> -->
-                {% endif %}
-            </ul>
-        </div>
-    </div>
-</nav>
-  
-<div class="container mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="mt-2">Job Applications Dashboard</h3>
-            <div class="btn-group mt-2">
-                <a href="{% url 'career_home' %}" class="btn btn-outline-secondary">
-                    <i class="fas fa-arrow-left me-1"></i>Back to Careers
-                </a>
-                {% if user.is_superuser %}
-                <a href="/admin/career/job/" class="btn btn-outline-primary" target="_blank">
-                    <i class="fas fa-plus me-1"></i>Manage Jobs
-                </a>
-                {% endif %}
-            </div>
-        </div>
-        <!-- Statistics Cards -->
-        <div class="row mb-4">
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-primary">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-primary fw-bold">{{ total_applications }}</h4>
-                            <small class="text-muted fw-semibold">Total Applications</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}?status=pending" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-warning">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-warning fw-bold">{{ pending_count }}</h4>
-                            <small class="text-muted fw-semibold">Pending Review</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}?status=shortlisted" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-info">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-info fw-bold">{{ shortlisted_count }}</h4>
-                            <small class="text-muted fw-semibold">Shortlisted</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}?status=accepted" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-success">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-success fw-bold">{{ accepted_count }}</h4>
-                            <small class="text-muted fw-semibold">Accepted</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}?status=rejected" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-danger">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-danger fw-bold">{{ rejected_count }}</h4>
-                            <small class="text-muted fw-semibold">Rejected</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6 col-md-2 mb-3">
-                <a href="{% url 'manage_applications' %}?status=interview" class="text-decoration-none">
-                    <div class="card text-dark bg-white hover-shadow h-100 border-2 border-primary">
-                        <div class="card-body text-center d-flex flex-column justify-content-center">
-                            <h4 class="mb-1 text-primary fw-bold">{{ interview_count }}</h4>
-                            <small class="text-muted fw-semibold">Interview</small>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Status Filter -->
-        <div class="card mb-4">
-            <div class="card-body">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <form method="get" class="row g-2">
-                            <div class="col-md-8">
-                                <select name="status" class="form-select" onchange="this.form.submit()">
-                                    <option value="">All Applications</option>
-                                    {% for status_value, status_label in application.APPLICATION_STATUS %}
-                                    <option value="{{ status_value }}" {% if request.GET.status == status_value %}selected{% endif %}>
-                                        {{ status_label }}
-                                    </option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="col-md-4">
-                                <a href="{% url 'manage_applications' %}" class="btn btn-outline-secondary w-100">Reset Filter</a>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="col-md-6 text-end">
-                        <small class="text-muted">
-                            {% if request.GET.status %}
-                                Showing {{ applications.count }} {{ application.get_status_display|lower }} applications
-                            {% else %}
-                                Showing {{ applications.count }} applications
-                            {% endif %}
-                        </small>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    {% if applications %}
-        <div class="table-responsive">
-            <table class="table table-striped table-hover">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Applicant</th>
-                        <th>Job Position</th>
-                        <th>Applied Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for application in applications %}
-                    <tr>
-                        <td>
-                            <strong>{{ application.applicant.get_full_name|default:application.applicant.username }}</strong><br>
-                            <small class="text-muted">{{ application.applicant.email }}</small><br>
-                            <small class="text-muted">
-                                <i class="fas fa-phone me-1"></i>
-                                {% if application.applicant.userprofile.phone %}
-                                    {{ application.applicant.userprofile.phone }}
-                                {% else %}
-                                    Not provided
-                                {% endif %}
-                            </small>
-                        </td>
-                        <td>
-                            <strong>{{ application.job.title }}</strong><br>
-                            <small class="text-muted">{{ application.job.department|default:"Not specified" }}</small><br>
-                            <small class="text-muted">{{ application.job.location }}</small>
-                        </td>
-                        <td>{{ application.applied_date|date:"M d, Y" }}</td>
-                        <td>
-                            <span class="badge 
-                                {% if application.status == 'pending' %}bg-warning text-dark
-                                {% elif application.status == 'shortlisted' %}bg-info
-                                {% elif application.status == 'rejected' %}bg-danger
-                                {% elif application.status == 'accepted' %}bg-success
-                                {% elif application.status == 'interview' %}bg-primary{% endif %}">
-                                {{ application.get_status_display }}
-                            </span>
-                        </td>
-                        <td>
-                            <div class="btn-group btn-group-sm">
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
-                                    <i class="fas fa-eye"></i> Review
-                                </button>
-                                <a href="{{ application.cover_letter.url }}" class="btn btn-outline-success" target="_blank" title="View Cover Letter">
-                                    <i class="fas fa-file-alt"></i>
-                                </a>
-                                <a href="{{ application.resume.url }}" class="btn btn-outline-secondary" target="_blank" title="View Resume">
-                                    <i class="fas fa-file-pdf"></i>
-                                </a>
-                                {% if application.additional_documents %}
-                                <a href="{{ application.additional_documents.url }}" class="btn btn-outline-info" target="_blank" title="Additional Docs">
-                                    <i class="fas fa-file-archive"></i>
-                                </a>
-                                {% endif %}
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Application Review Modal -->
-                    <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1">
-                        <div class="modal-dialog modal-xl">
-                            <div class="modal-content">
-                                <div class="modal-header bg-secondary text-white">
-                                    <h5 class="modal-title">Application Review - {{ application.job.title }}</h5>
-                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <h6>Applicant Information</h6>
-                                            <div class="card">
-                                                <div class="card-body">
-                                                    <p><strong>Name:</strong> {{ application.applicant.get_full_name|default:application.applicant.username }}</p>
-                                                    <p><strong>Email:</strong> {{ application.applicant.email }}</p>
-                                                    <p><strong>Phone:</strong> 
-                                                        {% if application.applicant.userprofile.phone %}
-                                                            {{ application.applicant.userprofile.phone }}
-                                                        {% else %}
-                                                            Not provided
-                                                        {% endif %}
-                                                    </p>
-                                                    <p><strong>Applied:</strong> {{ application.applied_date|date:"M d, Y H:i" }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <h6>Job Information</h6>
-                                            <div class="card">
-                                                <div class="card-body">
-                                                    <p><strong>Position:</strong> {{ application.job.title }}</p>
-                                                    <p><strong>Department:</strong> {{ application.job.department|default:"Not specified" }}</p>
-                                                    <p><strong>Location:</strong> {{ application.job.location }}</p>
-                                                    <p><strong>Type:</strong> {{ application.job.get_job_type_display }}</p>
-                                                    <p><strong>Deadline:</strong> {{ application.job.application_deadline }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <hr>
-                                    
-                                    <!-- Documents Section -->
-                                    <div class="row">
-                                        <!-- Cover Letter -->
-                                        <div class="col-md-6">
-                                            <h6>Cover Letter</h6>
-                                            <div class="document-viewer">
-                                                {% if application.cover_letter.name|lower|slice:'-4:' == '.pdf' %}
-                                                    <div class="pdf-viewer-container">
-                                                        <canvas id="pdf-canvas-cover-{{ application.id }}" class="pdf-viewer"></canvas>
-                                                        <div class="pdf-controls">
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="prevPage('cover-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-left"></i>
-                                                            </button>
-                                                            <span class="pdf-page-info" id="page-info-cover-{{ application.id }}">Page: <span id="page-num-cover-{{ application.id }}">1</span> / <span id="page-count-cover-{{ application.id }}">?</span></span>
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="nextPage('cover-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-right"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                        // Initialize PDF.js for cover letter
-                                                        document.addEventListener('DOMContentLoaded', function() {
-                                                            const modal = document.getElementById('applicationModal{{ application.id }}');
-                                                            if (modal) {
-                                                                modal.addEventListener('shown.bs.modal', function() {
-                                                                    loadPdf('{{ application.cover_letter.url }}', 'cover-{{ application.id }}');
-                                                                });
-                                                            }
-                                                        });
-                                                    </script>
-                                                {% elif application.cover_letter.name|lower|slice:'-4:' == '.txt' %}
-                                                    <iframe src="{{ application.cover_letter.url }}" class="text-viewer"></iframe>
-                                                {% elif application.cover_letter.name|lower|slice:'-4:' == '.jpg' or application.cover_letter.name|lower|slice:'-5:' == '.jpeg' or application.cover_letter.name|lower|slice:'-4:' == '.png' %}
-                                                    <img src="{{ application.cover_letter.url }}" alt="Cover Letter" class="image-viewer">
-                                                {% else %}
-                                                    <div class="unsupported-file">
-                                                        <i class="fas fa-file fa-3x mb-3"></i>
-                                                        <p>Preview not available for this file type</p>
-                                                        <p class="small">Please download to view the document</p>
-                                                    </div>
-                                                {% endif %}
-                                            </div>
-                                            <div class="document-actions">
-                                                <a href="{{ application.cover_letter.url }}" class="btn read-more-btn btn-sm" target="_blank" download>
-                                                    <i class="fas fa-download me-1"></i>Download
-                                                </a>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Resume -->
-                                        <div class="col-md-6">
-                                            <h6>Resume/CV</h6>
-                                            <div class="document-viewer">
-                                                {% if application.resume.name|lower|slice:'-4:' == '.pdf' %}
-                                                    <div class="pdf-viewer-container">
-                                                        <canvas id="pdf-canvas-resume-{{ application.id }}" class="pdf-viewer"></canvas>
-                                                        <div class="pdf-controls">
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="prevPage('resume-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-left"></i>
-                                                            </button>
-                                                            <span class="pdf-page-info" id="page-info-resume-{{ application.id }}">Page: <span id="page-num-resume-{{ application.id }}">1</span> / <span id="page-count-resume-{{ application.id }}">?</span></span>
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="nextPage('resume-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-right"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                        // Initialize PDF.js for resume
-                                                        document.addEventListener('DOMContentLoaded', function() {
-                                                            const modal = document.getElementById('applicationModal{{ application.id }}');
-                                                            if (modal) {
-                                                                modal.addEventListener('shown.bs.modal', function() {
-                                                                    loadPdf('{{ application.resume.url }}', 'resume-{{ application.id }}');
-                                                                });
-                                                            }
-                                                        });
-                                                    </script>
-                                                {% elif application.resume.name|lower|slice:'-4:' == '.txt' %}
-                                                    <iframe src="{{ application.resume.url }}" class="text-viewer"></iframe>
-                                                {% elif application.resume.name|lower|slice:'-4:' == '.jpg' or application.resume.name|lower|slice:'-5:' == '.jpeg' or application.resume.name|lower|slice:'-4:' == '.png' %}
-                                                    <img src="{{ application.resume.url }}" alt="Resume" class="image-viewer">
-                                                {% else %}
-                                                    <div class="unsupported-file">
-                                                        <i class="fas fa-file fa-3x mb-3"></i>
-                                                        <p>Preview not available for this file type</p>
-                                                        <p class="small">Please download to view the document</p>
-                                                    </div>
-                                                {% endif %}
-                                            </div>
-                                            <div class="document-actions">
-                                                <a href="{{ application.resume.url }}" class="btn read-more-btn btn-sm" target="_blank" download>
-                                                    <i class="fas fa-download me-1"></i>Download
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Additional Documents -->
-                                    {% if application.additional_documents %}
-                                    <div class="row mt-4">
-                                        <div class="col-12">
-                                            <h6>Additional Documents</h6>
-                                            <div class="document-viewer">
-                                                {% if application.additional_documents.name|lower|slice:'-4:' == '.pdf' %}
-                                                    <div class="pdf-viewer-container">
-                                                        <canvas id="pdf-canvas-additional-{{ application.id }}" class="pdf-viewer"></canvas>
-                                                        <div class="pdf-controls">
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="prevPage('additional-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-left"></i>
-                                                            </button>
-                                                            <span class="pdf-page-info" id="page-info-additional-{{ application.id }}">Page: <span id="page-num-additional-{{ application.id }}">1</span> / <span id="page-count-additional-{{ application.id }}">?</span></span>
-                                                            <button class="btn btn-sm btn-outline-secondary" onclick="nextPage('additional-{{ application.id }}')">
-                                                                <i class="fas fa-chevron-right"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                        // Initialize PDF.js for additional documents
-                                                        document.addEventListener('DOMContentLoaded', function() {
-                                                            const modal = document.getElementById('applicationModal{{ application.id }}');
-                                                            if (modal) {
-                                                                modal.addEventListener('shown.bs.modal', function() {
-                                                                    loadPdf('{{ application.additional_documents.url }}', 'additional-{{ application.id }}');
-                                                                });
-                                                            }
-                                                        });
-                                                    </script>
-                                                {% elif application.additional_documents.name|lower|slice:'-4:' == '.txt' %}
-                                                    <iframe src="{{ application.additional_documents.url }}" class="text-viewer"></iframe>
-                                                {% elif application.additional_documents.name|lower|slice:'-4:' == '.jpg' or application.additional_documents.name|lower|slice:'-5:' == '.jpeg' or application.additional_documents.name|lower|slice:'-4:' == '.png' %}
-                                                    <img src="{{ application.additional_documents.url }}" alt="Additional Documents" class="image-viewer">
-                                                {% else %}
-                                                    <div class="unsupported-file">
-                                                        <i class="fas fa-file-archive fa-3x mb-3"></i>
-                                                        <p>Preview not available for this file type</p>
-                                                        <p class="small">Please download to view the document</p>
-                                                    </div>
-                                                {% endif %}
-                                            </div>
-                                            <div class="document-actions">
-                                                <a href="{{ application.additional_documents.url }}" class="btn read-more-btn btn-sm" target="_blank" download>
-                                                    <i class="fas fa-download me-1"></i>Download
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {% endif %}
-                                    
-                                    <hr>
-                                    
-                                    <h6>Application Management</h6>
-                                        <form method="post" action="{% url 'update_application_status' application.id %}">
-                                            {% csrf_token %}
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-bold">Update Application Status</label>
-                                                    <select name="status" class="form-select" required>
-                                                        <option value="">Select Status...</option>
-                                                        {% for status_value, status_label in application.APPLICATION_STATUS %}
-                                                        <option value="{{ status_value }}" {% if application.status == status_value %}selected{% endif %}>
-                                                            {{ status_label }}
-                                                        </option>
-                                                        {% endfor %}
-                                                    </select>
-                                                    
-                                                    <div class="mt-3">
-                                                        <label class="form-label fw-bold">Internal Notes (Not visible to applicant)</label>
-                                                        <textarea name="notes" class="form-control" rows="3" placeholder="Add internal notes about this application...">{{ application.notes }}</textarea>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-bold">Feedback to Applicant</label>
-                                                    <textarea name="feedback" class="form-control" rows="6" placeholder="Provide constructive feedback to the applicant. This will be visible to them...">{{ application.feedback }}</textarea>
-                                                    <div class="form-text">
-                                                        This feedback will be visible to the applicant in their dashboard.
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="mt-3">
-                                                <button type="submit" class="read-more-btn">
-                                                    <i class="fas fa-save me-1"></i> Update Application
-                                                </button>
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                            </div>
-                                        </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    {% else %}
-        <div class="text-center py-5">
-            <i class="fas fa-search fa-3x text-muted mb-3"></i>
-            <h3>No applications found</h3>
-            <p class="text-muted">No job applications match your current filter criteria.</p>
-        </div>
-    {% endif %}
+  {% endif %}
 </div>
-<!-- Footer -->
-    <footer class="footer mt-5">
-        <div class="footer">
-            <div class="clearfix"></div>
-            
-            <div class="secarea">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-3 animated eff-fadeInUp delay-100ms">
-                            <h5 class="footer-title"><i class="fas fa-crown me-2"></i> The Royal Hosts</h5>
-                            <p class="mb-3">Crafting excellence — Inspiring prestige in every event we manage. We specialize in creating memorable experiences that exceed expectations.</p>
-                            <div class="social-links">
-                                <a href="" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                                <a href="" class="social-icon"><i class="fab fa-twitter"></i></a>
-                                <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-                                <a href="" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                            </div>
-                        </div>
-            
-                        <div class="col-md-3 animated eff-fadeInUp delay-200ms">
-                            <h5 class="footer-title">Quick Links</h5>
-                            <ul class="footer-links list-unstyled">
-                                <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
-                                <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell"></i> Services</a></li>
-                                <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
-                                <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt"></i> Events</a></li>
-                                <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
-                            </ul>
-                        </div>
-            
-                        <div class="col-md-3 animated eff-fadeInUp delay-300ms">
-                            <h5 class="footer-title">Our Services</h5>
-                            <ul class="footer-links list-unstyled">
-                                <li><a href="{% url 'services' %}"><i class="fas fa-briefcase"></i> Corporate Events</a></li>
-                                <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers"></i> Private Parties</a></li>
-                                <li><a href="{% url 'services' %}"><i class="fas fa-music"></i> Concerts & Shows</a></li>
-                                <li><a href="{% url 'services' %}"><i class="fas fa-trophy"></i> Sports Events</a></li>
-                                <li><a href="{% url 'services' %}"><i class="fas fa-ring"></i> Weddings</a></li>
-                            </ul>
-                        </div>
-        
-                        <div class="col-md-3 animated eff-fadeInUp delay-400ms">
-                            <h5 class="footer-title">Contact Info</h5>
-                            <div class="contact-info mb-2">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Mdafiri St, Sinza-Dar es Salaam, Tanzania</span>
-                            </div>
-                            <div class="contact-info mb-2">
-                                <i class="fas fa-phone"></i>
-                                <span>+255 693 310 234</span>
-                            </div>
-                            <div class="contact-info mb-2">
-                                <i class="fas fa-envelope"></i>
-                                <span>info@theroyalhosts.co.tz</span>
-                            </div>
-                            <div class="contact-info">
-                                <i class="fas fa-clock"></i>
-                                <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="clearfix"></div>
-            
-            <div class="copyrights mb-0">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-6">
-                            Copyright © {% now "Y" %} <a href="">The Royal Hosts</a> - All rights reserved.
-                        </div>
-                        <div class="col-md-6 text-md-end">
-                            <a href="">Terms of Service</a> | <a href="">Privacy Policy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
+{% endblock %}
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" title="Back to Top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-  <!-- Chatbot Widget -->
-  <div class="chatbot-container">
-    <div class="chatbot-button" id="chatbotButton">
-      <i class="fas fa-comments"></i>
-    </div>
-    
-    <div class="chatbot-window" id="chatbotWindow">
-      <div class="chat-header">
-        <h5><i class="fas fa-robot me-2"></i> The Royal Hosts Assistant</h5>
-        <button class="close-chat" id="closeChat">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      
-      <div class="chat-messages" id="chatMessages">
-        <div class="message bot-message">
-          Hello! I'm your The Royal Hosts assistant. How can I help you today?
-        </div>
-        <!-- Messages will be added here dynamically -->
-      </div>
-      
-      <div class="typing-indicator" id="typingIndicator">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      
-      <div class="chat-input">
-        <input type="text" id="userInput" placeholder="Type your message here...">
-        <button class="send-button" id="sendMessage">
-          <i class="fas fa-paper-plane"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-<!-- PDF.js Script -->
+{% block extra_js %}
+<script src="{% static 'js/career-pdf.js' %}"></script>
 <script>
-const pdfState = {};
-
-// Set up PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
-
-async function loadPdf(url, docId) {
-    try {
-        const loadingTask = pdfjsLib.getDocument(url);
-        const pdf = await loadingTask.promise;
-        
-        pdfState[docId] = {
-            pdfDoc: pdf,
-            pageNum: 1,
-            pageCount: pdf.numPages
-        };
-        
-        // Update page count display
-        document.getElementById(`page-count-${docId}`).textContent = pdf.numPages;
-        
-        // Render first page
-        await renderPage(docId);
-    } catch (error) {
-        console.error('Error loading PDF:', error);
-        document.getElementById(`pdf-canvas-${docId}`).parentElement.innerHTML = `
-            <div class="unsupported-file">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
-                <p>Error loading PDF</p>
-                <p class="small">Please download to view the document</p>
-            </div>
-        `;
-    }
-}
-
-async function renderPage(docId) {
-    const state = pdfState[docId];
-    if (!state) return;
-    
-    const page = await state.pdfDoc.getPage(state.pageNum);
-    const canvas = document.getElementById(`pdf-canvas-${docId}`);
-    const ctx = canvas.getContext('2d');
-    
-    const viewport = page.getViewport({ scale: 1.5 });
-    canvas.height = viewport.height;
-    canvas.width = viewport.width;
-    
-    const renderContext = {
-        canvasContext: ctx,
-        viewport: viewport
-    };
-    
-    await page.render(renderContext).promise;
-    
-    // Update page number display
-    document.getElementById(`page-num-${docId}`).textContent = state.pageNum;
-}
-
-function nextPage(docId) {
-    const state = pdfState[docId];
-    if (state && state.pageNum < state.pageCount) {
-        state.pageNum++;
-        renderPage(docId);
-    }
-}
-
-function prevPage(docId) {
-    const state = pdfState[docId];
-    if (state && state.pageNum > 1) {
-        state.pageNum--;
-        renderPage(docId);
-    }
-}
-
-// Auto-dismiss messages after 5 seconds
 document.addEventListener('DOMContentLoaded', function() {
-    const alerts = document.querySelectorAll('.alert-auto-dismiss');
-    alerts.forEach(alert => {
-        setTimeout(() => {
-            if (alert.parentElement) {
-                alert.style.animation = 'slideOutLeft 0.3s ease forwards';
-                setTimeout(() => {
-                    if (alert.parentElement) {
-                        alert.parentElement.removeChild(alert);
-                    }
-                }, 300);
-            }
-        }, 5000);
+  {% for application in applications %}
+  (function() {
+    const modal = document.getElementById('applicationModal{{ application.id }}');
+    if (!modal) return;
+    modal.addEventListener('shown.bs.modal', function() {
+      {% if application.cover_letter.name|lower|slice:'-4:' == '.pdf' %}
+      loadPdf('{{ application.cover_letter.url }}', 'cover-{{ application.id }}');
+      {% endif %}
+      {% if application.resume.name|lower|slice:'-4:' == '.pdf' %}
+      loadPdf('{{ application.resume.url }}', 'resume-{{ application.id }}');
+      {% endif %}
     });
+  })();
+  {% endfor %}
 });
 </script>
-
-<script src="{% static 'js/scripts.js'%}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
 {% endblock %}

@@ -7,26 +7,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/prestige.css' %}">
+  {% block extra_css %}{% endblock %}
 <style>
   /* News Section */
   .news-section {
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/news_bg.jpg" %}');
-    background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 60px 0;
+    background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 36px 0;
   }
 
   /* Feedback Section */
   .feedback-section {
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "images/partnerbg.jpg" %}');
-    background-size: cover; background-position: center; background-attachment: fixed; padding: 60px 0; color: white;
+    background-size: cover; background-position: center; background-attachment: fixed; padding: 36px 0; color: white;
   }
 
   /* Partners Section - Carousel */
   .partners-section {
     background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)), url('{% static "images/partner_bg.jpg" %}');
-    background-size: cover; background-position: center; background-attachment: fixed; padding: 60px 0;
+    background-size: cover; background-position: center; background-attachment: fixed; padding: 36px 0;
   }
 
   .user-avatar {
@@ -36,22 +39,6 @@
     object-fit: cover;
     border: 2px solid var(--cream);
     margin-right: 8px;
-  }
-  .dropdown-menu {
-    border: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-  }
-  .dropdown-item {
-    padding: 8px 16px;
-    transition: all 0.3s ease;
-  }
-  .dropdown-item:hover {
-    background-color: #f8f9fa;
-    color: var(--dark-blue);
-  }
-  .dropdown-divider {
-    margin: 8px 0;
   }
 
   /* Messages Styles */
@@ -133,7 +120,7 @@
   }
 </style>
 </head>
-<body>
+<body class="{% if request.resolver_match.url_name == 'home' %}home-page{% endif %}">
 <!-- Simple Job Notification -->
 {% if new_jobs %}
 <div class="job-notification-simple job-notification-pulse" id="jobNotification">
@@ -178,25 +165,20 @@
 </div>
 
 <!-- Top Navbar -->
-<div class="top-navbar" id="topNavbar">
+<div class="top-navbar d-none d-lg-flex" id="topNavbar">
   <div class="container">
     <div class="row align-items-center">
-      <div class="col-md-3 left-top">
-        <div class="social-icons">
-          <a href="#"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://wa.me/+255693310234" target="_blank"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="marquee-container">
-          <span class="marquee-text">🎉 Welcome to The Royal Hosts - Premier Event Management! Contact us +255 693 310 234, Email: info@theroyalhosts.co.tz 🎉</span>
-        </div>
+      <div class="col-md-6 left-top">
+        <span class="hours-text"><i class="fas fa-phone-alt"></i> +255 693 310 234</span>
+        <span class="hours-text ms-3 d-none d-sm-inline"><i class="fas fa-envelope"></i> info@theroyalhosts.co.tz</span>
       </div>
       <div class="col-md-6 text-end right-top">
-        <div class="contact-info d-inline-block me-3"><a href="{% url 'contact' %}"><i class="fas fa-envelope"></i> info@theroyalhosts.co.tz</a></div>
-        <div class="contact-info d-inline-block"><a href="tel:+255693310234"><i class="fas fa-phone"></i> +255 693 310 234</a></div>
+        <div class="social-icons d-inline-block">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/the_royal_hosts_tz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -204,70 +186,84 @@
 
 <!-- Loading Spinner -->
 <div id="loading-spinner"><div class="spinner-border text-warning" role="status"></div></div>
+<div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
  <!-- Main Navbar -->
-  <nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar">
+  <nav class="navbar navbar-expand-lg navbar-dark" id="main-navbar">
     <div class="container">
         <a class="navbar-brand" href="{% url 'home' %}">
-            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts " class="navbar-logo">
+            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts" class="navbar-logo">
+            <div class="navbar-brand-text d-none d-md-flex">
+              <span class="brand-name">The Royal Hosts</span>
+              <span class="brand-tagline">Protocol &amp; Event Management</span>
+            </div>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
+        <button class="navbar-toggler navbar-toggler-custom d-lg-none" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="navbarToggler">
+            <span class="navbar-toggler-icon-open" aria-hidden="true"><i class="fas fa-bars"></i></span>
+            <span class="navbar-toggler-icon-close" aria-hidden="true"><i class="fas fa-times"></i></span>
         </button>
         <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}"> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}"> Services</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'royal_shield' %}">Royal Shield Security</a></li>
+            <div class="mobile-menu-header d-lg-none">
+                <div class="mobile-menu-header-inner">
+                    <div class="mobile-menu-brand">
+                        <img src="{% static 'images/logo.png' %}" alt="" class="mobile-menu-logo">
+                      
+                    </div>
+                    <button type="button" class="close-menu-btn" id="closeMobileNav" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'services' %}">Services</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'events' %}active{% endif %}" href="{% url 'events' %}">Events Done</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contacts</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/careers/' in request.path %}active{% endif %}" href="{% url 'career_home' %}">Careers</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'royal_shield' %}active{% endif %}" href="{% url 'royal_shield' %}">Royal Shield</a></li>
                 
                 <!-- Staff Management Dropdowns -->
                 {% if user.is_staff %}
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="mediaDropdown" role="button" data-bs-toggle="dropdown">
-                         Events Management
+                    <a class="nav-link dropdown-toggle" href="#" id="mediaDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                        <i class="fas fa-calendar-alt me-1"></i>Events Management
                     </a>
-                    <ul class="dropdown-menu">
-
+                    <ul class="dropdown-menu" aria-labelledby="mediaDropdown">
                         <li><h6 class="dropdown-header">Video Feedback</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}">Upload Video</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}">Manage Videos</a></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}"><i class="fas fa-video"></i>Upload Video</a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}"><i class="fas fa-film"></i>Manage Videos</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">Manage Gallery</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}">Upload Image</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}">Manage Gallery</a></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}"><i class="fas fa-image"></i>Upload Image</a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}"><i class="fas fa-images"></i>Manage Gallery</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">Manage Events</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                        <li><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        
-                    </li>
+                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"><i class="fas fa-upload"></i>Upload Event</a></li>
+                        <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="fas fa-tasks"></i>Manage Events</a></li>
                     </ul>
                 </li>
 
                 <!-- Career Management Dropdown -->
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown">
-                         Career Management
+                    <a class="nav-link dropdown-toggle" href="#" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                        <i class="fas fa-briefcase me-1"></i>Career Management
                     </a>
-                    <ul class="dropdown-menu">
+                    <ul class="dropdown-menu" aria-labelledby="careerManagementDropdown">
                         <li><h6 class="dropdown-header">Job Applications</h6></li>
                         <li><a class="dropdown-item" href="{% url 'manage_applications' %}">
-                            <i class="fas fa-tasks me-2"></i>Manage Applications
+                            <i class="fas fa-tasks"></i>Manage Applications
                         </a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">Admin</h6></li>
                         {% if user.is_superuser %}
                         <li><a class="dropdown-item" href="/admin/career/job/" target="_blank">
-                            <i class="fas fa-briefcase me-2"></i>Manage Jobs
+                            <i class="fas fa-briefcase"></i>Manage Jobs
                         </a></li>
                         <li><a class="dropdown-item" href="/admin/career/jobapplication/" target="_blank">
-                            <i class="fas fa-file-alt me-2"></i>All Applications
+                            <i class="fas fa-file-alt"></i>All Applications
                         </a></li>
                         <li><a class="dropdown-item" href="/admin/" target="_blank">
-                            <i class="fas fa-cog me-2"></i>Admin Panel
+                            <i class="fas fa-cog"></i>Admin Panel
                         </a></li>
                         {% endif %}
                     </ul>
@@ -288,31 +284,31 @@
                     {% endif %}
                     
                     <!-- User Profile Dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user me-2"></i>
+                    <li class="nav-item dropdown dropdown-profile">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                            <i class="fas fa-user-circle me-1"></i>
                             {{ user.username }}
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
                             <li>
-                                <div class="dropdown-header">
+                                <div class="dropdown-header profile-header">
                                     <strong>{{ user.get_full_name|default:user.username }}</strong>
-                                    <div class="text-muted small">{{ user.email }}</div>
+                                    <div class="profile-email">{{ user.email }}</div>
                                 </div>
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{% url 'profile' %}">
-                                <i class="fas fa-user me-2"></i>My Profile
+                                <i class="fas fa-user"></i>My Profile
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'password_change' %}">
-                                <i class="fas fa-key me-2"></i>Change Password
+                                <i class="fas fa-key"></i>Change Password
                             </a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                <form method="post" action="{% url 'logout' %}" class="dropdown-form">
                                     {% csrf_token %}
-                                    <button type="submit" class="dropdown-item text-danger" style="border: none; background: none; width: 100%; text-align: left;">
-                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    <button type="submit" class="dropdown-item dropdown-item-logout">
+                                        <i class="fas fa-sign-out-alt"></i>Logout
                                     </button>
                                 </form>
                             </li>
@@ -321,98 +317,156 @@
                 {% else %}
                     <!-- <li class="nav-item"><a class="nav-link" href="{% url 'auth' %}"> Blog</a></li> -->
                 {% endif %}
+                <li class="nav-item d-none d-lg-block ms-2">
+                    <a href="{% url 'contact' %}" class="btn-quote">Get a Quote</a>
+                </li>
             </ul>
+            <a href="{% url 'contact' %}" class="btn-quote btn-quote-nav d-lg-none mt-3">Get a Quote</a>
         </div>
     </div>
 </nav>
 
+<!-- Hero Block (full-width, home page) -->
+{% block hero %}{% endblock %}
+
 <!-- Main Content -->
-<div class="container mt-4">
+<div class="{% block content_wrapper_class %}container mt-4{% endblock %}">
   {% block content %}{% endblock %}
 </div>
 
-<!-- News & Updates Section -->
+<!-- Home Page Sections -->
 {% if request.resolver_match.url_name == 'home' %}
-<section class="news-section" id="newsSection">
+
+<!-- News & Testimonials Section -->
+<section class="news-testimonials-section">
   <div class="container">
-    <h4 class="partners-title text-white">News & Updates</h4>
-    {% if events %}
     <div class="row">
-      <div class="col-lg-8">
-        <div class="card main-news-card mb-4">
-          <div class="row g-0">
-            <div class="col-md-6">
-              {% if events.0.image and events.0.image.url %}
-                <img src="{{ events.0.image.url }}" class="img-fluid main-news-img" alt="{{ events.0.title }}">
+      <div class="col-lg-7 mb-5 mb-lg-0">
+        <div class="column-header">
+          <h3>Latest Event Done &amp; Updates</h3>
+          <a href="{% url 'events' %}">View all news <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        {% if events %}
+          {% for event in events|slice:":3" %}
+          <div class="news-card-prestige">
+            <div class="news-thumb">
+              {% if event.image and event.image.url %}
+                <img src="{{ event.image.url }}" alt="{{ event.title }}">
               {% else %}
-                <div class="main-news-placeholder p-5 text-center"><i class="fas fa-image fa-3x"></i><p>No Image</p></div>
+                <img src="{% static 'images/news_bg.jpg' %}" alt="{{ event.title }}">
               {% endif %}
             </div>
-            <div class="col-md-6">
-              <div class="card-body p-4">
-                <h5 class="card-title">{{ events.0.title }}</h5>
-                <p class="card-text">{{ events.0.description|truncatewords:30 }}</p>
-                <p class="text-muted"><small>{{ events.0.date|date:"Y-m-d H:i" }}</small></p>
-                <a href="{% url 'events' %}" class="btn read-all-news">Read More</a>
-              </div>
+            <div>
+              <div class="news-date">{{ event.date|date:"M d, Y" }}</div>
+              <h5>{{ event.title }}</h5>
+              <p>{{ event.description|striptags|truncatewords:25 }}</p>
+              <a href="{% url 'events' %}" class="read-more-link">Read More <i class="fas fa-arrow-right"></i></a>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="col-lg-4">
-        <div class="news-sidebar">
-          <h4 class="sidebar-title">Recent Updates</h4>
-          {% for event in events|slice:"1:4" %}
-          <div class="news-item">
-            <a href="{% url 'events' %}" class="text-decoration-none">
-              <h6 class="news-title">{{ event.title }}</h6>
-              <p class="news-date"><small>{{ event.date|date:"Y-m-d" }}</small></p>
-            </a>
-          </div>
           {% endfor %}
-          <div class="text-center mt-3"><a href="{% url 'events' %}" class="text-decoration-none">View All Updates <i class="fas fa-arrow-right ms-1"></i></a></div>
+        {% else %}
+          <p class="text-muted">No news updates yet. Check back soon!</p>
+        {% endif %}
+      </div>
+      <div class="col-lg-5">
+        <div class="column-header">
+          <h3>Video Testimonials</h3>
+          <a href="{% url 'about' %}">View all</a>
+        </div>
+        <div class="video-feedback-container home-video-testimonials">
+          {% if video_feedbacks %}
+            <div id="homeVideoCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                {% for video in video_feedbacks %}
+                <button type="button" data-bs-target="#homeVideoCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %} aria-label="Video {{ forloop.counter }}"></button>
+                {% endfor %}
+              </div>
+              <div class="carousel-inner">
+                {% for video in video_feedbacks %}
+                  <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="testimonial-card-prestige video-testimonial-card">
+                      <div class="testimonial-video-area">
+                        {% if video.video_file %}
+                          <video controls {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
+                            <source src="{{ video.video_file.url }}" type="video/mp4">
+                          </video>
+                        {% elif video.thumbnail %}
+                          <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}">
+                        {% else %}
+                          <img src="{% static 'images/customer_2.jpg' %}" alt="{{ video.title }}">
+                        {% endif %}
+                      </div>
+                      <div class="testimonial-body">
+                        <div class="testimonial-stars">
+                          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <blockquote>{{ video.title }}</blockquote>
+                        <div class="testimonial-author">{{ video.customer_name }}</div>
+                        <div class="testimonial-role">{{ video.customer_position }}</div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              <div class="d-flex justify-content-center gap-2 mt-3">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-target="#homeVideoCarousel" data-bs-slide="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-target="#homeVideoCarousel" data-bs-slide="next"><i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          {% else %}
+            <div class="testimonial-card-prestige text-center py-5">
+              <i class="fas fa-video fa-3x mb-3" style="color: var(--prestige-gold);"></i>
+              <p class="text-muted mb-0">No video testimonials available yet.</p>
+            </div>
+          {% endif %}
         </div>
       </div>
     </div>
-    {% else %}
-    <p class="text-center">No new events yet.</p>
-    {% endif %}
   </div>
 </section>
 
-<!-- Our Clientele Section -->
-<section class="clientele-section">
+<!-- Stats Bar -->
+<section class="stats-section">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-5 mb-5 mb-lg-0">
-        <div class="clientele-image-container position-relative">
-          <img src="{% static 'images/client-2.jpg' %}" alt="Our Clientele" class="clientele-img rounded shadow">
-          <div class="experience-badge"><span class="years d-block fs-1 fw-bold">1+</span><span class="text">Year of Excellence</span></div>
-        </div>
+    <div class="row">
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Years Experience</div>
       </div>
-      <div class="col-lg-7">
-        <h4 class="section-title">OUR CLIENTELE</h4>
-        <p class="section-intro text-center mb-4">We proudly serve a diverse range of prestigious clients across various sectors, delivering exceptional event management services tailored to each organization's unique needs.</p>
-        <div class="clientele-list">
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-running category-icon"></i><h4 class="category-title mb-0">Sports Events</h4></div><p class="category-description mt-2">League championships & tournaments</p></div>
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-university category-icon"></i><h4 class="category-title mb-0">Banks and Financial Institutions</h4></div></div>
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-globe-americas category-icon"></i><h4 class="category-title mb-0">Multinational Companies</h4></div></div>
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-landmark category-icon"></i><h4 class="category-title mb-0">Government Organizations & NGOs</h4></div></div>
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-graduation-cap category-icon"></i><h4 class="category-title mb-0">Educational Institutions</h4></div></div>
-          <div class="clientele-category"><div class="category-header"><i class="fas fa-building category-icon"></i><h4 class="category-title mb-0">Private & Public Sector Businesses</h4></div></div>
-        </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-glass-cheers"></i></div>
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Events Completed</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Trained Officers</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-award"></i></div>
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Awards Won</div>
       </div>
     </div>
   </div>
 </section>
+
 {% endif %}
 
-<!-- Customer Feedback Section -->
-<section class="feedback-section">
+<!-- Customer Feedback Section (hidden on home, events, royal shield, careers, contact & services) -->
+{% if request.resolver_match.url_name != 'home' and '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' %}
+<section class="feedback-section feedback-section--text-only">
   <div class="container">
-    <h4 class="partners-title text-white mt-0">Customer's Feedback</h4>
-    <div class="row">
-      <div class="col-lg-6">
+    <h4 class="partners-title mt-0">Customer's Feedback</h4>
+    <div class="row justify-content-center">
+      <div class="col-12 feedback-carousel-wrap">
         <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel">
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#feedbackCarousel" data-bs-slide-to="0" class="active"></button>
@@ -428,92 +482,51 @@
           <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
         </div>
       </div>
-      <div class="col-lg-6">
-        <h6 class="text-center mb-3">Video Testimonials</h6>
-        <div class="video-feedback-container">
-          {% if video_feedbacks %}
-            <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                {% for video in video_feedbacks %}
-                  {% if video.is_active %}
-                  <div class="carousel-item {% if forloop.first %}active{% endif %}">
-                    <div class="video-feedback-card">
-                      <div class="video-container">
-                        {% if video.video_file %}
-                          <video controls {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
-                            <source src="{{ video.video_file.url }}" type="video/mp4">
-                          </video>
-                        {% endif %}
-                      </div>
-                      <div class="video-details p-3"><h6>{{ video.title }}</h6><p>{{ video.customer_name }}</p></div>
-                    </div>
-                  </div>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </div>
-          {% else %}
-            <div class="text-center py-5"><i class="fas fa-video fa-3x mb-3"></i><p>No video testimonials available yet.</p></div>
-          {% endif %}
-        </div>
-      </div>
     </div>
-  </div>
-</section>
-
-{% if request.resolver_match.url_name == 'home' %}
-<!-- Why Choose Section -->
-<section class="why-choose-section">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-7">
-        <h4 class="section-title">WHY WE'RE YOUR BEST CHOICE</h4>
-        <p class="highlight-text">Expert VIP guest management, guided by exceptional etiquette and respect for diverse cultures</p>
-        <div class="features-list">
-          <div class="feature-item"><i class="fas fa-language feature-icon"></i><div class="feature-content"><h4>Multilingual Team</h4><p>Our officers speak Arabic, English, French, Swahili, & Spanish, ensuring smooth communication with diverse guests</p></div></div>
-          <div class="feature-item"><i class="fas fa-award feature-icon"></i><div class="feature-content"><h4>Proven Track Record</h4><p>Proven track record in managing high-profile events with precision and professionalism</p></div></div>
-          <div class="feature-item"><i class="fas fa-graduation-cap feature-icon"></i><div class="feature-content"><h4>Expert Training</h4><p>Our ushers and protocol officers are trained by experts from the UN Headquarters</p></div></div>
-          <div class="feature-item"><i class="fas fa-users feature-icon"></i><div class="feature-content"><h4>Dedicated Team</h4><p>We operate with a well-structured team of 100 trained officers and 40 dedicated volunteers</p></div></div>
-        </div>
-      </div>
-      <div class="col-lg-5">
-        <div class="image-stack">
-          <img src="{% static 'images/our_clientele.jpg' %}" alt="VIP Event Management" class="img-stack-main rounded shadow">
-          <img src="{% static 'images/services.jpg' %}" alt="Team Training" class="img-stack-secondary rounded shadow">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Gallery Section -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="text-center mb-4"><h4 class="partners-title">Our Gallery</h4><p>Explore moments from our recent events and activities</p></div>
-    <div class="row g-4">
-      {% for image in gallery_images|slice:":6" %}
-      <div class="col-md-4">
-        <div class="gallery-item">
-          <div class="gallery-img-container">
-            {% if image.image and image.image.url %}
-              <img src="{{ image.image.url }}" class="gallery-img" alt="{{ image.title }}">
-            {% endif %}
-            <div class="gallery-overlay">
-              <div class="gallery-info"><h5>{{ image.title }}</h5><a href="{{ image.image.url }}" class="btn btn-light btn-sm" data-lightbox="gallery">View</a></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {% empty %}
-      <div class="col-12 text-center"><p>Gallery images will appear here.</p></div>
-      {% endfor %}
-    </div>
-    <div class="text-end mt-4"><a href="{% url 'gallery' %}" class="btn read-all-news"><i class="fas fa-images me-2"></i>View Full Gallery</a></div>
   </div>
 </section>
 {% endif %}
 
-<!-- Partners Section with Carousel (Right to Left, 4 per slide) -->
+<!-- Gallery Section (hidden on events, royal shield, careers, contact & services) -->
+{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' and request.resolver_match.url_name != 'gallery' %}
+{% if gallery_images %}
+<section class="gallery-section">
+  <div class="container">
+    <div class="events-done-header gallery-section__header">
+      <div>
+        <div class="section-label">Moments Captured</div>
+        <h2 class="section-heading section-heading-light">Our Gallery</h2>
+      </div>
+      <a href="{% url 'gallery' %}" class="btn-outline-gold">View Full Gallery</a>
+    </div>
+    <div class="row g-3">
+      {% for image in gallery_images|slice:":8" %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="{% url 'gallery' %}" class="text-decoration-none">
+          <div class="event-portfolio-card gallery-portfolio-card">
+            {% if image.image and image.image.url %}
+              <img src="{{ image.image.url }}" alt="{{ image.title }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'images/services.jpg' %}" alt="{{ image.title }}" loading="lazy">
+            {% endif %}
+            <div class="event-portfolio-overlay">
+              <h5>{{ image.title }}</h5>
+              <div class="event-portfolio-links">
+                <span>View More <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+<!-- Partners Section (hidden on events, royal shield, careers, contact & services) -->
+{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' %}
 <section class="partners-section">
   <div class="container">
     <h4 class="partners-title">Our Trusted Clients</h4>
@@ -525,53 +538,72 @@
     <div class="carousel-dots" id="partnerDots"></div>
   </div>
 </section>
+{% endif %}
 
 <!-- Footer -->
 <footer>
   <div class="container">
     <div class="row">
-      <div class="col-md-3">
-        <h5 class="footer-title"><i class="fas fa-crown me-2"></i>The Royal Hosts</h5>
-        <p>Crafting excellence — Inspiring prestige in every event we manage.</p>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="footer-brand-logo">
+          <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts">
+          <span>The Royal Hosts</span>
+        </div>
+        <p>Crafting excellence — inspiring prestige in every event we manage. Premier protocol and event management services across Tanzania.</p>
         <div class="social-links">
           <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
           <a href="https://wa.me/+255693310234" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.instagram.com/the_royal_hosts_tz" class="social-icon"><i class="fab fa-instagram"></i></a>
           <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-lg-2 col-md-6 mb-4">
         <h5 class="footer-title">Quick Links</h5>
         <ul class="footer-links">
-          <li><a href="{% url 'home' %}"><i class="fas fa-home me-2"></i>Home</a></li>
-          <li><a href="{% url 'services' %}"><i class="fas fa-concierge-bell me-2"></i>Services</a></li>
-          <li><a href="{% url 'about' %}"><i class="fas fa-info-circle me-2"></i>About Us</a></li>
-          <li><a href="{% url 'events' %}"><i class="fas fa-calendar-alt me-2"></i>Events</a></li>
-          <li><a href="{% url 'contact' %}"><i class="fas fa-phone me-2"></i>Contact</a></li>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'events' %}">Events Done</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'career_home' %}">Careers</a></li>
+          <li><a href="{% url 'royal_shield' %}">Royal Shield Security</a></li>
         </ul>
       </div>
-      <div class="col-md-3">
+      <div class="col-lg-2 col-md-6 mb-4">
         <h5 class="footer-title">Our Services</h5>
         <ul class="footer-links">
-          <li><a href="{% url 'services' %}"><i class="fas fa-briefcase me-2"></i>Corporate Events</a></li>
-          <li><a href="{% url 'services' %}"><i class="fas fa-glass-cheers me-2"></i>Private Parties</a></li>
-          <li><a href="{% url 'services' %}"><i class="fas fa-music me-2"></i>Concerts & Shows</a></li>
-          <li><a href="{% url 'services' %}"><i class="fas fa-trophy me-2"></i>Sports Events</a></li>
-          <li><a href="{% url 'services' %}"><i class="fas fa-ring me-2"></i>Weddings</a></li>
+          <li><a href="{% url 'services' %}">Protocol Management</a></li>
+          <li><a href="{% url 'services' %}">Corporate Events</a></li>
+          <li><a href="{% url 'services' %}">VIP Handling</a></li>
+          <li><a href="{% url 'services' %}">Sports Events</a></li>
+          <li><a href="{% url 'services' %}">Conferences &amp; AGMs</a></li>
         </ul>
       </div>
-      <div class="col-md-3">
-        <h5 class="footer-title">Contact Info</h5>
-        <div class="contact-info mb-2"><i class="fas fa-map-marker-alt me-2"></i>Mdafiri St, Sinza-Dar es Salaam</div>
-        <div class="contact-info mb-2"><i class="fas fa-phone me-2"></i>+255 693 310 234</div>
-        <div class="contact-info mb-2"><i class="fas fa-envelope me-2"></i>info@theroyalhosts.co.tz</div>
-        <div class="contact-info"><i class="fas fa-clock me-2"></i>Mon - Fri: 8:00 AM - 6:00 PM</div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="footer-title">Contact Us</h5>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Mdafiri St, Sinza-Dar es Salaam, Tanzania</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+255 693 310 234</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@theroyalhosts.co.tz</span></div>
+        <div class="footer-contact-item"><i class="fas fa-globe"></i><span>www.theroyalhosts.co.tz</span></div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="footer-title">Newsletter</h5>
+        <p>Subscribe to get our latest news and updates.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+          <button type="submit">Subscribe</button>
+        </form>
       </div>
     </div>
-    <div class="copyrights mt-4 pt-3 border-top border-secondary">
-      <div class="row">
-        <div class="col-md-6">© {% now "Y" %} The Royal Hosts - All rights reserved.</div>
-        <div class="col-md-6 text-md-end"><a href="#" class="text-decoration-none text-gold">Developed with </a> <a href="#" class="text-decoration-none text-gold">❤️ by Samson</a></div>
+    <div class="copyrights">
+      <div class="row align-items-center">
+        <div class="col-md-6">© {% now "Y" %} The Royal Hosts — All rights reserved.</div>
+        <div class="col-md-6 text-md-end">
+          <a href="#">Privacy Policy</a>
+          <span class="mx-2">|</span>
+          <a href="#">Terms &amp; Conditions</a>
+        </div>
       </div>
     </div>
   </div>
@@ -753,6 +785,121 @@ window.addEventListener('scroll', () => {
 // WhatsApp button
 document.getElementById('whatsappChatButton')?.addEventListener('click', () => window.open('https://wa.me/255693310234?text=Hello%20The%20Royal%20Hosts', '_blank'));
 
+// Desktop navbar: open dropdowns on hover
+(function () {
+  const nav = document.getElementById('main-navbar');
+  if (!nav) return;
+
+  const mq = window.matchMedia('(min-width: 992px)');
+
+  function setDropdownOpen(dropdown, open) {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    dropdown.classList.toggle('show', open);
+    toggle?.classList.toggle('show', open);
+    menu?.classList.toggle('show', open);
+    toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function bindHoverDropdowns() {
+    nav.querySelectorAll('.nav-item.dropdown').forEach((dropdown) => {
+      if (dropdown.dataset.hoverBound === '1') return;
+      dropdown.dataset.hoverBound = '1';
+
+      let closeTimer;
+
+      dropdown.addEventListener('mouseenter', () => {
+        if (!mq.matches) return;
+        clearTimeout(closeTimer);
+        nav.querySelectorAll('.nav-item.dropdown').forEach((item) => {
+          if (item !== dropdown) setDropdownOpen(item, false);
+        });
+        setDropdownOpen(dropdown, true);
+      });
+
+      dropdown.addEventListener('mouseleave', () => {
+        if (!mq.matches) return;
+        closeTimer = setTimeout(() => setDropdownOpen(dropdown, false), 120);
+      });
+    });
+  }
+
+  bindHoverDropdowns();
+  mq.addEventListener('change', () => {
+    nav.querySelectorAll('.nav-item.dropdown').forEach((dropdown) => setDropdownOpen(dropdown, false));
+    bindHoverDropdowns();
+  });
+})();
+
+// Mobile navbar: overlay, close button, auto-dismiss on link click
+(function () {
+  const navCollapse = document.getElementById('nav');
+  const overlay = document.getElementById('mobileMenuOverlay');
+  const toggler = document.getElementById('navbarToggler');
+  const closeBtn = document.getElementById('closeMobileNav');
+  const mqMobile = window.matchMedia('(max-width: 991.98px)');
+
+  if (!navCollapse) return;
+
+  function isMobileNav() {
+    return mqMobile.matches;
+  }
+
+  function setMenuOpen(open) {
+    const shouldOpen = open && isMobileNav();
+    navCollapse.classList.toggle('show', shouldOpen);
+    document.body.classList.toggle('mobile-nav-open', shouldOpen);
+    if (overlay) {
+      overlay.classList.toggle('active', shouldOpen);
+      overlay.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    }
+    if (toggler) {
+      toggler.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      toggler.classList.toggle('is-open', shouldOpen);
+    }
+  }
+
+  function closeMobileNav() {
+    if (isMobileNav()) setMenuOpen(false);
+  }
+
+  function toggleMobileNav() {
+    if (!isMobileNav()) return;
+    setMenuOpen(!navCollapse.classList.contains('show'));
+  }
+
+  toggler?.addEventListener('click', (event) => {
+    if (!isMobileNav()) return;
+    event.preventDefault();
+    toggleMobileNav();
+  });
+
+  closeBtn?.addEventListener('click', closeMobileNav);
+  overlay?.addEventListener('click', closeMobileNav);
+
+  navCollapse.addEventListener('click', (event) => {
+    if (!isMobileNav()) return;
+
+    const link = event.target.closest('a.nav-link:not(.dropdown-toggle), a.dropdown-item, a.btn-quote-nav');
+    if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
+      closeMobileNav();
+    }
+  });
+
+  navCollapse.addEventListener('submit', () => {
+    if (isMobileNav()) closeMobileNav();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMobileNav();
+  });
+
+  mqMobile.addEventListener('change', () => {
+    if (!isMobileNav()) setMenuOpen(false);
+  });
+})();
+
 </script>
+{% block extra_js %}{% endblock %}
 </body>
 </html>

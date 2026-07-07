@@ -9,7 +9,7 @@ from .forms import ContactForm
 
 
 def homepage(request):
-    latest_events = Event.objects.order_by('-date')[:5]
+    latest_events = Event.objects.order_by('-date')[:6]
     return render(request, 'home/index.html', {
         'events': latest_events
     })

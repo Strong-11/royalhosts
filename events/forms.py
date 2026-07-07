@@ -44,7 +44,13 @@ class VideoFeedbackForm(forms.ModelForm):
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['title', 'description', 'image']
+        fields = ['title', 'description', 'location', 'image']
+        widgets = {
+            'location': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'e.g. Dar es Salaam, Tanzania',
+            }),
+        }
 
     def clean_image(self):
         image = self.cleaned_data.get('image')
@@ -75,12 +81,15 @@ class EventEditForm(forms.ModelForm):
     
     class Meta:
         model = Event
-        fields = ['title', 'description', 'image']
-    
+        fields = ['title', 'description', 'location', 'image']
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Make image field not required for editing
         self.fields['image'].required = False
+        self.fields['location'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'e.g. Dar es Salaam, Tanzania',
+        })
     
     def clean(self):
         cleaned_data = super().clean()

@@ -1,29 +1,17 @@
 {% extends "base.html" %}
+{% block content_wrapper_class %}{% endblock %}
 {% block content %}
 {% load static %}
-<style>
-  #contact-section {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-    url('{% static "images/sarah.jpg" %}');
-    background-size: cover;
-    background-position: center center;
-    object-position:top;
-    background-attachment: fixed;
-    padding: 75px 0;
-    margin-top: 0px;
-    color: white;
-    position: relative;
-  }
-</style>
 
-<!-- Contact Header -->
-<div class="row mb-2" id="contact-section">
-  <div class="col-12 text-center">
-    <h4 class="section-title text-white">Contact Us</h4>
-    <p class="lead text-center">Feel Free to Talk with Us!!</p>
+<section class="page-hero page-hero--contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-heading">Contact Us</h2>
+    <p>Feel free to reach out — we'd love to hear about your next event</p>
   </div>
-</div>
-<div class="container">
+</section>
+
+<div class="container pb-5">
   <!-- Contact Form -->
   <div class="contact-form-container">
      <h6 class="partners-title">How can we help you?</h6>

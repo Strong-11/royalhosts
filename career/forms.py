@@ -44,6 +44,15 @@ class JobSeekerRegistrationForm(UserCreationForm):
         self.fields['password2'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Confirm password'})
         
         self.fields['username'].help_text = None
+        self.fields['email'].required = False
+        self.fields['email'].widget = forms.HiddenInput()
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        username = cleaned_data.get('username')
+        if username and not cleaned_data.get('email'):
+            cleaned_data['email'] = username
+        return cleaned_data
     
     def clean_email(self):
         email = self.cleaned_data.get('email')
@@ -71,7 +80,7 @@ class JobSeekerRegistrationForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
 
-        user.email = self.cleaned_data['email']
+        user.email = self.cleaned_data['email'] or self.cleaned_data['username']
         user.username = self.cleaned_data['username']
         
         if commit:
@@ -149,12 +158,12 @@ class JobSearchForm(forms.Form):
     category = forms.ModelChoiceField(
         queryset=JobCategory.objects.all(), 
         required=False,
-        widget=forms.Select(attrs={'class': 'form-control'})
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
     job_type = forms.ChoiceField(
         choices=[('', 'All Types')] + Job.JOB_TYPES, 
         required=False,
-        widget=forms.Select(attrs={'class': 'form-control'})
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
     location = forms.CharField(
         required=False, 

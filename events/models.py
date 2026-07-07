@@ -57,6 +57,7 @@ class VideoFeedback(models.Model):
 class Event(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
+    location = models.CharField(max_length=200, blank=True, help_text='City, venue, or country where the event took place')
     image = models.ImageField(upload_to='events/')
     date = models.DateTimeField(auto_now_add=True)
     uploaded_by = models.ForeignKey(User, on_delete=models.CASCADE)

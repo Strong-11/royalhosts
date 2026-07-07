@@ -1,666 +1,278 @@
+{% extends "base.html" %}
 {% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/royal-shield.css' %}">
+{% endblock %}
+
+{% block content_wrapper_class %}{% endblock %}
+
+{% block hero %}
+<section class="rs-hero">
+  <div class="hero-content">
+    <div class="shield-icon"><i class="fas fa-shield-alt"></i></div>
+    <h1>Royal Shield Security</h1>
+    <p class="rs-tagline">Worth of Trust and Confidence</p>
+    <p>Premium security solutions for hotels, institutions, and organizations. 24/7 protection with elite personnel and advanced technology.</p>
+    <div class="hero-buttons">
+      <a href="{% url 'contact' %}" class="btn-gold"><i class="fas fa-phone-alt me-2"></i>Request Security Audit</a>
+      <a href="tel:+255693310234" class="btn-outline-white"><i class="fas fa-exclamation-circle me-2"></i>Emergency Call</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
 {% block content %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>The Royal Hosts - Royal Shield Security</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png'%}">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/style.css'%}">
-  <link rel="stylesheet" href="{% static 'css/custom.css'%}">
-  <style>
-    .about-image {
-    position: relative;
-    overflow: hidden;
-    height: 400px;
-    border-radius: 10px 10px 0 0;
-}
 
-.about-image img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-}
-  </style>
-</head>
-<!-- Loading Spinner -->
-  <div id="loading-spinner">
-    <div class="spinner-border" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
-  </div>
-  
-<body class="security-page">
-<!-- Top Navbar -->
-<div class="top-navbar" id="topNavbar">
+<!-- Emergency Bar -->
+<div class="rs-emergency-bar">
   <div class="container">
     <div class="row align-items-center">
-      <!-- Social Media Links (Left) -->
-      <div class="col-md-3">
-        <div class="social-icons">
-          <a href=""><i class="fab fa-facebook-f"></i></a>
-          <a href=""><i class="fab fa-twitter"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href=""><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
-      
-      <!-- Marquee Text (Center) -->
-      <div class="col-md-3">
-        <div class="marquee-container">
-          <marquee behavior="scroll" direction="left" scrollamount="2" class="marquee-text text-dark">
-            🔒 Royal Shield Security: Premium Security Solutions for Hotels & Organizations | Emergency: +255 693 310 234 🔒
-          </marquee>
-        </div>
-      </div>
-      
-      <!-- Contact Info & Search (Right) -->
-      <div class="col-md-6 text-end">
-        <div class="contact-info d-inline-block me-3">
-          <a href="{% url 'contact' %}">
-            <i class="fas fa-shield-alt"></i> royalshield@theroyalhosts.co.tz
-          </a>
-        </div>
-        <div class="contact-info d-inline-block me-3">
-          <a href="tel:+255693310234">
-            <i class="fas fa-phone"></i> +255 693 310 234
-          </a>
-        </div>
-        <div class="search-form d-inline-block mt-2">
-          <form class="d-flex">
-            <input class="form-control form-control-sm" type="search" placeholder="Search security services..." aria-label="Search">
-            <button class="btn" type="submit">
-              <i class="fas fa-search"></i>
-            </button>
-          </form>
-        </div>
-      </div>
+    <div class="col-md-8">
+      <h4><i class="fas fa-exclamation-triangle me-2"></i>24/7 Emergency Response</h4>
+      <p>Immediate security assistance available. Our rapid response team is always ready.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <a href="tel:+255693310234" class="btn-gold">Emergency: +255 693 310 234</a>
+    </div>
     </div>
   </div>
 </div>
 
-<!-- Main Navbar -->
-<nav class="navbar navbar-expand-sm navbar-dark" id="main-navbar" style="background: var(--gradient-dark);">
-  <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}">
-        <div class="d-flex align-items-center">
-            <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts" class="navbar-logo">
-            <div class="d-flex flex-column ms-2">
-            <span class="navbar-subtext" style="color: var(--gold); font-weight: 700; font-size: 1rem;">ROYAL SHIELD SECURITY</span>
-            </div>
-        </div>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'events' %}">Events</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'career_home' %}">Careers</a></li>
-        <li class="nav-item"><a class="nav-link active" href="{% url 'royal_shield' %}">Royal Shield Security</a></li>
-        {% if user.is_staff %}
-        <!-- Add security management dropdown for staff -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="securityDropdown" role="button" data-bs-toggle="dropdown">
-            <i class="fas fa-user-shield me-1"></i>Security Admin
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#"><i class="fas fa-clipboard-list me-2"></i>Security Reports</a></li>
-            <li><a class="dropdown-item" href="#"><i class="fas fa-user-clock me-2"></i>Staff Management</a></li>
-            <li><a class="dropdown-item" href="#"><i class="fas fa-camera me-2"></i>Surveillance</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>System Settings</a></li>
-          </ul>
-        </li>
-        {% endif %}
-        <!-- Existing user authentication dropdowns -->
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- Hero Section -->
-<section class="security-hero text-center fade-in">
-  <div class="container">
-    <div class="shield-icon">
-      <i class="fas fa-shield-alt"></i>
-    </div>
-    <h1 class="hero-title">ROYAL SHIELD SECURITY</h1>
-    <h5 class="section-titles">Worth Of Trust And Confidence</h5>
-    <p class="hero-subtitle">Premium Security Solutions for Hotels, Institutions, and Organizations. 24/7 Protection with Elite Security Personnel and Advanced Technology.</p>
-    <div class="mt-4 btn-btn">
-      <a href="{% url 'contact'%}" class="btn-sm read-all-news me-2">
-        <i class="fas fa-phone-alt me-2"></i>Request Security Audit
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Emergency Alert -->
-<div class="container mt-4">
-  <div class="emergency-alert">
-    <div class="row align-items-center">
-      <div class="col-md-8">
-        <h4 class="mb-2"><i class="fas fa-exclamation-triangle me-2"></i>24/7 EMERGENCY RESPONSE</h4>
-        <p class="mb-0">Immediate security assistance available. Our rapid response team is always ready.</p>
-      </div>
-      <div class="col-md-4 text-end">
-        <a href="tel:+255693310234" class="btn-security">
-          <i class="fas fa-phone me-2"></i>EMERGENCY CALL
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
 <!-- About Section -->
-<section class="about-section py-5 fade-in" style="background-color: #f8f9fa;">
+<section class="rs-section rs-section-light">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-title">About Royal Shield Security</h2>
-      <p class="lead text-center" style="max-width: 800px; margin: 0 auto; color: #555;">
-        Worth Of Trust And Confidence - A Division of The Royal Hosts
-      </p>
-    </div>
-
-    <div class="row g-4">
-      <!-- Who We Are Card -->
-      <div class="col-lg-6">
-        <div class="about-card">
-          <div class="about-image">
-            <img src="{% static 'images/s8.jpg' %}" alt="Royal Shield Security Team" class="img-fluid">
-          </div>
-          <div class="about-content">
-            <div class="icon-container">
-              <div class="icon-circle">
-                <i class="fas fa-shield-alt"></i>
-              </div>
-            </div>
-            <h3 class="text-center">About Royal Shield Security</h3>            
-            <p><strong>Royal Shield Security</strong> is our specialized security division, established to provide comprehensive protection solutions for our clients' events, venues, and organizations. Born from years of experience in managing high-profile events, we recognized the critical need for professional, reliable security services that match the excellence of our event management.</p>
-            <p>With the same dedication to detail and commitment to excellence that defines The Royal Hosts, our security division brings:</p>
-            <ul class="text-dark">
-              <li><strong>Event Security Expertise:</strong> Leveraging our extensive event management experience to provide security that complements rather than disrupts your events</li>
-              <li><strong>Integrated Solutions:</strong> Seamlessly combining security with event logistics for comprehensive protection</li>
-              <li><strong>Hospitality Focus:</strong> Security personnel trained in hospitality protocols for hotel and resort environments</li>
-              <li><strong>Client-Centric Approach:</strong> Customized security plans tailored to each client's specific needs</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Our Mission Card -->
-      <div class="col-lg-6">
-        <div class="about-card">
-          <div class="about-image">
-            <img src="{% static 'images/s10.jpg' %}" alt="Security Mission" class="img-fluid">
-          </div>
-          <div class="about-content">
-            <div class="icon-container">
-              <div class="icon-circle">
-                <i class="fas fa-bullseye"></i>
-              </div>
-            </div>
-            <h3 class="text-center">Our Mission & Vision</h3>
-            
-            <h5 class="mt-4" style="color: var(--dark-blue);">Mission</h5>
-            <p>To provide exceptional security solutions that protect people, property, and assets while maintaining the highest standards of professionalism, integrity, and customer service. We aim to create secure environments where businesses can thrive, events can proceed smoothly, and individuals can feel protected.</p>
-            
-            <h5 class="mt-4" style="color: var(--dark-blue);">Vision</h5>
-            <p>To become Tanzania's most trusted security service provider, recognized for innovation, reliability, and excellence in both event security and institutional protection. We envision a future where every organization in East Africa considers Royal Shield Security their first choice for comprehensive protection.</p>
-            
-            <h5 class="mt-4" style="color: var(--dark-blue);">Our Core Values</h5>
-            <ul class=" text-dark">
-              <li><strong>Integrity & Partnership:</strong> Operating with honesty and transparency in all our dealings, and Working collaboratively with clients to achieve their security goals.</li>
-              <li><strong>Excellence & Professionalism:</strong> Maintaining the highest standards in training, equipment, and service delivery, and Presenting a polished, competent image at all times.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Why Choose Us Section -->
-    <div class="row mt-5">
-      <div class="col-12">
-        <div class="about-card">
-          <div class="about-content">
-            <h4 class="section-title mb-4">Why Choose Royal Shield Security?</h4>
-            <div class="row">
-              <div class="col-md-4 mb-4">
-                <div class="text-center">
-                  <div class="icon-circle mb-3" style="margin: 0 auto;">
-                    <i class="fas fa-calendar-check"></i>
-                  </div>
-                  <h5 class="text-dark">Event Security Specialists</h5>
-                  <p>Born from Tanzania's premier event management company, we understand event dynamics and security requirements better than anyone.</p>
-                </div>
-              </div>
-              <div class="col-md-4 mb-4">
-                <div class="text-center">
-                  <div class="icon-circle mb-3" style="margin: 0 auto;">
-                    <i class="fas fa-hotel"></i>
-                  </div>
-                  <h5 class="text-dark">Hospitality Expertise</h5>
-                  <p>Our personnel are trained in hospitality protocols, ensuring security that enhances rather than detracts from the guest experience.</p>
-                </div>
-              </div>
-              <div class="col-md-4 mb-4">
-                <div class="text-center">
-                  <div class="icon-circle mb-3" style="margin: 0 auto;">
-                    <i class="fas fa-users-cog"></i>
-                  </div>
-                  <h5 class="text-dark">Integrated Solutions</h5>
-                  <p>We offer comprehensive security packages that can be seamlessly integrated with other Royal Hosts services for complete event solutions.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Services Section -->
-<section id="services" class="py-5 slide-in-left">
-  <div class="container" style="position: relative; z-index: 2;">
-    <div class="text-center mb-5">
-      <h4 class="mb-3 section-title text-white">Our Security Services</h4>
-      <p class="lead" style="color: white; max-width: 800px; margin: 0 auto;">
-        Comprehensive security solutions tailored for hospitality and institutional sectors
-      </p>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-heading">About Royal Shield Security</h2>
+      <p class="text-muted mx-auto" style="max-width: 720px;">A division of The Royal Hosts — worth of trust and confidence</p>
     </div>
     <div class="row g-4">
-      <!-- Hotel Security -->
-      <div class="col-lg-4 col-md-6">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-hotel"></i>
-          </div>
-          <h3 class="service-title text-center">Hotel & Resort Security</h3>
-          <p class="text-unmuted mb-4 text-dark">Complete security management for hospitality establishments</p>
-          <ul class="service-features list-unstyled text-dark service-details">
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Lobby & Reception Security</strong>
-                <p class="mb-0 small">24/7 monitored security at all entry and exit points</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Guest Room Security Patrols</strong>
-                <p class="mb-0 small">Discrete security rounds ensuring guest safety and privacy</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>VIP Protection Services</strong>
-                <p class="mb-0 small">Dedicated security detail for high-profile guests</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Emergency Response Coordination</strong>
-                <p class="mb-0 small">Rapid response protocols for any security incident</p>
-              </div>
-            </li>
-            <li class="d-flex align-items-start">
-              <div>
-                <strong>Asset Protection & Loss Prevention</strong>
-                <p class="mb-0 small">Advanced systems to protect hotel property and assets</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <!-- Corporate Security -->
-      <div class="col-lg-4 col-md-6">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-building"></i>
-          </div>
-          <h3 class="service-title text-center">Corporate Security</h3>
-          <p class="text-unmuted mb-4 text-dark">Security solutions for businesses and organizations</p>
-          <ul class="service-features text-dark list-unstyled service-details">
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Access Control Systems</strong>
-                <p class="mb-0 small">Biometric and card-based access management</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Visitor Management</strong>
-                <p class="mb-0 small">Comprehensive visitor tracking and authorization</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Executive Protection</strong>
-                <p class="mb-0 small">Personal security for executives and key personnel</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Cybersecurity Integration</strong>
-                <p class="mb-0 small">Physical-digital security convergence solutions</p>
-              </div>
-            </li>
-            <li class="d-flex align-items-start">
-              <div>
-                <strong>Risk Assessment & Management</strong>
-                <p class="mb-0 small">Comprehensive security audits and risk analysis</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <!-- Event Security -->
-      <div class="col-lg-4 col-md-6">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-calendar-check"></i>
-          </div>
-          <h3 class="service-title text-center">Event Security</h3>
-          <p class="text-unmuted mb-4 text-dark">Specialized security for events and gatherings</p>
-          <ul class="service-features text-dark list-unstyled service-details">
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Crowd Management</strong>
-                <p class="mb-0 small">Professional crowd control and flow management</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Venue Security Sweeps</strong>
-                <p class="mb-0 small">Pre-event security assessment and threat detection</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Celebrity Protection</strong>
-                <p class="mb-0 small">Discrete security for VIPs and performers</p>
-              </div>
-            </li>
-            <li class="mb-3 d-flex align-items-start">
-              <div>
-                <strong>Emergency Medical Support</strong>
-                <p class="mb-0 small">Trained medical response teams on standby</p>
-              </div>
-            </li>
-            <li class="d-flex align-items-start">
-              <div>
-                <strong>Traffic & Parking Control</strong>
-                <p class="mb-0 small">Efficient traffic management and parking security</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <!-- Additional Features -->
-    <div class="row mt-4">
-      <div class="col-12">
-        <div class="dashboard-card" style="background: rgba(13, 27, 42, 0.85);">
-          <h4 class="mb-4 text-white section-title">Advanced Security Features</h4>
-          <div class="feature-grid">
-            <div class="feature-item d-flex align-items-center">
-              <div class="me-3">
-                <i class="fas fa-camera feature-icon" style="font-size: 2rem;"></i>
-              </div>
-              <div>
-                <h5 class="mb-1">Surveillance Systems</h5>
-                <p class="mb-0 small">Advanced CCTV monitoring with a powered threat detection</p>
-              </div>
-            </div>
-            <div class="feature-item d-flex align-items-center">
-              <div class="me-3">
-                <i class="fas fa-fingerprint feature-icon" style="font-size: 2rem;"></i>
-              </div>
-              <div>
-                <h5 class="mb-1">Biometric Access</h5>
-                <p class="mb-0 small">State-of-the-art biometric authentication systems</p>
-              </div>
-            </div>
-            <div class="feature-item d-flex align-items-center">
-              <div class="me-3">
-                <i class="fas fa-user-shield feature-icon" style="font-size: 2rem;"></i>
-              </div>
-              <div>
-                <h5 class="mb-1">Elite Security Personnel</h5>
-                <p class="mb-0 small">Our guards undergo rigorous training in advanced security techniques.</p>
-              </div>
-            </div>
-            <div class="feature-item d-flex align-items-center">
-              <div class="me-3">
-                <i class="fas fa-satellite-dish feature-icon" style="font-size: 2rem;"></i>
-              </div>
-              <div>
-                <h5 class="mb-1">Drone Surveillance</h5>
-                <p class="mb-0 small">Aerial monitoring for large premises and events</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="about-section py-5" style="background-color: #f8f9fa;"> 
-    <div class="container">
-        <div class="text-center mt-0">
-            <h4 class="section-title">As Part of The Royal Hosts Family</h4>
-            <p class=" text-dark">When you choose Royal Shield Security, you're not just getting a security provider — you're gaining access to the extensive resources, experience, and reputation of The Royal Hosts. Our security division benefits from:</p>
-            
-            <div class="row mt-3">
-            <div class="col-md-3 col-6 mb-3">
-                <div class="text-center">
-                <div class="stat-card" style="background: rgba(255, 255, 255, 0.8);">
-                    <div class="stat-number" style="color: var(--dark-blue);">10+</div>
-                    <p class="mb-0 text-dark">Events Secured</p>
-                </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 mb-3">
-                <div class="text-center">
-                <div class="stat-card" style="background: rgba(255, 255, 255, 0.8);">
-                    <div class="stat-number" style="color: var(--dark-blue);">5+</div>
-                    <p class="mb-0 text-dark">Institutions Partners</p>
-                </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 mb-3">
-                <div class="text-center">
-                <div class="stat-card" style="background: rgba(255, 255, 255, 0.8);">
-                    <div class="stat-number" style="color: var(--dark-blue);">24/7</div>
-                    <p class="mb-0 text-dark">Support</p>
-                </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 mb-3">
-                <div class="text-center">
-                <div class="stat-card" style="background: rgba(255, 255, 255, 0.8);">
-                    <div class="stat-number" style="color: var(--dark-blue);">100%</div>
-                    <p class="mb-0 text-dark">Client Satisfaction</p>
-                </div>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div> 
-</section>
-<!-- Video Showcase Section -->
-<section class="video-showcase-section py-5">
-  <!-- Background Video -->
-  <div class="background-video-container">
-    <video class="background-video" autoplay muted loop playsinline>
-      <source src="{% static 'videos/security-background.mp4' %}" type="video/mp4">
-      <source src="{% static 'videos/security-background.webm' %}" type="video/webm">
-      Your browser does not support the video tag.
-    </video>
-    <div class="video-overlay"></div>
-  </div>
-  
-  <div class="container" style="position: relative; z-index: 2;">
-    <div class="row">
-      <!-- Left Column - Video Player -->
       <div class="col-lg-6">
-        <div class="video-content-card">
-          <div class="video-wrapper">
-            <video id="featureVideo" class="feature-video" poster="{% static 'images/s8.jpg' %}" controls>
-              <source src="{% static 'videos/security-showcase-1.mp4' %}" type="video/mp4">
-              <source src="{% static 'videos/security-showcase.webm' %}" type="video/webm">
-              Your browser does not support the video tag.
-            </video>
-          </div>
-          <div class="video-info mt-3">
-            <h5 class="text-white"><i class="fas fa-video me-2"></i>Royal Shield in Action</h5>
-            <p class="text-light small">See our security teams providing premium protection at major events and institutions.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Right Column - Content -->
-      <div class="col-lg-6">
-        <div class="video-content-card">
-          <div class="section-header mb-4">
-            <h4 class="section-titles">Explore Royal Shield Security</h4>
-            <p class="lead text-light">Discover how our elite security solutions protect what matters most to you.</p>
-          </div>
-          
-          <div class="explore-features">
-            <div class="feature-highlight mb-4">
-              <div class="feature-icons">
-                <i class="fas fa-shield-alt"></i>
-              </div>
-              <div class="feature-text">
-                <h4 class="text-white">Comprehensive Protection</h4>
-                <p class="text-light">From hotels to corporate headquarters, we provide end-to-end security solutions tailored to your specific needs.</p>
-              </div>
-            </div>
-            
-            <div class="feature-highlight mb-1">
-              <div class="feature-icons">
-                <i class="fas fa-user-shield"></i>
-              </div>
-              <div class="feature-text">
-                <h4 class="text-white">Elite Security Personnel</h4>
-                <p class="text-light">Our guards undergo rigorous training in hospitality protocols, emergency response, and advanced security techniques.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Footer -->
-<footer class="footer" style="background: var(--gradient-dark);">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4">
-        <h5 class="footer-title"><i class="fas fa-shield-alt me-2"></i>Royal Shield Security</h5>
-        <p class="mb-3">A division of The Royal Hosts specializing in premium security solutions for hotels, institutions, and organizations across Tanzania.</p>
-        <div class="social-links">
-          <a href="" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-          <a href="" class="social-icon"><i class="fab fa-twitter"></i></a>
-          <a href="https://www.instagram.com/the_royal_hosts_tz?igsh=MWlhbW9hdnFuamdkag==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-          <a href="" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
-      
-      <div class="col-md-4">
-            <h5 class="footer-title">Security Services</h5>
-            <ul class="footer-links list-unstyled">
-                <li><a href="#"><i class="fas fa-hotel me-2"></i>Institutions Security</a></li>
-                <li><a href="#"><i class="fas fa-building me-2"></i>Corporate Security</a></li>
-                <li><a href="#"><i class="fas fa-calendar-check me-2"></i>Event Security</a></li>
-                <li><a href="#"><i class="fas fa-home me-2"></i>Residential Security</a></li>
-                <li><a href="#"><i class="fas fa-truck me-2"></i>Executive Protection</a></li>
-            </ul>
-      </div>
-      
-      <div class="col-md-4">
-        <h5 class="footer-title">Emergency Contacts</h5>
-        <div class="contact-info mb-2">
-            <i class="fas fa-phone"></i>
-            <span>Emergency: +255 693 310 234</span>
-        </div>
-        <div class="contact-info mb-2">
-            <i class="fas fa-envelope"></i>
-            <span>royalsheild@theroyalhosts.co.tz</span>
-        </div>
-        <div class="contact-info mb-2">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Command Center: Mdafiri St, Sinza-Dar es Salaam</span>
-        </div>
-        <div class="contact-info">
-            <i class="fas fa-clock"></i>
-            <span>Operational: 24/7/365</span>
-        </div>
-      </div>
-    </div>
-    
-    <div class="copyrights mt-4 pt-3 border-top border-secondary">
-        <div class="row">
-            <div class="col-md-6">
-                Copyright © {% now "Y" %} <a href="">Royal Shield Security</a> - A division of The Royal Hosts
-            </div>
-            <div class="col-md-6 text-md-end">
-                <a href="#">Security Policy</a> |
-                <a href="#">Privacy Policy</a> |
-                <a href="#">Terms of Service</a>
-            </div>
-        </div>
-    </div>
-  </div>
-</footer>
-
-<!-- WhatsApp Chat Button -->
-<div class="whatsapp-chat-container" id="whatsappChatContainer">
-    <button class="whatsapp-chat-button" id="whatsappChatButton">
-        <i class="fab fa-whatsapp"></i>
-        <span class="whatsapp-tooltip">WhatsApp</span>
-    </button>
-</div>
-
-<!-- Back to Top Button -->
-<button id="back-to-top" title="Back to Top" style="background: var(--gold);">
-  <i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- Security Alert Modal -->
-<div class="modal fade" id="securityAlertModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="background: var(--gradient-dark); color: white; border: 2px solid var(--security-accent);">
-        <div class="modal-header border-secondary">
-            <h5 class="modal-title"><i class="fas fa-bell me-2"></i>Security Alert System</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-            <p>This page includes simulated security features for demonstration purposes. In a production environment, this would connect to:</p>
+        <div class="rs-about-card">
+          <img src="{% static 'images/s8.jpg' %}" alt="Royal Shield Security Team" class="rs-card-img">
+          <div class="rs-icon-circle"><i class="fas fa-shield-alt"></i></div>
+          <div class="rs-card-body">
+            <h3>About Royal Shield Security</h3>
+            <p><strong>Royal Shield Security</strong> is our specialized security division, established to provide comprehensive protection solutions for our clients' events, venues, and organizations.</p>
+            <p>With the same dedication to detail that defines The Royal Hosts, our security division brings:</p>
             <ul>
-            <li>Live surveillance systems</li>
-            <li>Real-time incident reporting</li>
-            <li>Security personnel management</li>
-            <li>Emergency response coordination</li>
+              <li><strong>Event Security Expertise</strong> — security that complements rather than disrupts your events</li>
+              <li><strong>Integrated Solutions</strong> — seamlessly combining security with event logistics</li>
+              <li><strong>Hospitality Focus</strong> — personnel trained in hospitality protocols</li>
+              <li><strong>Client-Centric Approach</strong> — customized plans for each client's needs</li>
             </ul>
+          </div>
         </div>
-        <div class="modal-footer border-secondary">
-            <button type="button" class="btn-outline-security" data-bs-dismiss="modal">Understood</button>
+      </div>
+      <div class="col-lg-6">
+        <div class="rs-about-card">
+          <img src="{% static 'images/s10.jpg' %}" alt="Security Mission" class="rs-card-img">
+          <div class="rs-icon-circle"><i class="fas fa-bullseye"></i></div>
+          <div class="rs-card-body">
+            <h3>Our Mission &amp; Vision</h3>
+            <p><strong>Mission:</strong> To provide exceptional security solutions that protect people, property, and assets while maintaining the highest standards of professionalism, integrity, and customer service.</p>
+            <p><strong>Vision:</strong> To become Tanzania's most trusted security service provider, recognized for innovation, reliability, and excellence in event and institutional protection.</p>
+            <p><strong>Core Values:</strong> Integrity, partnership, excellence, and professionalism in every engagement.</p>
+          </div>
         </div>
+      </div>
     </div>
   </div>
-</div>
-<script src="{% static 'js/scripts.js'%}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</section>
+
+<!-- Why Choose Us -->
+<section class="rs-section" style="background: var(--prestige-gray-light); padding-top: 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">Why Us</div>
+      <h2 class="section-heading">Why Choose Royal Shield?</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="rs-why-card">
+          <div class="rs-icon-circle"><i class="fas fa-calendar-check"></i></div>
+          <h5>Event Security Specialists</h5>
+          <p>Born from Tanzania's premier event management company, we understand event dynamics better than anyone.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rs-why-card">
+          <div class="rs-icon-circle"><i class="fas fa-hotel"></i></div>
+          <h5>Hospitality Expertise</h5>
+          <p>Security that enhances rather than detracts from the guest experience.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rs-why-card">
+          <div class="rs-icon-circle"><i class="fas fa-users-cog"></i></div>
+          <h5>Integrated Solutions</h5>
+          <p>Comprehensive packages integrated with other Royal Hosts services for complete event solutions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Security Services -->
+<section class="rs-section rs-section-dark rs-section-services" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-heading section-heading-light">Our Security Services</h2>
+      <p class="text-white-50 mx-auto" style="max-width: 720px;">Comprehensive security solutions tailored for hospitality and institutional sectors</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="rs-security-card">
+          <div class="service-icon text-center"><i class="fas fa-hotel"></i></div>
+          <h3>Hotel &amp; Resort Security</h3>
+          <p>Complete security management for hospitality establishments</p>
+          <ul>
+            <li><strong>Lobby &amp; Reception</strong>24/7 monitored security at all entry points</li>
+            <li><strong>Guest Room Patrols</strong>Discrete rounds ensuring guest safety</li>
+            <li><strong>VIP Protection</strong>Dedicated detail for high-profile guests</li>
+            <li><strong>Emergency Response</strong>Rapid protocols for any incident</li>
+            <li><strong>Asset Protection</strong>Advanced loss prevention systems</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="rs-security-card">
+          <div class="service-icon text-center"><i class="fas fa-building"></i></div>
+          <h3>Corporate Security</h3>
+          <p>Security solutions for businesses and organizations</p>
+          <ul>
+            <li><strong>Access Control</strong>Biometric and card-based management</li>
+            <li><strong>Visitor Management</strong>Comprehensive tracking and authorization</li>
+            <li><strong>Executive Protection</strong>Personal security for key personnel</li>
+            <li><strong>Risk Assessment</strong>Comprehensive security audits</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="rs-security-card">
+          <div class="service-icon text-center"><i class="fas fa-calendar-check"></i></div>
+          <h3>Event Security</h3>
+          <p>Specialized security for events and gatherings</p>
+          <ul>
+            <li><strong>Crowd Management</strong>Professional crowd control and flow</li>
+            <li><strong>Venue Sweeps</strong>Pre-event threat detection</li>
+            <li><strong>Celebrity Protection</strong>Discrete VIP security</li>
+            <li><strong>Medical Support</strong>Trained response teams on standby</li>
+            <li><strong>Traffic Control</strong>Efficient parking and access management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rs-features-panel mt-5">
+      <h4 class="section-heading section-heading-light mb-4" style="font-size: 1.5rem;">Advanced Security Features</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="rs-feature-item">
+            <i class="fas fa-camera"></i>
+            <div>
+              <h5>Surveillance Systems</h5>
+              <p>Advanced CCTV monitoring with AI-powered threat detection</p>
+            </div>
+          </div>
+          <div class="rs-feature-item">
+            <i class="fas fa-fingerprint"></i>
+            <div>
+              <h5>Biometric Access</h5>
+              <p>State-of-the-art biometric authentication systems</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="rs-feature-item">
+            <i class="fas fa-user-shield"></i>
+            <div>
+              <h5>Elite Security Personnel</h5>
+              <p>Rigorous training in advanced security techniques</p>
+            </div>
+          </div>
+          <div class="rs-feature-item">
+            <i class="fas fa-satellite-dish"></i>
+            <div>
+              <h5>Drone Surveillance</h5>
+              <p>Aerial monitoring for large premises and events</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="section-label">The Royal Hosts Family</div>
+      <h2 class="section-heading section-heading-light" style="font-size: 1.8rem;">Trusted Protection, Proven Results</h2>
+    </div>
+    <div class="row">
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Events Secured</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-building"></i></div>
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Institution Partners</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support Available</div>
+      </div>
+      <div class="col-6 col-md stat-item">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Showcase -->
+<section class="rs-video-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="video-wrapper">
+          <video poster="{% static 'images/s8.jpg' %}" controls>
+            <source src="{% static 'videos/security-showcase-1.mp4' %}" type="video/mp4">
+            <source src="{% static 'videos/security-showcase.webm' %}" type="video/webm">
+          </video>
+        </div>
+        <p class="mt-3 mb-0"><i class="fas fa-video me-2" style="color: var(--prestige-gold);"></i>Royal Shield in Action</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-label">Explore</div>
+        <h4>Explore Royal Shield Security</h4>
+        <p class="mb-4">Discover how our elite security solutions protect what matters most to you.</p>
+        <div class="rs-highlight-item">
+          <div class="rs-icon-circle"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <h5 style="color: #fff; font-size: 1rem;">Comprehensive Protection</h5>
+            <p>From hotels to corporate headquarters, end-to-end security tailored to your needs.</p>
+          </div>
+        </div>
+        <div class="rs-highlight-item">
+          <div class="rs-icon-circle"><i class="fas fa-user-shield"></i></div>
+          <div>
+            <h5 style="color: #fff; font-size: 1rem;">Elite Security Personnel</h5>
+            <p>Trained in hospitality protocols, emergency response, and advanced security techniques.</p>
+          </div>
+        </div>
+        <a href="{% url 'contact' %}" class="btn-gold mt-2">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 {% endblock %}
