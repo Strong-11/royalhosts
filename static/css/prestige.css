@@ -2554,3 +2554,144 @@ footer p {
     transform: none;
   }
 }
+
+/* ── Book a Service Modal ── */
+.btn-quote {
+  cursor: pointer;
+}
+
+.booking-modal {
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.booking-modal__header {
+  background: var(--prestige-dark, #1a2332);
+  color: #fff;
+  border-bottom: 2px solid var(--prestige-gold, #c9a227);
+  padding: 1.25rem 1.5rem;
+}
+
+.booking-modal__eyebrow {
+  font-family: var(--font-sans, Montserrat, sans-serif);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--prestige-gold, #c9a227);
+  margin: 0;
+}
+
+.booking-modal__header .modal-title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.booking-modal__body {
+  padding: 1.5rem;
+  background: #faf9f7;
+}
+
+.booking-modal__intro {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.booking-modal__body .form-label {
+  font-family: var(--font-sans, Montserrat, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--prestige-dark, #1a2332);
+}
+
+.booking-modal__body .form-control,
+.booking-modal__body .form-select {
+  border-radius: 0;
+  border-color: #d5d0c8;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+}
+
+.booking-modal__body .form-control:focus,
+.booking-modal__body .form-select:focus {
+  border-color: var(--prestige-gold, #c9a227);
+  box-shadow: 0 0 0 0.15rem rgba(201, 162, 39, 0.25);
+}
+
+.booking-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.booking-modal__cancel {
+  border-radius: 0;
+  border: 1px solid #ccc;
+  background: transparent;
+  color: #555;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+}
+
+.booking-modal__submit {
+  border-radius: 0;
+  border: none;
+  background: var(--prestige-gold, #c9a227);
+  color: var(--prestige-dark, #1a2332);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+}
+
+.booking-modal__submit:hover:not(:disabled) {
+  background: var(--prestige-gold-light, #dbb84a);
+  color: var(--prestige-dark, #1a2332);
+}
+
+.booking-modal__submit:disabled {
+  opacity: 0.7;
+}
+
+.booking-modal__whatsapp {
+  border-radius: 0;
+  border: none;
+  background: #25d366;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  text-decoration: none;
+}
+
+.booking-modal__whatsapp:hover {
+  background: #1ebe57;
+  color: #fff !important;
+}
+
+.booking-success__icon {
+  font-size: 3rem;
+  color: #25d366;
+}
+
+.booking-success__ticket {
+  font-family: var(--font-sans, Montserrat, sans-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--prestige-dark, #1a2332);
+  background: rgba(201, 162, 39, 0.15);
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--prestige-gold, #c9a227);
+}

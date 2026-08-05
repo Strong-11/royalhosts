@@ -1,0 +1,139 @@
+{% extends "staff_base.html" %}
+
+{% block staff_page_title %}Bookings{% endblock %}
+{% block staff_title %}Booking Dashboard{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Review bookings, set quotes, and generate invoices</p>{% endblock %}
+
+{% block extra_css %}
+{% include "includes/staff_datatables_css.html" %}
+{% endblock %}
+
+{% block staff_content %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="{% url 'booking_dashboard' %}" class="staff-stat-card staff-stat-card--total {% if not status_filter %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-layer-group"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.total }}</span>
+        <span class="staff-stat-card__label">Total</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="?status=pending" class="staff-stat-card staff-stat-card--pending {% if status_filter == 'pending' %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-clock"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.pending }}</span>
+        <span class="staff-stat-card__label">Pending</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="?status=quoted" class="staff-stat-card staff-stat-card--quoted {% if status_filter == 'quoted' %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-file-invoice-dollar"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.quoted }}</span>
+        <span class="staff-stat-card__label">Quoted</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="?status=confirmed" class="staff-stat-card staff-stat-card--confirmed {% if status_filter == 'confirmed' %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-check"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.confirmed }}</span>
+        <span class="staff-stat-card__label">Confirmed</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="?status=invoiced" class="staff-stat-card staff-stat-card--invoiced {% if status_filter == 'invoiced' %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-file-invoice"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.invoiced }}</span>
+        <span class="staff-stat-card__label">Invoiced</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <a href="?status=paid" class="staff-stat-card staff-stat-card--paid {% if status_filter == 'paid' %}is-active{% endif %}">
+      <div class="staff-stat-card__icon"><i class="fas fa-check-circle"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.paid }}</span>
+        <span class="staff-stat-card__label">Paid</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="table-responsive staff-table-wrap">
+  <table id="bookingsTable" class="table table-hover align-middle staff-table mb-0 w-100">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        <th>Client</th>
+        <th>Service</th>
+        <th>Event Date</th>
+        <th>Status</th>
+        <th>Quote</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td><strong>{{ booking.ticket_no }}</strong></td>
+        <td>
+          <div>{{ booking.full_name }}</div>
+          <small class="text-muted">{{ booking.email }}</small>
+        </td>
+        <td>{{ booking.get_service_type_display }}</td>
+        <td data-order="{% if booking.event_date %}{{ booking.event_date|date:'Y-m-d' }}{% endif %}">{% if booking.event_date %}{{ booking.event_date|date:"d M Y" }}{% else %}—{% endif %}</td>
+        <td><span class="status-badge status-badge--{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+        <td>{% if booking.quoted_amount %}TZS {{ booking.quoted_amount|floatformat:0 }}{% else %}—{% endif %}</td>
+        <td class="text-end">
+          <a href="{% url 'booking_detail' booking.ticket_no %}" class="btn btn-sm booking-page__submit">Open</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include "includes/staff_datatables_js.html" %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  initStaffDataTable('#bookingsTable', {
+    pageLength: 10,
+    lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'All']],
+    order: [[3, 'desc']],
+    responsive: true,
+    statusColumn: 4,
+    statusOptions: [
+      { key: 'pending', value: 'Pending', label: 'Pending' },
+      { key: 'quoted', value: 'Quoted', label: 'Quoted' },
+      { key: 'confirmed', value: 'Confirmed', label: 'Confirmed' },
+      { key: 'invoiced', value: 'Invoiced', label: 'Invoiced' },
+      { key: 'paid', value: 'Paid', label: 'Paid' },
+      { key: 'completed', value: 'Completed', label: 'Completed' },
+      { key: 'cancelled', value: 'Cancelled', label: 'Cancelled' }
+    ],
+    columnDefs: [
+      { orderable: false, targets: [6] },
+      { searchable: false, targets: [6] }
+    ],
+    language: {
+      search: 'Search:',
+      lengthMenu: 'Show _MENU_ entries',
+      info: 'Showing _START_ to _END_ of _TOTAL_ bookings',
+      infoEmpty: 'No bookings to display',
+      infoFiltered: '(filtered from _MAX_ total)',
+      zeroRecords: 'No matching bookings found',
+      paginate: { first: 'First', last: 'Last', next: 'Next', previous: 'Prev' }
+    }
+  });
+});
+</script>
+{% endblock %}

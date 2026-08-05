@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Booking {{ booking.ticket_no }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f7f8fa; margin: 0; padding: 0; }
+    .container { max-width: 650px; margin: 30px auto; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: #1a2332; color: #ffffff; text-align: center; padding: 25px 20px; }
+    .header h2 { margin: 0 0 8px; font-size: 20px; }
+    .ticket { display: inline-block; background: #c9a227; color: #1a2332; font-weight: bold; padding: 6px 14px; border-radius: 4px; letter-spacing: 1px; }
+    .content { padding: 25px; color: #333333; line-height: 1.6; }
+    .content p { margin: 8px 0; }
+    .content strong { color: #1a2332; }
+    .message-box { background: #f9f9f9; padding: 12px 15px; border-left: 3px solid #c9a227; margin-top: 10px; border-radius: 4px; }
+    .btn { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #1a2332; color: #ffffff !important; text-decoration: none; font-weight: bold; border-radius: 4px; }
+    .footer { background: #f2f2f2; text-align: center; padding: 15px; font-size: 12px; color: #888888; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>New Service Booking</h2>
+      <span class="ticket">{{ booking.ticket_no }}</span>
+    </div>
+    <div class="content">
+      <p><strong>Name:</strong> {{ booking.full_name }}</p>
+      <p><strong>Email:</strong> {{ booking.email }}</p>
+      <p><strong>Phone / WhatsApp:</strong> {{ booking.phone }}</p>
+      <p><strong>Service:</strong> {{ booking.get_service_type_display }}</p>
+      <p><strong>Preferred Date:</strong> {% if booking.event_date %}{{ booking.event_date|date:"d M Y" }}{% else %}TBD{% endif %}</p>
+      <p><strong>Location:</strong> {{ booking.location|default:"N/A" }}</p>
+      <p><strong>Guests:</strong> {{ booking.guest_count|default:"N/A" }}</p>
+      {% if booking.details %}
+      <p><strong>Details:</strong></p>
+      <div class="message-box">{{ booking.details }}</div>
+      {% endif %}
+      <a href="mailto:{{ booking.email }}" class="btn">Reply by Email</a>
+    </div>
+    <div class="footer">
+      <p>This booking was submitted from the Book a Service form on theroyalhosts.co.tz</p>
+    </div>
+  </div>
+</body>
+</html>

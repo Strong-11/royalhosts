@@ -1,7 +1,9 @@
-{% extends "base.html" %}
-{% block content %}
-{% load static %}
+{% extends "staff_base.html" %}
+{% block staff_page_title %}Upload Event{% endblock %}
+{% block staff_title %}Upload Event{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Add a new event to the website</p>{% endblock %}
 
+{% block extra_css %}
 <style>
   .upload-container {
     max-width: auto;
@@ -81,11 +83,11 @@
     font-size: 0.85rem;
   }
 </style>
+{% endblock %}
 
-<div class="container">
-  <div class="upload-container">
-    <h4 class="upload-header">Upload Event</h4>
-    
+{% block staff_content %}
+{% load static %}
+<div class="staff-content-panel">
     <form method="post" enctype="multipart/form-data" id="uploadForm">
       {% csrf_token %}
       
@@ -132,9 +134,10 @@
         <i class="fas fa-upload me-2"></i> Upload Event
       </button>
     </form>
-  </div>
 </div>
+{% endblock %}
 
+{% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const imageInput = document.getElementById('id_image');

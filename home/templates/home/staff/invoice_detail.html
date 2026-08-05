@@ -1,0 +1,106 @@
+{% extends "staff_base.html" %}
+{% load static %}
+
+{% block staff_page_title %}{{ invoice.invoice_no }}{% endblock %}
+{% block staff_title %}{{ invoice.invoice_no }}{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Ticket {{ booking.ticket_no }} · {{ booking.full_name }}</p>{% endblock %}
+
+{% block staff_content %}
+<div class="invoice-view">
+<div class="staff-page-header no-print">
+  <a href="{% url 'booking_detail' booking.ticket_no %}" class="staff-page-header__back"><i class="fas fa-arrow-left"></i> Back to booking</a>  <div class="staff-page-header__meta">
+    <span class="status-badge status-badge--{{ invoice.status }} status-badge--lg">{{ invoice.get_status_display }}</span>
+  </div>
+</div>
+
+<div class="invoice-actions no-print mb-4 d-flex flex-wrap gap-2">
+  <button type="button" class="btn booking-page__secondary" onclick="window.print()">
+    <i class="fas fa-print me-2"></i>Print / Save PDF
+  </button>
+  {% if invoice.status != 'paid' %}
+  <form method="post" action="{% url 'invoice_send' invoice.invoice_no %}">
+    {% csrf_token %}
+    <button type="submit" class="btn booking-page__submit">
+      <i class="fas fa-paper-plane me-2"></i>Send to Customer
+    </button>
+  </form>
+  <form method="post" action="{% url 'invoice_mark_paid' invoice.invoice_no %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">
+      <i class="fas fa-check me-2"></i>Mark as Paid
+    </button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="invoice-sheet">
+  <div class="invoice-sheet__header">
+    <div class="invoice-sheet__brand">
+      <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts" class="invoice-sheet__logo">
+      <div>
+        <h3 class="mb-1">The Royal Hosts</h3>
+        <p class="mb-0 small">Protocol &amp; Event Management</p>
+        <p class="mb-0 small">info@theroyalhosts.co.tz · +255 693 310 234</p>
+      </div>
+    </div>
+    <div class="text-end">
+      <h4 class="mb-1">INVOICE</h4>
+      <p class="mb-0"><strong>{{ invoice.invoice_no }}</strong></p>
+      <p class="mb-0 small">Date: {{ invoice.created_at|date:"d M Y" }}</p>
+      {% if invoice.due_date %}<p class="mb-0 small">Due: {{ invoice.due_date|date:"d M Y" }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-6">
+      <h6 class="text-uppercase small text-muted">Bill To</h6>
+      <p class="mb-0"><strong>{{ booking.full_name }}</strong></p>
+      <p class="mb-0">{{ booking.email }}</p>
+      <p class="mb-0">{{ booking.phone }}</p>
+    </div>
+    <div class="col-md-6">
+      <h6 class="text-uppercase small text-muted">Booking Reference</h6>
+      <p class="mb-0">Ticket: <strong>{{ booking.ticket_no }}</strong></p>
+      <p class="mb-0">{{ booking.get_service_type_display }}</p>
+      {% if booking.event_date %}<p class="mb-0">Event date: {{ booking.event_date|date:"d M Y" }}</p>{% endif %}
+    </div>
+  </div>
+
+  <table class="table invoice-sheet__table mt-4">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="text-end">Amount (TZS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ invoice.description|linebreaksbr }}</td>
+        <td class="text-end">{{ invoice.amount|floatformat:2 }}</td>
+      </tr>
+      {% if invoice.tax_amount %}
+      <tr>
+        <td>Tax / VAT</td>
+        <td class="text-end">{{ invoice.tax_amount|floatformat:2 }}</td>
+      </tr>
+      {% endif %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>Total Due</th>
+        <th class="text-end">TZS {{ invoice.total|floatformat:2 }}</th>
+      </tr>
+    </tfoot>
+  </table>
+
+  {% if invoice.notes %}
+  <div class="invoice-sheet__notes">
+    <h6 class="text-uppercase small text-muted">Payment instructions</h6>
+    <p class="mb-0">{{ invoice.notes|linebreaksbr }}</p>
+  </div>
+  {% endif %}
+
+  <p class="small text-muted mt-4 mb-0">Thank you for choosing The Royal Hosts.</p>
+</div>
+</div>
+{% endblock %}

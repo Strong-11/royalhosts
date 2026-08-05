@@ -174,9 +174,7 @@ def manage_applications(request):
     interview_count = JobApplication.objects.filter(status='interview').count()
     
     # Filter by status
-    status_filter = request.GET.get('status')
-    if status_filter:
-        applications = applications.filter(status=status_filter)
+    status_filter = request.GET.get('status', '')
     
     context = {
         'applications': applications,

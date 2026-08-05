@@ -1,15 +1,17 @@
-{% extends 'base.html' %}
+{% extends "staff_base.html" %}
 {% load static %}
 
-{% block content %}
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4>Manage Gallery</h4>
-        <a href="{% url 'upload_gallery_image' %}" class="btn read-all-news btn-sm">
+{% block staff_page_title %}Manage Gallery{% endblock %}
+{% block staff_title %}Manage Gallery{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Upload and manage gallery images</p>{% endblock %}
+
+{% block staff_content %}
+    <div class="staff-content-header">
+        <h5 class="staff-section-title mb-0">Gallery Images</h5>
+        <a href="{% url 'upload_gallery_image' %}" class="btn booking-page__submit btn-sm">
             <i class="fas fa-plus me-1"></i>New Image
         </a>
     </div>
-    
     <div class="row g-4">
         {% for image in images %}
         <div class="col-md-4">
@@ -34,7 +36,6 @@
         </div>
         {% endfor %}
     </div>
-</div>
 
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
@@ -59,6 +60,9 @@
   </div>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const deleteModal = document.getElementById('deleteModal');

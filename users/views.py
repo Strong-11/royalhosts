@@ -10,5 +10,5 @@ def staff_register(request):
         user.is_staff = True
         user.save()
         login(request, user)
-        return redirect('home')
+        return redirect('staff_hub')
     return render(request, 'users/register.html', {'form': form})

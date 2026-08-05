@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="stylesheet" href="{% static 'css/prestige.css' %}">
+  <link rel="stylesheet" href="{% static 'css/toast-messages.css' %}">
   {% block extra_css %}{% endblock %}
 <style>
   /* News Section */
@@ -41,83 +42,7 @@
     margin-right: 8px;
   }
 
-  /* Messages Styles */
-  .messages-container {
-      position: fixed;
-      top: 100px;
-      right: 20px;
-      z-index: 9999;
-      max-width: 400px;
-  }
-
-  .alert-auto-dismiss {
-      animation: slideInLeft 0.3s ease, slideOutLeft 0.3s ease 4.7s forwards;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      border: none;
-      border-left: 4px solid;
-  }
-
-  .alert-success {
-      border-left-color: #28a745;
-      background: linear-gradient(135deg, #d4edda, #c3e6cb);
-      color: #155724;
-  }
-
-  .alert-error {
-      border-left-color: #dc3545;
-      background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-      color: #721c24;
-  }
-
-  .alert-warning {
-      border-left-color: #ffc107;
-      background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-      color: #856404;
-  }
-
-  .alert-info {
-      border-left-color: #17a2b8;
-      background: linear-gradient(135deg, #d1ecf1, #bee5eb);
-      color: #0c5460;
-  }
-
-  @keyframes slideInLeft {
-      from {
-          transform: translateX(-100%);
-          opacity: 0;
-      }
-      to {
-          transform: translateX(0);
-          opacity: 1;
-      }
-  }
-
-  @keyframes slideOutLeft {
-      from {
-          transform: translateX(0);
-          opacity: 1;
-      }
-      to {
-          transform: translateX(-100%);
-          opacity: 0;
-      }
-  }
-
-  .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.2rem;
-      cursor: pointer;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-      padding: 0;
-      margin-left: 10px;
-  }
-
-  .close-btn:hover {
-      opacity: 1;
-      background-color: #d4af37;
-  }
+  /* Messages — see toast-messages.css */
 </style>
 </head>
 <body class="{% if request.resolver_match.url_name == 'home' %}home-page{% endif %}">
@@ -149,20 +74,7 @@
 </div>
 {% endif %}
 
-<!-- Messages Container -->
-<div class="messages-container">
-  {% if messages %}
-    {% for message in messages %}
-      <div class="alert alert-auto-dismiss alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-        <div class="d-flex align-items-center">
-          <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-info-circle{% endif %} me-2"></i>
-          <div class="flex-grow-1"><strong>{% if message.tags == 'success' %}Success!{% else %}Info{% endif %}</strong> {{ message }}</div>
-          <button type="button" class="close-btn" data-bs-dismiss="alert"><i class="fas fa-times"></i></button>
-        </div>
-      </div>
-    {% endfor %}
-  {% endif %}
-</div>
+{% include "includes/django_messages_toast.html" %}
 
 <!-- Top Navbar -->
 <div class="top-navbar d-none d-lg-flex" id="topNavbar">
@@ -214,76 +126,60 @@
                 </div>
             </div>
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                {% if not is_staff_area %}
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'services' %}">Services</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'events' %}active{% endif %}" href="{% url 'events' %}">Events Done</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contacts</a></li>
-                <li class="nav-item"><a class="nav-link {% if '/careers/' in request.path %}active{% endif %}" href="{% url 'career_home' %}">Careers</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/careers/' in request.path and 'manage' not in request.path %}active{% endif %}" href="{% url 'career_home' %}">Careers</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'royal_shield' %}active{% endif %}" href="{% url 'royal_shield' %}">Royal Shield</a></li>
-                
-                <!-- Staff Management Dropdowns -->
+                {% endif %}
+
                 {% if user.is_staff %}
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="mediaDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                        <i class="fas fa-calendar-alt me-1"></i>Events Management
+                    <a class="nav-link dropdown-toggle {% if '/staff/' in request.path or request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'manage_applications' or request.resolver_match.url_name == 'upload_event' or request.resolver_match.url_name == 'manage_gallery' or request.resolver_match.url_name == 'manage_video_feedbacks' %}active{% endif %}" href="#" id="staffPanelDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                        <i class="fas fa-cog me-1"></i>Staff Panel
                     </a>
-                    <ul class="dropdown-menu" aria-labelledby="mediaDropdown">
-                        <li><h6 class="dropdown-header">Video Feedback</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_video_feedback' %}"><i class="fas fa-video"></i>Upload Video</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}"><i class="fas fa-film"></i>Manage Videos</a></li>
+                    <ul class="dropdown-menu" aria-labelledby="staffPanelDropdown">
+                        <li><a class="dropdown-item" href="{% url 'staff_hub' %}">
+                            <i class="fas fa-th-large"></i>Staff Home
+                        </a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Gallery</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_gallery_image' %}"><i class="fas fa-image"></i>Upload Image</a></li>
-                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}"><i class="fas fa-images"></i>Manage Gallery</a></li>
+                        <li><h6 class="dropdown-header">Bookings</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'booking_dashboard' %}">
+                            <i class="fas fa-file-invoice"></i>Booking Dashboard
+                        </a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Manage Events</h6></li>
-                        <li><a class="dropdown-item" href="{% url 'upload_event' %}"><i class="fas fa-upload"></i>Upload Event</a></li>
-                        <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="fas fa-tasks"></i>Manage Events</a></li>
-                    </ul>
-                </li>
-
-                <!-- Career Management Dropdown -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="careerManagementDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                        <i class="fas fa-briefcase me-1"></i>Career Management
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="careerManagementDropdown">
-                        <li><h6 class="dropdown-header">Job Applications</h6></li>
+                        <li><h6 class="dropdown-header">Events</h6></li>
+                        <li><a class="dropdown-item" href="{% url 'dashboard' %}">
+                            <i class="fas fa-tasks"></i>Manage Events
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'upload_event' %}">
+                            <i class="fas fa-upload"></i>Upload Event
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_gallery' %}">
+                            <i class="fas fa-images"></i>Manage Gallery
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'manage_video_feedbacks' %}">
+                            <i class="fas fa-film"></i>Manage Videos
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><h6 class="dropdown-header">Careers</h6></li>
                         <li><a class="dropdown-item" href="{% url 'manage_applications' %}">
-                            <i class="fas fa-tasks"></i>Manage Applications
+                            <i class="fas fa-briefcase"></i>Manage Applications
                         </a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><h6 class="dropdown-header">Admin</h6></li>
                         {% if user.is_superuser %}
-                        <li><a class="dropdown-item" href="/admin/career/job/" target="_blank">
-                            <i class="fas fa-briefcase"></i>Manage Jobs
-                        </a></li>
-                        <li><a class="dropdown-item" href="/admin/career/jobapplication/" target="_blank">
-                            <i class="fas fa-file-alt"></i>All Applications
-                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/admin/" target="_blank">
-                            <i class="fas fa-cog"></i>Admin Panel
+                            <i class="fas fa-user-shield"></i>Django Admin
                         </a></li>
                         {% endif %}
                     </ul>
                 </li>
                 {% endif %}
-                
+
                 {% if user.is_authenticated %}
-                    {% if user.is_staff %}
-                    <!-- <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="" id="videoDropdown" role="button" data-bs-toggle="dropdown">
-                             Manage Event
-                        </a>
-                        <ul class="dropdown-menu">
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'upload_event' %}"> Upload Event</a></li>
-                          <li class="dropdown-item"><a class="dropdown-item" href="{% url 'dashboard' %}">Manage Events</a></li>
-                        </ul>
-                    </li> -->
-                    {% endif %}
-                    
-                    <!-- User Profile Dropdown -->
                     <li class="nav-item dropdown dropdown-profile">
                         <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
                             <i class="fas fa-user-circle me-1"></i>
@@ -294,9 +190,17 @@
                                 <div class="dropdown-header profile-header">
                                     <strong>{{ user.get_full_name|default:user.username }}</strong>
                                     <div class="profile-email">{{ user.email }}</div>
+                                    {% if user.is_staff %}
+                                    <div class="profile-email"><span class="badge bg-warning text-dark">Staff</span></div>
+                                    {% endif %}
                                 </div>
                             </li>
                             <li><hr class="dropdown-divider"></li>
+                            {% if user.is_staff %}
+                            <li><a class="dropdown-item" href="{% url 'staff_hub' %}">
+                                <i class="fas fa-th-large"></i>Staff Panel
+                            </a></li>
+                            {% endif %}
                             <li><a class="dropdown-item" href="{% url 'profile' %}">
                                 <i class="fas fa-user"></i>My Profile
                             </a></li>
@@ -314,14 +218,16 @@
                             </li>
                         </ul>
                     </li>
-                {% else %}
-                    <!-- <li class="nav-item"><a class="nav-link" href="{% url 'auth' %}"> Blog</a></li> -->
                 {% endif %}
+                {% if not is_staff_area %}
                 <li class="nav-item d-none d-lg-block ms-2">
-                    <a href="{% url 'contact' %}" class="btn-quote">Get a Quote</a>
+                    <a href="{% url 'book_service' %}" class="btn-quote">Book a Service</a>
                 </li>
+                {% endif %}
             </ul>
-            <a href="{% url 'contact' %}" class="btn-quote btn-quote-nav d-lg-none mt-3">Get a Quote</a>
+            {% if not is_staff_area %}
+            <a href="{% url 'book_service' %}" class="btn-quote btn-quote-nav d-lg-none mt-3">Book a Service</a>
+            {% endif %}
         </div>
     </div>
 </nav>
@@ -460,8 +366,8 @@
 
 {% endif %}
 
-<!-- Customer Feedback Section (hidden on home, events, royal shield, careers, contact & services) -->
-{% if request.resolver_match.url_name != 'home' and '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' %}
+<!-- Customer Feedback Section (hidden on home, events, royal shield, careers, contact, services, booking & staff area) -->
+{% if request.resolver_match.url_name != 'home' and '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' and request.resolver_match.url_name != 'book_service' and request.resolver_match.url_name != 'book_success' and not is_staff_area %}
 <section class="feedback-section feedback-section--text-only">
   <div class="container">
     <h4 class="partners-title mt-0">Customer's Feedback</h4>
@@ -487,8 +393,8 @@
 </section>
 {% endif %}
 
-<!-- Gallery Section (hidden on events, royal shield, careers, contact & services) -->
-{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' and request.resolver_match.url_name != 'gallery' %}
+<!-- Gallery Section (hidden on events, royal shield, careers, contact, services, booking & staff area) -->
+{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' and request.resolver_match.url_name != 'gallery' and request.resolver_match.url_name != 'book_service' and request.resolver_match.url_name != 'book_success' and not is_staff_area %}
 {% if gallery_images %}
 <section class="gallery-section">
   <div class="container">
@@ -525,8 +431,8 @@
 {% endif %}
 {% endif %}
 
-<!-- Partners Section (hidden on events, royal shield, careers, contact & services) -->
-{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' %}
+<!-- Partners Section (hidden on events, royal shield, careers, contact, services, booking & staff area) -->
+{% if '/events/' not in request.path and request.resolver_match.url_name != 'royal_shield' and '/careers/' not in request.path and request.resolver_match.url_name != 'contact' and request.resolver_match.url_name != 'contact_success' and request.resolver_match.url_name != 'services' and request.resolver_match.url_name != 'book_service' and request.resolver_match.url_name != 'book_success' and not is_staff_area %}
 <section class="partners-section">
   <div class="container">
     <h4 class="partners-title">Our Trusted Clients</h4>
@@ -597,13 +503,8 @@
       </div>
     </div>
     <div class="copyrights">
-      <div class="row align-items-center">
-        <div class="col-md-6">© {% now "Y" %} The Royal Hosts — All rights reserved.</div>
-        <div class="col-md-6 text-md-end">
-          <a href="#">Privacy Policy</a>
-          <span class="mx-2">|</span>
-          <a href="#">Terms &amp; Conditions</a>
-        </div>
+      <div class="row">
+        <div class="col-12 text-center">© 2026 The Royal Hosts — All rights reserved.</div>
       </div>
     </div>
   </div>
@@ -651,6 +552,7 @@
     </div>
   </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+{% if messages %}<script src="{% static 'js/toast-messages.js' %}"></script>{% endif %}
 <script src="{% static 'js/scripts.js' %}"></script>
 <script>
 // Partner Carousel Data
@@ -767,9 +669,6 @@ window.addEventListener('load', function() {
 const backBtn = document.getElementById('back-to-top');
 window.addEventListener('scroll', () => { if (window.pageYOffset > 300) backBtn.classList.add('show'); else backBtn.classList.remove('show'); });
 backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// Auto-dismiss messages
-document.querySelectorAll('.alert-auto-dismiss').forEach(alert => { setTimeout(() => { if (alert.parentElement) alert.remove(); }, 5000); });
 
 // Top navbar hide on scroll
 let lastScroll = 0;

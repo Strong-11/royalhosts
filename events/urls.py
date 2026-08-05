@@ -23,7 +23,7 @@ urlpatterns = [
     
     # Password change (for logged-in users)
     path('password-change/', auth_views.PasswordChangeView.as_view(
-        template_name='users/password_reset.html',
+        template_name='events/password_change.html',
         success_url='/events/profile/'
     ), name='password_change'),
     

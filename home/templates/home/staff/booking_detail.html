@@ -1,0 +1,130 @@
+{% extends "staff_base.html" %}
+
+{% block staff_page_title %}{{ booking.ticket_no }}{% endblock %}
+{% block staff_title %}{{ booking.ticket_no }}{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">{{ booking.full_name }} · {{ booking.get_service_type_display }}</p>{% endblock %}
+
+{% block staff_content %}
+<div class="staff-page-header">
+  <a href="{% url 'booking_dashboard' %}" class="staff-page-header__back"><i class="fas fa-arrow-left"></i> All bookings</a>
+  <div class="staff-page-header__meta">
+    <span class="status-badge status-badge--{{ booking.status }} status-badge--lg">{{ booking.get_status_display }}</span>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="staff-panel">
+      <h5 class="staff-panel__title">Booking details</h5>
+      <dl class="staff-dl">
+        <div><dt>Client</dt><dd>{{ booking.full_name }}</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ booking.email }}">{{ booking.email }}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:{{ booking.phone }}">{{ booking.phone }}</a></dd></div>
+        <div><dt>Service</dt><dd>{{ booking.get_service_type_display }}</dd></div>
+        <div><dt>Event date</dt><dd>{% if booking.event_date %}{{ booking.event_date|date:"d M Y" }}{% else %}TBD{% endif %}</dd></div>
+        <div><dt>Location</dt><dd>{{ booking.location|default:"—" }}</dd></div>
+        <div><dt>Guests</dt><dd>{{ booking.guest_count|default:"—" }}</dd></div>
+        <div><dt>Submitted</dt><dd>{{ booking.created_at|date:"d M Y H:i" }}</dd></div>
+        <div class="staff-dl--full"><dt>Details</dt><dd>{{ booking.details|default:"—"|linebreaksbr }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="staff-panel mt-4">
+      <h5 class="staff-panel__title">Invoices</h5>
+      {% if invoices %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Invoice</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inv in invoices %}
+            <tr>
+              <td>{{ inv.invoice_no }}</td>
+              <td>TZS {{ inv.total|floatformat:0 }}</td>
+              <td><span class="status-badge status-badge--{{ inv.status }}">{{ inv.get_status_display }}</span></td>
+              <td class="text-end"><a href="{% url 'invoice_detail' inv.invoice_no %}">View</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-muted mb-0">No invoices yet. Confirm the price, then generate one.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="staff-panel">
+      <h5 class="staff-panel__title">1. Prepare quote</h5>
+      <form method="post" action="{% url 'booking_update_quote' booking.ticket_no %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ quote_form.quoted_amount.id_for_label }}">{{ quote_form.quoted_amount.label }}</label>
+          {{ quote_form.quoted_amount }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ quote_form.quote_notes.id_for_label }}">{{ quote_form.quote_notes.label }}</label>
+          {{ quote_form.quote_notes }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ quote_form.status.id_for_label }}">{{ quote_form.status.label }}</label>
+          {{ quote_form.status }}
+        </div>
+        <button type="submit" class="btn booking-page__submit w-100">Save Quote</button>
+      </form>
+
+      <hr>
+      <form method="post" action="{% url 'booking_confirm_price' booking.ticket_no %}">
+        {% csrf_token %}
+        {% if booking.price_confirmed %}
+          <p class="text-success mb-2"><i class="fas fa-check-circle me-1"></i> Price confirmed{% if booking.price_confirmed_at %} on {{ booking.price_confirmed_at|date:"d M Y" }}{% endif %}</p>
+        {% else %}
+          <p class="small text-muted">Mark when the client has accepted the quoted price.</p>
+        {% endif %}
+        <button type="submit" class="btn booking-page__secondary w-100" {% if not booking.quoted_amount %}disabled{% endif %}>
+          Confirm Client Accepted Price
+        </button>
+      </form>
+    </div>
+
+    <div class="staff-panel mt-4">
+      <h5 class="staff-panel__title">2. Generate invoice</h5>
+      <form method="post" action="{% url 'booking_generate_invoice' booking.ticket_no %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ invoice_form.description.id_for_label }}">{{ invoice_form.description.label }}</label>
+          {{ invoice_form.description }}
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label" for="{{ invoice_form.amount.id_for_label }}">{{ invoice_form.amount.label }}</label>
+            {{ invoice_form.amount }}
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="{{ invoice_form.tax_amount.id_for_label }}">{{ invoice_form.tax_amount.label }}</label>
+            {{ invoice_form.tax_amount }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ invoice_form.due_date.id_for_label }}">{{ invoice_form.due_date.label }}</label>
+          {{ invoice_form.due_date }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ invoice_form.notes.id_for_label }}">{{ invoice_form.notes.label }}</label>
+          {{ invoice_form.notes }}
+        </div>
+        <button type="submit" class="btn booking-page__submit w-100">
+          <i class="fas fa-file-invoice me-2"></i>Generate Invoice
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

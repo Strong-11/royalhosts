@@ -13,9 +13,11 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -75,6 +77,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'events.context_processors.common_context',
                  'career.context_processors.new_jobs_context',
+                 'home.context_processors.staff_area_context',
             ],
         },
     },
@@ -149,6 +152,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880
 # Allowed file extensions
 ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx', '.txt']
 
+LOGIN_URL = 'auth'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 
@@ -158,14 +162,31 @@ LOGOUT_REDIRECT_URL = 'home'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# dev-friendly email backend
+# Email (Gmail SMTP — From must match EMAIL_HOST_USER for Gmail)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'ssonda645@gmail.com'
-EMAIL_HOST_PASSWORD = ''
-DEFAULT_FROM_EMAIL = 'noreply@theroyalhosts.co.tz'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'ssonda645@gmail.com')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.getenv(
+    'DEFAULT_FROM_EMAIL',
+    f'The Royal Hosts <{EMAIL_HOST_USER}>',
+)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+EMAIL_TIMEOUT = 30
+
+# Booking notifications
+BOOKING_NOTIFY_EMAIL = os.getenv('BOOKING_NOTIFY_EMAIL', 'samsonsamwel077@gmail.com')
+WHATSAPP_NUMBER = os.getenv('WHATSAPP_NUMBER', '255623113346')
+# CallMeBot API key for automatic WhatsApp staff alerts
+# Activate: add +34 644 05 92 17 on WhatsApp, send "I allow callmebot to send me messages"
+WHATSAPP_API_KEY = os.getenv('WHATSAPP_API_KEY', '')
+INVOICE_PAYMENT_NOTES = os.getenv(
+    'INVOICE_PAYMENT_NOTES',
+    'Please pay via bank transfer or M-Pesa and use the invoice number as your payment reference. '
+    'Contact us at +255 693 310 234 or info@theroyalhosts.co.tz for payment assistance.',
+)
 
 # Temporary storage for videos
 TEMP_VIDEO_UPLOAD_DIR = os.path.join(os.path.dirname(BASE_DIR), 'temp_video_uploads')

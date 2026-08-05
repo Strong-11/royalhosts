@@ -190,7 +190,7 @@ body.menu-open {
 }
 
 .navbar {
-  background: var(--dark-coffee) !important;
+  background: linear-gradient(165deg, #1a2332 0%, #243447 100%) !important;
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
   position: fixed;
   width: 100%;

@@ -1,0 +1,103 @@
+{% extends "staff_base.html" %}
+
+{% block staff_page_title %}Dashboard{% endblock %}
+{% block staff_title %}Welcome, {{ user.get_full_name|default:user.username }}{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Overview of bookings and management tools</p>{% endblock %}
+
+{% block staff_content %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <a href="{% url 'booking_dashboard' %}" class="staff-stat-card staff-stat-card--total">
+      <div class="staff-stat-card__icon"><i class="fas fa-layer-group"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.total }}</span>
+        <span class="staff-stat-card__label">Total Bookings</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'booking_dashboard' %}?status=pending" class="staff-stat-card staff-stat-card--pending">
+      <div class="staff-stat-card__icon"><i class="fas fa-clock"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.pending }}</span>
+        <span class="staff-stat-card__label">Pending</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'booking_dashboard' %}?status=quoted" class="staff-stat-card staff-stat-card--quoted">
+      <div class="staff-stat-card__icon"><i class="fas fa-file-invoice-dollar"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.quoted }}</span>
+        <span class="staff-stat-card__label">Quoted</span>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'booking_dashboard' %}?status=confirmed" class="staff-stat-card staff-stat-card--invoiced">
+      <div class="staff-stat-card__icon"><i class="fas fa-file-invoice"></i></div>
+      <div class="staff-stat-card__body">
+        <span class="staff-stat-card__num">{{ counts.confirmed|add:counts.invoiced }}</span>
+        <span class="staff-stat-card__label">Confirmed / Invoiced</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<h5 class="staff-section-title">Quick access</h5>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <a href="{% url 'booking_dashboard' %}" class="staff-hub-card">
+      <i class="fas fa-file-invoice"></i>
+      <h6>Bookings &amp; Invoices</h6>
+      <p>Review bookings, set quotes, generate and send invoices</p>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'dashboard' %}" class="staff-hub-card">
+      <i class="fas fa-calendar-alt"></i>
+      <h6>Events Management</h6>
+      <p>Upload and manage events, gallery, and video feedback</p>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'manage_applications' %}" class="staff-hub-card">
+      <i class="fas fa-briefcase"></i>
+      <h6>Career Applications</h6>
+      <p>Review and update job applications</p>
+    </a>
+  </div>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h5 class="staff-section-title mb-0">Recent bookings</h5>
+  <a href="{% url 'booking_dashboard' %}" class="btn booking-page__secondary btn-sm">View all</a>
+</div>
+
+<div class="table-responsive staff-table-wrap">
+  <table class="table table-hover align-middle staff-table mb-0">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        <th>Client</th>
+        <th>Service</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in recent_bookings %}
+      <tr>
+        <td><strong>{{ booking.ticket_no }}</strong></td>
+        <td>{{ booking.full_name }}</td>
+        <td>{{ booking.get_service_type_display }}</td>
+        <td><span class="status-badge status-badge--{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+        <td class="text-end"><a href="{% url 'booking_detail' booking.ticket_no %}" class="btn btn-sm booking-page__submit">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-muted py-4">No bookings yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

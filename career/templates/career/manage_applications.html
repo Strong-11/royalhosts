@@ -1,29 +1,20 @@
-{% extends "base.html" %}
+{% extends "staff_base.html" %}
 {% load static %}
+
+{% block staff_page_title %}Applications{% endblock %}
+{% block staff_title %}Manage Applications{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Review, update, and respond to job applications</p>{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/career.css' %}">
+{% include "includes/staff_datatables_css.html" %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
 {% endblock %}
 
-{% block content_wrapper_class %}{% endblock %}
-
-{% block content %}
-<section class="page-hero career-hero career-hero--compact">
-  <div class="container">
-    <div class="section-label">Staff Portal</div>
-    <h2 class="section-heading">Manage Applications</h2>
-    <p>Review, update, and respond to job applications</p>
-  </div>
-</section>
-
-<div class="container pb-5 career-section">
-  <div class="career-admin-header">
-    <h3>Job Applications Dashboard</h3>
+{% block staff_content %}
+  <div class="staff-content-header">
+    <h5 class="staff-section-title mb-0">Job Applications</h5>
     <div class="d-flex flex-wrap gap-2">
-      <a href="{% url 'career_home' %}" class="btn btn-outline-secondary btn-sm">
-        <i class="fas fa-arrow-left me-1"></i>Back to Careers
-      </a>
       {% if user.is_superuser %}
       <a href="/admin/career/job/" class="btn btn-outline-dark btn-sm" target="_blank">
         <i class="fas fa-briefcase me-1"></i>Manage Jobs
@@ -32,66 +23,72 @@
     </div>
   </div>
 
-  <div class="career-admin-stat-grid">
-    <a href="{% url 'manage_applications' %}" class="career-admin-stat total">
-      <h4>{{ total_applications }}</h4>
-      <small>Total</small>
-    </a>
-    <a href="{% url 'manage_applications' %}?status=pending" class="career-admin-stat pending">
-      <h4>{{ pending_count }}</h4>
-      <small>Pending</small>
-    </a>
-    <a href="{% url 'manage_applications' %}?status=shortlisted" class="career-admin-stat shortlisted">
-      <h4>{{ shortlisted_count }}</h4>
-      <small>Shortlisted</small>
-    </a>
-    <a href="{% url 'manage_applications' %}?status=interview" class="career-admin-stat interview">
-      <h4>{{ interview_count }}</h4>
-      <small>Interview</small>
-    </a>
-    <a href="{% url 'manage_applications' %}?status=accepted" class="career-admin-stat accepted">
-      <h4>{{ accepted_count }}</h4>
-      <small>Accepted</small>
-    </a>
-    <a href="{% url 'manage_applications' %}?status=rejected" class="career-admin-stat rejected">
-      <h4>{{ rejected_count }}</h4>
-      <small>Rejected</small>
-    </a>
-  </div>
-
-  <div class="career-filter-card">
-    <div class="row align-items-center g-3">
-      <div class="col-md-6">
-        <form method="get" class="row g-2">
-          <div class="col-md-8">
-            <select name="status" class="form-select" onchange="this.form.submit()">
-              <option value="">All Applications</option>
-              {% for status_value, status_label in status_choices %}
-              <option value="{{ status_value }}" {% if status_filter == status_value %}selected{% endif %}>{{ status_label }}</option>
-              {% endfor %}
-            </select>
-          </div>
-          <div class="col-md-4">
-            <a href="{% url 'manage_applications' %}" class="btn btn-outline-secondary w-100">Reset</a>
-          </div>
-        </form>
-      </div>
-      <div class="col-md-6 text-md-end">
-        <small class="text-muted">Showing {{ applications.count }} application{{ applications.count|pluralize }}</small>
-      </div>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}" class="staff-stat-card staff-stat-card--total {% if not status_filter %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-layer-group"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ total_applications }}</span>
+          <span class="staff-stat-card__label">Total</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}?status=pending" class="staff-stat-card staff-stat-card--pending {% if status_filter == 'pending' %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-clock"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ pending_count }}</span>
+          <span class="staff-stat-card__label">Pending</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}?status=shortlisted" class="staff-stat-card staff-stat-card--shortlisted {% if status_filter == 'shortlisted' %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-star"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ shortlisted_count }}</span>
+          <span class="staff-stat-card__label">Shortlisted</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}?status=interview" class="staff-stat-card staff-stat-card--interview {% if status_filter == 'interview' %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-user-tie"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ interview_count }}</span>
+          <span class="staff-stat-card__label">Interview</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}?status=accepted" class="staff-stat-card staff-stat-card--accepted {% if status_filter == 'accepted' %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-check-circle"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ accepted_count }}</span>
+          <span class="staff-stat-card__label">Accepted</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'manage_applications' %}?status=rejected" class="staff-stat-card staff-stat-card--rejected {% if status_filter == 'rejected' %}is-active{% endif %}">
+        <div class="staff-stat-card__icon"><i class="fas fa-times-circle"></i></div>
+        <div class="staff-stat-card__body">
+          <span class="staff-stat-card__num">{{ rejected_count }}</span>
+          <span class="staff-stat-card__label">Rejected</span>
+        </div>
+      </a>
     </div>
   </div>
 
-  {% if applications %}
-  <div class="table-responsive career-admin-table">
-    <table class="table table-hover mb-0">
+  <div class="table-responsive staff-table-wrap">
+    <table id="applicationsTable" class="table table-hover staff-table mb-0 w-100">
       <thead>
         <tr>
           <th>Applicant</th>
           <th>Position</th>
           <th>Applied</th>
           <th>Status</th>
-          <th>Actions</th>
+          <th class="text-end">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -105,11 +102,11 @@
             <strong>{{ application.job.title }}</strong><br>
             <small class="text-muted">{{ application.job.location }}</small>
           </td>
-          <td>{{ application.applied_date|date:"M d, Y" }}</td>
+          <td data-order="{{ application.applied_date|date:'Y-m-d' }}">{{ application.applied_date|date:"M d, Y" }}</td>
           <td>
             <span class="career-status-badge {{ application.status }}">{{ application.get_status_display }}</span>
           </td>
-          <td>
+          <td class="text-end">
             <div class="btn-group btn-group-sm">
               <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
                 <i class="fas fa-eye"></i> Review
@@ -238,21 +235,43 @@
     </div>
   </div>
   {% endfor %}
-
-  {% else %}
-  <div class="career-empty">
-    <i class="fas fa-search d-block"></i>
-    <h3>No Applications Found</h3>
-    <p class="text-muted">No applications match your current filter.</p>
-  </div>
-  {% endif %}
-</div>
 {% endblock %}
 
 {% block extra_js %}
+{% include "includes/staff_datatables_js.html" %}
 <script src="{% static 'js/career-pdf.js' %}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  if (document.getElementById('applicationsTable')) {
+    initStaffDataTable('#applicationsTable', {
+      pageLength: 10,
+      lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'All']],
+      order: [[2, 'desc']],
+      responsive: true,
+      statusColumn: 3,
+      statusOptions: [
+        { key: 'pending', value: 'Pending Review', label: 'Pending Review' },
+        { key: 'shortlisted', value: 'Shortlisted', label: 'Shortlisted' },
+        { key: 'interview', value: 'Called for Interview', label: 'Called for Interview' },
+        { key: 'accepted', value: 'Accepted', label: 'Accepted' },
+        { key: 'rejected', value: 'Rejected', label: 'Rejected' }
+      ],
+      columnDefs: [
+        { orderable: false, targets: [4] },
+        { searchable: false, targets: [4] }
+      ],
+      language: {
+        search: 'Search:',
+        lengthMenu: 'Show _MENU_ entries',
+        info: 'Showing _START_ to _END_ of _TOTAL_ applications',
+        infoEmpty: 'No applications to display',
+        infoFiltered: '(filtered from _MAX_ total)',
+        zeroRecords: 'No matching applications found',
+        paginate: { first: 'First', last: 'Last', next: 'Next', previous: 'Prev' }
+      }
+    });
+  }
+
   {% for application in applications %}
   (function() {
     const modal = document.getElementById('applicationModal{{ application.id }}');

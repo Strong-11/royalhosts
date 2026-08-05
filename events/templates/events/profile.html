@@ -1,81 +1,147 @@
-{% extends 'base.html' %}
+{% extends "staff_base.html" %}
 {% load static %}
 
-{% block content %}
-<div class="container mt-3">
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="fas fa-user me-2"></i>My Profile</h4>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="{% static 'images/default-avatar.png' %}" alt="Profile Picture" class="img-fluid rounded-circle mb-3" style="max-width: 150px;">
-                            <h5>{{ user.get_full_name|default:user.username }}</h5>
-                            <!-- <p class="text-muted">{{ user.email }}</p> -->
-                        </div>
-                        <div class="col-md-8">
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Username:</strong></label>
-                                <p>{{ user.username }}</p>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Email:</strong></label>
-                                <p>{{ user.email }}</p>
-                            </div>
-                           <!--  
-                            <div class="mb-3">
-                                <label class="form-label"><strong>First Name:</strong></label>
-                                <p>{{ user.first_name|default:"Not set" }}</p>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Last Name:</strong></label>
-                                <p>{{ user.last_name|default:"Not set" }}</p>
-                            </div>
-                             -->
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Account Type:</strong></label>
-                                <p>
-                                    {% if user.is_staff %}
-                                        <span class="badge bg-success">Staff Member</span>
-                                    {% else %}
-                                        <span class="badge bg-info">Regular User</span>
-                                    {% endif %}
-                                </p>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Member Since:</strong></label>
-                                <p>{{ user.date_joined|date:"F j, Y" }}</p>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label"><strong>Last Login:</strong></label>
-                                <p>{{ user.last_login|date:"F j, Y g:i A"|default:"Never" }}</p>
-                            </div>
-                            
-                            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                                <a href="{% url 'password_change' %}" class="btn btn-primary btn-sm me-md-2">
-                                    <i class="fas fa-key me-2"></i>Change Password
-                                </a>
-                                {% if user.is_staff %}
-                               <!--  <a href="{% url 'admin:index' %}" class="btn btn-warning btn-sm">
-                                    <i class="fas fa-cog me-2"></i>Admin Panel
-                                </a> -->
-                                {% endif %}
-                                <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">
-                                    <i class="fas fa-home me-2"></i>Back to Home
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+{% block staff_page_title %}Profile Settings{% endblock %}
+{% block staff_title %}Profile Settings{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Account information and settings</p>{% endblock %}
+
+{% block staff_content %}
+<div class="staff-profile">
+  <div class="staff-profile-hero">
+    <div class="staff-profile-hero__main">
+      <div class="staff-profile-hero__avatar" aria-hidden="true">
+        {{ user.username|slice:":1"|upper }}
+      </div>
+      <div class="staff-profile-hero__info">
+        <h2 class="staff-profile-hero__name">{{ user.get_full_name|default:user.username }}</h2>
+        <p class="staff-profile-hero__username">@{{ user.username }}</p>
+        <p class="staff-profile-hero__email"><i class="fas fa-envelope me-2"></i>{{ user.email }}</p>
+        <div class="staff-profile-hero__badges">
+          {% if user.is_staff %}
+          <span class="staff-profile-badge staff-profile-badge--staff">
+            <i class="fas fa-user-shield"></i> Staff Member
+          </span>
+          {% endif %}
+          {% if user.is_superuser %}
+          <span class="staff-profile-badge staff-profile-badge--admin">
+            <i class="fas fa-crown"></i> Administrator
+          </span>
+          {% endif %}
         </div>
+      </div>
     </div>
+    <div class="staff-profile-hero__brand">
+      <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts">
+      <span>Royal Hosts Staff</span>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="staff-panel">
+        <h5 class="staff-panel__title">Account Details</h5>
+        <dl class="staff-dl">
+          <div>
+            <dt>Username</dt>
+            <dd>{{ user.username }}</dd>
+          </div>
+          <div>
+            <dt>Email Address</dt>
+            <dd><a href="mailto:{{ user.email }}">{{ user.email }}</a></dd>
+          </div>
+          <div>
+            <dt>First Name</dt>
+            <dd>{{ user.first_name|default:"—" }}</dd>
+          </div>
+          <div>
+            <dt>Last Name</dt>
+            <dd>{{ user.last_name|default:"—" }}</dd>
+          </div>
+          <div>
+            <dt>Account Type</dt>
+            <dd>
+              {% if user.is_staff %}
+              <span class="status-badge status-badge--confirmed">Staff</span>
+              {% else %}
+              <span class="status-badge status-badge--quoted">User</span>
+              {% endif %}
+            </dd>
+          </div>
+          <div>
+            <dt>Member Since</dt>
+            <dd>{{ user.date_joined|date:"F j, Y" }}</dd>
+          </div>
+          <div>
+            <dt>Last Login</dt>
+            <dd>{{ user.last_login|date:"F j, Y g:i A"|default:"Never" }}</dd>
+          </div>
+          <div>
+            <dt>Account Status</dt>
+            <dd>
+              {% if user.is_active %}
+              <span class="status-badge status-badge--paid">Active</span>
+              {% else %}
+              <span class="status-badge status-badge--cancelled">Inactive</span>
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="staff-panel">
+        <h5 class="staff-panel__title">Quick Actions</h5>
+        <div class="staff-profile-actions">
+          <a href="{% url 'password_change' %}" class="staff-profile-action">
+            <span class="staff-profile-action__icon"><i class="fas fa-key"></i></span>
+            <span class="staff-profile-action__body">
+              <strong>Change Password</strong>
+              <small>Update your login credentials</small>
+            </span>
+            <i class="fas fa-chevron-right staff-profile-action__arrow"></i>
+          </a>
+          <a href="{% url 'staff_hub' %}" class="staff-profile-action">
+            <span class="staff-profile-action__icon"><i class="fas fa-th-large"></i></span>
+            <span class="staff-profile-action__body">
+              <strong>Staff Dashboard</strong>
+              <small>Return to overview</small>
+            </span>
+            <i class="fas fa-chevron-right staff-profile-action__arrow"></i>
+          </a>
+          <a href="{% url 'home' %}" class="staff-profile-action" target="_blank" rel="noopener">
+            <span class="staff-profile-action__icon"><i class="fas fa-globe"></i></span>
+            <span class="staff-profile-action__body">
+              <strong>View Website</strong>
+              <small>Open public site</small>
+            </span>
+            <i class="fas fa-external-link-alt staff-profile-action__arrow"></i>
+          </a>
+          {% if user.is_superuser %}
+          <a href="/admin/" class="staff-profile-action" target="_blank" rel="noopener">
+            <span class="staff-profile-action__icon"><i class="fas fa-user-cog"></i></span>
+            <span class="staff-profile-action__body">
+              <strong>Django Admin</strong>
+              <small>System administration</small>
+            </span>
+            <i class="fas fa-external-link-alt staff-profile-action__arrow"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="staff-panel mt-4">
+        <h5 class="staff-panel__title">Support</h5>
+        <p class="staff-profile-support mb-2">
+          <i class="fas fa-phone-alt me-2 text-muted"></i>
+          <a href="tel:+255693310234">+255 693 310 234</a>
+        </p>
+        <p class="staff-profile-support mb-0">
+          <i class="fas fa-envelope me-2 text-muted"></i>
+          <a href="mailto:info@theroyalhosts.co.tz">info@theroyalhosts.co.tz</a>
+        </p>
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}

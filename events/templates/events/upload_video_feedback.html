@@ -1,13 +1,13 @@
-{% extends 'base.html' %}
+{% extends "staff_base.html" %}
 {% load static %}
-{% block content %}
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="fas fa-video me-2"></i>Upload Video Feedback</h4>
-                </div>
+
+{% block staff_page_title %}Upload Video{% endblock %}
+{% block staff_title %}Upload Video Feedback{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Add a new customer video testimonial</p>{% endblock %}
+
+{% block staff_content %}
+<div class="staff-content-panel">
+        <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <form method="post" enctype="multipart/form-data" id="video-upload-form">
                         {% csrf_token %}
@@ -80,18 +80,18 @@
                         </div>
                         
                         <div class="d-flex justify-content-between">
-                             <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn read-all-news btn-sm" id="upload-button">
+                             <a href="{% url 'manage_video_feedbacks' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn booking-page__submit btn-sm" id="upload-button">
                                 <i class="fas fa-upload me-1"></i> Upload Video
                             </button>
-                        
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
-    </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // File input change handlers

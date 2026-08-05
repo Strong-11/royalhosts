@@ -1,29 +1,30 @@
-{% extends 'base.html' %}
+{% extends "staff_base.html" %}
 {% load static %}
 
-{% block content %}
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4>Manage Video Feedbacks</h4>
-        <a href="{% url 'upload_video_feedback' %}" class="btn read-all-news btn-sm">
+{% block staff_page_title %}Manage Videos{% endblock %}
+{% block staff_title %}Manage Video Feedbacks{% endblock %}
+{% block staff_subtitle %}<p class="staff-topbar__subtitle">Upload and manage customer video testimonials</p>{% endblock %}
+
+{% block extra_css %}
+{% include "includes/staff_datatables_css.html" %}
+<style>
+    #videoFeedbacksTable th, #videoFeedbacksTable td { vertical-align: middle; }
+    .dropdown-menu form { margin: 0; }
+    .dropdown-item button { width: 100%; text-align: left; background: none; border: none; }
+</style>
+{% endblock %}
+
+{% block staff_content %}
+    <div class="staff-content-header">
+        <h5 class="staff-section-title mb-0">Video Feedbacks</h5>
+        <a href="{% url 'upload_video_feedback' %}" class="btn booking-page__submit btn-sm">
             <i class="fas fa-plus me-1"></i> New Video
         </a>
     </div>
 
-    {% if messages %}
-    <div class="mb-4">
-        {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    <div class="table-responsive">
-        <table id="videoFeedbacksTable" class="table table-striped table-hover">
-            <thead class="table-dark">
+    <div class="table-responsive staff-table-wrap">
+        <table id="videoFeedbacksTable" class="table table-hover staff-table mb-0">
+            <thead>
                 <tr>
                     <th>#</th>
                     <th>Title</th>
@@ -103,7 +104,6 @@
             </tbody>
         </table>
     </div>
-</div>
 
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
@@ -128,54 +128,36 @@
     </div>
 </div>
 
-<!-- Include DataTables CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.1/css/dataTables.bootstrap5.min.css">
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.3.2/css/buttons.bootstrap5.min.css">
+{% endblock %}
 
-<style>
-    #videoFeedbacksTable th, #videoFeedbacksTable td {
-        vertical-align: middle;
-    }
-    .dropdown-menu form {
-        margin: 0;
-    }
-    .dropdown-item button {
-        width: 100%;
-        text-align: left;
-        background: none;
-        border: none;
-    }
-</style>
-
-<!-- Include DataTables JS -->
-<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.1/js/dataTables.bootstrap5.min.js"></script>
-<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.3.2/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.3.2/js/buttons.bootstrap5.min.js"></script>
-
+{% block extra_js %}
+{% include "includes/staff_datatables_js.html" %}
 <script>
     $(document).ready(function() {
-        $('#videoFeedbacksTable').DataTable({
-            "pageLength": 10,
-            "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
-            "columnDefs": [
-                { "orderable": false, "targets": [0, 5] },
-                { "searchable": false, "targets": [0, 5] }
+        initStaffDataTable('#videoFeedbacksTable', {
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            responsive: true,
+            statusColumn: 4,
+            statusOptions: [
+                { key: 'active', value: 'Active', label: 'Active' },
+                { key: 'inactive', value: 'Inactive', label: 'Inactive' },
+                { key: 'processed', value: 'Processed', label: 'Processed' },
+                { key: 'processing', value: 'Processing', label: 'Processing' }
             ],
-            "order": [[3, 'desc']], 
-            "language": {
-                "search": "Filter:",
-                "lengthMenu": "Show _MENU_ entries",
-                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
-                "infoEmpty": "Showing 0 to 0 of 0 entries",
-                "infoFiltered": "(filtered from _MAX_ total entries)",
-                "paginate": {
-                    "first": "First",
-                    "last": "Last",
-                    "next": "Next",
-                    "previous": "Previous"
-                }
+            columnDefs: [
+                { orderable: false, targets: [0, 5] },
+                { searchable: false, targets: [0, 5] }
+            ],
+            order: [[3, 'desc']],
+            language: {
+                search: 'Search:',
+                lengthMenu: 'Show _MENU_ entries',
+                info: 'Showing _START_ to _END_ of _TOTAL_ videos',
+                infoEmpty: 'No videos to display',
+                infoFiltered: '(filtered from _MAX_ total)',
+                zeroRecords: 'No matching videos found',
+                paginate: { first: 'First', last: 'Last', next: 'Next', previous: 'Prev' }
             }
         });
         

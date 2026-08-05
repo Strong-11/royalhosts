@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content_wrapper_class %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--booking">
+  <div class="container">
+    <div class="section-label">Reservations</div>
+    <h2 class="section-heading">Book a Service</h2>
+    <p>Get an instant ticket and a quote from our team.</p>
+  </div>
+</section>
+
+<section class="booking-full">
+  <div class="booking-full__inner">
+    <div class="row g-0 booking-full__layout">
+      <aside class="col-lg-4 booking-full__aside">
+        <div class="booking-aside-inner">
+          <p class="booking-aside__eyebrow">The Royal Hosts</p>
+          <h3>Let’s plan your next event</h3>
+          <p class="booking-aside__lead">Premium protocol and event management for corporate and private occasions in Tanzania.</p>
+
+          <ul class="booking-aside__list">
+            <li>
+              <i class="fas fa-ticket-alt"></i>
+              <div>
+                <strong>Instant ticket number</strong>
+                <span>Track your request from the moment you submit</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-comments-dollar"></i>
+              <div>
+                <strong>Personal quote</strong>
+                <span>Our team reviews your needs and confirms pricing</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-file-invoice"></i>
+              <div>
+                <strong>Clear invoice</strong>
+                <span>Pay with confidence once the price is agreed</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-headset"></i>
+              <div>
+                <strong>Dedicated support</strong>
+                <span>+255 693 310 234 · info@theroyalhosts.co.tz</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="col-lg-8 booking-full__main">
+        <div class="booking-full__form-wrap">
+          <div class="booking-page__intro">
+            <h3>Service booking request</h3>
+            <p>Fields marked * are required.</p>
+          </div>
+
+          <form method="post" action="{% url 'book_service' %}" class="booking-page__form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3 g-xl-4">
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }} *</label>
+                {{ form.full_name }}
+                {{ form.full_name.errors }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }} *</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} *</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.service_type.id_for_label }}">{{ form.service_type.label }} *</label>
+                {{ form.service_type }}
+                {{ form.service_type.errors }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.event_date.id_for_label }}">{{ form.event_date.label }}</label>
+                {{ form.event_date }}
+                {{ form.event_date.errors }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.guest_count.id_for_label }}">{{ form.guest_count.label }}</label>
+                {{ form.guest_count }}
+                {{ form.guest_count.errors }}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+                {{ form.location }}
+                {{ form.location.errors }}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.details.id_for_label }}">{{ form.details.label }}</label>
+                {{ form.details }}
+                {{ form.details.errors }}
+              </div>
+            </div>
+
+            <div class="booking-page__actions">
+              <button type="submit" id="bookingSubmitBtn" class="btn booking-page__submit booking-page__submit--lg">
+                <span class="booking-page__submit-text">
+                  <i class="fas fa-calendar-check me-2"></i>Submit Booking Request
+                </span>
+                <span class="booking-page__submit-loading" aria-hidden="true">
+                  <i class="fas fa-spinner fa-spin me-2"></i>Processing your request…
+                </span>
+              </button>
+              <p class="booking-page__hint">You’ll receive a ticket number on the next screen.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  const form = document.querySelector('.booking-page__form');
+  const btn = document.getElementById('bookingSubmitBtn');
+  if (!form || !btn) return;
+
+  form.addEventListener('submit', function () {
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+  });
+})();
+</script>
+{% endblock %}

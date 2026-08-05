@@ -61,27 +61,15 @@ def upload_event(request):
 def staff_check(user):
     return user.is_staff
 
+@login_required
 @user_passes_test(staff_check)
 def dashboard(request):
-    query = request.GET.get("q")
-    date_filter = request.GET.get("date")
-    qs = Event.objects.order_by('-date')
-
-    if query:
-        qs = qs.filter(Q(title__icontains=query) | Q(description__icontains=query))
-    if date_filter:
-        qs = qs.filter(date__date=date_filter)
-
-    paginator = Paginator(qs, 10)
-    page_number = request.GET.get('page')
-    events = paginator.get_page(page_number)
-
+    events = Event.objects.order_by('-date')
     return render(request, 'events/dashboard.html', {
         'events': events,
-        'query': query,
-        'date_filter': date_filter,
     })
 
+@login_required
 @user_passes_test(staff_check)
 def edit_event(request, event_id):
     event = get_object_or_404(Event, id=event_id)
@@ -104,6 +92,7 @@ def edit_event(request, event_id):
 
     return render(request, 'events/edit.html', {'form': form, 'event': event})
 
+@login_required
 @user_passes_test(staff_check)
 def delete_event(request, event_id):
     try:

@@ -1,0 +1,182 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block staff_page_title %}Staff Dashboard{% endblock %} — The Royal Hosts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/logo2.png' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+  <link rel="stylesheet" href="{% static 'css/staff-dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/toast-messages.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="staff-dashboard-body">
+  <div class="staff-dashboard" id="staffDashboard">
+    <aside class="staff-sidebar" id="staffSidebar">
+      <div class="staff-sidebar__brand">
+        <a href="{% url 'staff_hub' %}" class="staff-sidebar__brand-link">
+          <img src="{% static 'images/logo.png' %}" alt="The Royal Hosts">
+          <div class="staff-sidebar__brand-text">
+            <span class="staff-sidebar__name">Royal Hosts</span>
+            <span class="staff-sidebar__tag">Staff Panel</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="staff-sidebar__nav">
+        <p class="staff-sidebar__section">Overview</p>
+        <a href="{% url 'staff_hub' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'staff_hub' %}is-active{% endif %}" title="Dashboard">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </a>
+
+        <p class="staff-sidebar__section">Bookings</p>
+        <a href="{% url 'booking_dashboard' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'booking_dashboard' or request.resolver_match.url_name == 'booking_detail' or request.resolver_match.url_name == 'invoice_detail' %}is-active{% endif %}" title="All Bookings">
+          <i class="fas fa-file-invoice"></i><span>All Bookings</span>
+        </a>
+
+        <p class="staff-sidebar__section">Events</p>
+        <a href="{% url 'dashboard' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'edit_event' or request.resolver_match.url_name == 'delete_event' or request.resolver_match.url_name == 'upload_event' %}is-active{% endif %}" title="Manage Events">
+          <i class="fas fa-calendar-alt"></i><span>Manage Events</span>
+        </a>
+        <a href="{% url 'manage_gallery' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'manage_gallery' or request.resolver_match.url_name == 'upload_gallery_image' %}is-active{% endif %}" title="Manage Gallery">
+          <i class="fas fa-images"></i><span>Manage Gallery</span>
+        </a>
+        <a href="{% url 'manage_video_feedbacks' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'manage_video_feedbacks' or request.resolver_match.url_name == 'upload_video_feedback' %}is-active{% endif %}" title="Manage Videos">
+          <i class="fas fa-video"></i><span>Manage Videos</span>
+        </a>
+
+        <p class="staff-sidebar__section">Careers</p>
+        <a href="{% url 'manage_applications' %}" class="staff-sidebar__link {% if request.resolver_match.url_name == 'manage_applications' %}is-active{% endif %}" title="Applications">
+          <i class="fas fa-briefcase"></i><span>Applications</span>
+        </a>
+
+        {% if user.is_superuser %}
+        <p class="staff-sidebar__section">Admin</p>
+        <a href="/admin/" class="staff-sidebar__link" target="_blank" rel="noopener" title="Django Admin">
+          <i class="fas fa-user-shield"></i><span>Django Admin</span>
+        </a>
+        {% endif %}
+      </nav>
+
+      <div class="staff-sidebar__footer">
+        <a href="{% url 'home' %}" class="staff-sidebar__link staff-sidebar__link--muted" title="View Website">
+          <i class="fas fa-globe"></i><span>View Website</span>
+        </a>
+        <button type="button" class="staff-sidebar__collapse-btn" id="staffSidebarCollapse" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <i class="fas fa-angles-left"></i>
+          <span class="staff-sidebar__collapse-label">Collapse</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="staff-dashboard__overlay" id="staffSidebarOverlay"></div>
+
+    <div class="staff-dashboard__main">
+      <header class="staff-topbar">
+        <div class="staff-topbar__left">
+          <button type="button" class="staff-topbar__toggle" id="staffSidebarToggle" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="staff-topbar__titles">
+            <h1 class="staff-topbar__title">{% block staff_title %}Dashboard{% endblock %}</h1>
+            {% block staff_subtitle %}{% endblock %}
+          </div>
+        </div>
+
+        <div class="dropdown staff-profile-menu">
+          <button class="staff-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="staff-profile-btn__avatar">{{ user.username|slice:":1"|upper }}</span>
+            <span class="staff-profile-btn__info">
+              <span class="staff-profile-btn__name">{{ user.get_full_name|default:user.username }}</span>
+              <span class="staff-profile-btn__role">Staff Member</span>
+            </span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end staff-profile-dropdown">
+            <li class="dropdown-header staff-profile-dropdown__header">
+              <strong>{{ user.get_full_name|default:user.username }}</strong>
+              <span>{{ user.email }}</span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" href="{% url 'profile' %}">
+                <i class="fas fa-cog me-2"></i>Profile Settings
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item staff-profile-dropdown__logout">
+                  <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      {% include "includes/django_messages_toast.html" %}
+
+      <main class="staff-content">
+        {% block staff_content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  {% if messages %}<script src="{% static 'js/toast-messages.js' %}"></script>{% endif %}
+  <script>
+  (function () {
+    const dashboard = document.getElementById('staffDashboard');
+    const sidebar = document.getElementById('staffSidebar');
+    const overlay = document.getElementById('staffSidebarOverlay');
+    const mobileToggle = document.getElementById('staffSidebarToggle');
+    const collapseBtn = document.getElementById('staffSidebarCollapse');
+    if (!dashboard || !sidebar) return;
+
+    if (localStorage.getItem('staffSidebarCollapsed') === 'true') {
+      dashboard.classList.add('is-collapsed');
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove('is-open');
+      overlay.classList.remove('is-active');
+      document.body.classList.remove('staff-sidebar-open');
+    }
+
+    collapseBtn?.addEventListener('click', () => {
+      dashboard.classList.toggle('is-collapsed');
+      const collapsed = dashboard.classList.contains('is-collapsed');
+      localStorage.setItem('staffSidebarCollapsed', collapsed);
+      const label = collapseBtn.querySelector('.staff-sidebar__collapse-label');
+      if (label) label.textContent = collapsed ? 'Expand' : 'Collapse';
+      collapseBtn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+      collapseBtn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    });
+
+    if (dashboard.classList.contains('is-collapsed')) {
+      const label = collapseBtn?.querySelector('.staff-sidebar__collapse-label');
+      if (label) label.textContent = 'Expand';
+      collapseBtn?.setAttribute('aria-label', 'Expand sidebar');
+      collapseBtn?.setAttribute('title', 'Expand sidebar');
+    }
+
+    mobileToggle?.addEventListener('click', () => {
+      sidebar.classList.toggle('is-open');
+      overlay.classList.toggle('is-active');
+      document.body.classList.toggle('staff-sidebar-open');
+    });
+
+    overlay?.addEventListener('click', closeMobileSidebar);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 992) closeMobileSidebar();
+    });
+  })();
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
